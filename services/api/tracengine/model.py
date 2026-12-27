@@ -74,6 +74,15 @@ def score(img):
 def classify(img):
     if min(img.shape[:2]) < 224:
         return "Skipped. Both image dimensions must be at least 224 px."
+    # Flat poster art and screenshots are outside our photo use case. This
+    # cheap eligibility filter also skips some photos with a large plain field.
+    import numpy as np
+
+    pixels = img.reshape(-1, 3)
+    sample = pixels[:: max(1, len(pixels) // 40000)].astype(np.uint16) // 16
+    counts = np.bincount(sample @ np.array([256, 16, 1], dtype=np.int32))
+    if counts.max() / counts.sum() > 0.32 or np.count_nonzero(counts) < 48:
+        return "Skipped. Large flat areas or very few colors make the photo model unreliable."
     try:
         value = score(img)
     except (OSError, ValueError, ImportError, RuntimeError):

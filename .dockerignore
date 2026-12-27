@@ -1,0 +1,13 @@
+**
+!requirements.txt
+!services/
+!services/api/
+!services/api/tracengine/
+!services/api/tracengine/*.py
+!apps/
+!apps/web/
+!apps/web/app/
+!apps/web/app/**
+!apps/web/package*.json
+!apps/web/tsconfig.json
+!apps/web/next.config.mjs

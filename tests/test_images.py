@@ -61,3 +61,12 @@ def test_identical_and_resave():
 def test_type_guard():
     with pytest.raises(Invalid):
         analyze("renamed.jpg", encode(fixture()))
+
+
+def test_model_abstains_on_flat_graphics_and_small_crops():
+    from tracengine.model import classify
+
+    img = np.zeros((440, 850, 3), dtype="uint8")
+    img[:, 545:] = [173, 241, 211]
+    assert "Skipped" in classify(img)
+    assert "Skipped" in classify(img[:120])
