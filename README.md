@@ -1,0 +1,77 @@
+# Tracengine
+
+[![Tracengine checks](https://github.com/shivemn/Tracengine/actions/workflows/checks.yml/badge.svg)](https://github.com/shivemn/Tracengine/actions/workflows/checks.yml)
+
+Inspect a file, compare two versions, and see the evidence behind each finding. This local beta covers still images, source projects and documents. It cannot measure the fraction of creative work performed by AI.
+
+## Start on Windows
+
+With Git and Docker Desktop running in Linux container mode, open PowerShell in an **empty** project folder.
+
+```powershell
+git clone https://github.com/shivemn/Tracengine.git .
+docker compose up --build
+```
+
+Open [localhost:8000](http://localhost:8000). Select **Try an example** for a scan with no personal files. The image example draws two store cards in your browser, changes a price digit and sends both through the real comparison pipeline. Switch to the aligned reference to check it. Stop with Ctrl+C. For later updates, run `git pull --ff-only` followed by `docker compose up --build`.
+
+No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build excludes model weights.
+
+## What works
+
+| Mode | Input | Output |
+| --- | --- | --- |
+| Image | JPG, PNG or WebP, plus an optional reference | Embedded C2PA status and action claims, software and workflow clues. For aligned copies, see a red overlay, reference, changed area and overlap. |
+| Code | UTF-8 source, project ZIP, or a public GitHub owner/repository | Language and line counts, Python function inventory, possible AI disclosure phrases, and recent GitHub co-author markers. Add a second source file or ZIP to see exact changes, or supply a trace record for line attribution. |
+| Document | PDF, DOCX, TXT or Markdown, plus an optional earlier copy | PDF page render changes, signature object counts, DOCX tracked revision counts, and word-level differences with excerpts. |
+
+Use the newer copy first. Neither input is inherently authoritative. Files may be altered without leaving recoverable evidence. The JSON summary excludes previews, source listings and document excerpts, but can contain user-supplied metadata. Review it before sharing.
+
+### Local development without Docker
+
+Use Python 3.12 and Node 24. From the repository root on Windows:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+npm --prefix apps/web ci
+npm --prefix apps/web run build
+.\.venv\Scripts\python.exe -m uvicorn tracengine.main:app --app-dir services/api --host 127.0.0.1 --port 8000
+```
+
+On Linux or macOS:
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+npm --prefix apps/web ci
+npm --prefix apps/web run build
+python -m uvicorn tracengine.main:app --app-dir services/api
+```
+
+Rebuild the frontend after edits and restart the server. Next.js exports static pages, which FastAPI serves on the same origin. There is no separate Node server in the runtime image.
+
+### Checks
+
+With the virtual environment activated and the frontend built:
+
+```sh
+python -m pytest -q
+python ml/check_pairs.py
+ruff check services tests ml
+ruff format --check services tests ml
+cd apps/web
+npm run typecheck
+npx playwright install chromium
+npm test
+```
+
+### Limits and data handling
+
+- Per file 15 MiB, per request 32 MiB. Still images up to 24 MP and 16,000 px per side. Source files and trace records up to 1 MiB each. ZIP files up to 4,000 entries and 48 MiB expanded. PDF files up to 50 pages.
+- Anonymous scans run in short-lived subprocesses with a 45 second timeout. The server uses multipart temporary files during processing and keeps no report archive. Clearing a report releases the UI state. Exported files remain on your device.
+- Each public GitHub import requests the last 30 commits and a ZIP pinned to the first commit from the default branch. GitHub rate limits apply. Private projects can be submitted as ZIPs to a local instance. The app never installs or executes project code.
+- This build is for trusted local use. A subprocess is not a security sandbox. Do not expose the service directly to the internet. Public hosting still needs stronger parser isolation, network restrictions, rate and storage quotas, deletion verification and operational review.
+
+See [technical notes](docs/engineering.md) for the API, attribution format, optional CPU model, evaluation boundaries and release checklist.

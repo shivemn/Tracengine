@@ -222,3 +222,55 @@ def analyze(name, data, trace=None, revision=None):
         "Showing up to 100 files. Exclusion rules cannot identify every dependency or generated file."
     )
     return r
+
+
+def compare_versions(r, main, reference):
+    """Report exact changes in selected source, never assign them to an author."""
+    from hashlib import sha256
+
+    def index(pair):
+        result = {}
+        is_zip = pair[0].lower().endswith(".zip")
+        for path, data in sources(*pair):
+            if path is None:
+                continue
+            try:
+                content = utf8(data)
+            except ValueError:
+                continue
+            key = path if is_zip else "Source file"
+            require(key not in result, "Ambiguous source paths.")
+            result[key] = (sha256(data).digest(), len(content.splitlines()))
+        require(result, "No comparable source found.")
+        return result
+
+    require(
+        main[0].lower().endswith(".zip") == reference[0].lower().endswith(".zip"),
+        "Compare two project ZIPs or two individual source files.",
+    )
+    new, old = index(main), index(reference)
+    added = new.keys() - old.keys()
+    removed = old.keys() - new.keys()
+    changed = {p for p in old.keys() & new.keys() if old[p] != new[p]}
+    r["changes"] = dict(added=len(added), removed=len(removed), modified=len(changed))
+    r["title"] = "Source comparison"
+    r["findings"].insert(
+        0,
+        [
+            "Compared source files",
+            f"{len(changed)} modified, {len(added)} added and {len(removed)} removed.",
+        ],
+    )
+    rows = []
+    for path in sorted(changed | added | removed)[:100]:
+        if path in changed:
+            msg = f"Modified · {old[path][1]} → {new[path][1]} lines"
+        elif path in added:
+            msg = "Added"
+        else:
+            msg = "Removed"
+        rows.append([clean(path, 200), msg])
+    r["rows"] = rows
+    r["limits"].append(
+        "Comparison uses exact source bytes, including whitespace. Renames may appear as removals and additions. A change does not identify its author."
+    )

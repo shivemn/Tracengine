@@ -30,3 +30,12 @@ def test_each_worker():
         res = client.post("/api/scans", data={"kind": mode}, files={"file": (name, data)})
         assert res.status_code == 200, res.text
         assert res.json()["kind"] == mode and res.headers["cache-control"] == "no-store"
+
+
+def test_source_pair():
+    response = client.post(
+        "/api/scans",
+        data={"kind": "code"},
+        files={"file": ("feature.ts", b"const n=2"), "reference": ("old.ts", b"const n=1")},
+    )
+    assert response.json()["changes"] == dict(modified=1, added=0, removed=0)

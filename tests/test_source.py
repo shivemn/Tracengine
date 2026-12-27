@@ -88,3 +88,14 @@ def test_github_snapshot():
 def test_github_boundary(url):
     with pytest.raises(Invalid):
         snapshot(url)
+
+
+def test_project_changes():
+    from tracengine.source import compare_versions
+
+    new = zipdata({"new/a.py": "v=2", "new/app.js": "abc", "new/same.py": "hello"})
+    old = zipdata({"old/a.py": "v=1", "old/old.ts": "abc", "old/same.py": "hello"})
+    report = analyze("new.zip", new)
+    compare_versions(report, ("new.zip", new), ("old.zip", old))
+    assert report["changes"] == dict(added=1, removed=1, modified=1)
+    assert "same.py" not in str(report["rows"])

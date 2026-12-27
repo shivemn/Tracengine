@@ -38,7 +38,7 @@ const modes = {
       ".zip,.py,.js,.jsx,.ts,.tsx,.java,.cpp,.c,.cs,.go,.rs,.rb,.php,.swift,.lua,.gd,.kt,.html,.css,.sql,.sh,.dart,.vue,.mjs",
     hint: "Source file or project ZIP",
     action: "Drop source code here",
-    note: "Inspect a project and check recorded AI contributions.",
+    note: "Compare source files and check recorded AI contributions.",
   },
   document: {
     label: "Document",
@@ -166,16 +166,18 @@ export default function Home() {
   }
   function pick(f?: File, second = false) {
     if (!f) return;
-    const allowed = second && code ? ".json" : m.types;
+    const allowed = second && code ? m.types + ",.json" : m.types;
     if (
       !allowed.split(",").some((k) => f.name.toLowerCase().endsWith(k)) ||
       !f.size ||
-      f.size > (second && code ? 1 : 15) * 1048576
+      f.size >
+        (second && code && f.name.toLowerCase().endsWith(".json") ? 1 : 15) *
+          1048576
     ) {
       setError(
         "Choose a nonempty " +
           (second && code
-            ? "JSON trace up to 1 MiB."
+            ? "source file or ZIP up to 15 MiB, or a JSON trace up to 1 MiB."
             : m.hint + " file up to 15 MiB."),
       );
       return;
@@ -240,7 +242,13 @@ export default function Home() {
       } else {
         if (remote) fd.append("repo", repo);
         else if (file) fd.append("file", file);
-        if (other) fd.append(code ? "trace" : "reference", other);
+        if (other)
+          fd.append(
+            code && other.name.toLowerCase().endsWith(".json")
+              ? "trace"
+              : "reference",
+            other,
+          );
       }
       const res = await fetch("/api/scans", {
         method: "POST",
@@ -266,7 +274,11 @@ export default function Home() {
         <FileCheck2 />
         <div>
           <small>
-            {second ? (code ? "Trace record" : "Reference") : "Submitted file"}
+            {second
+              ? code && f.name.toLowerCase().endsWith(".json")
+                ? "Trace record"
+                : "Reference"
+              : "Submitted file"}
           </small>
           <b>{f.name}</b>
         </div>
@@ -423,7 +435,7 @@ export default function Home() {
                           aria-label="Add comparison"
                           className="sr"
                           type="file"
-                          accept={code ? ".json" : m.types}
+                          accept={code ? m.types + ",.json" : m.types}
                           onChange={(e) => {
                             pick(e.target.files?.[0], true);
                             e.target.value = "";
@@ -431,7 +443,7 @@ export default function Home() {
                         />
                         <Plus size={18} />
                         {code
-                          ? "Add Agent Trace JSON"
+                          ? "Add reference or Agent Trace JSON"
                           : "Add reference for comparison"}{" "}
                         <small>Optional</small>
                       </label>

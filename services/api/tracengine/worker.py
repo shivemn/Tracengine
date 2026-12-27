@@ -25,7 +25,6 @@ def analyze(req):
     if kind == "code":
         from . import source
 
-        require(not ref, "Use a trace record with source mode.")
         revision = None
         if repo:
             from .github import snapshot
@@ -33,6 +32,8 @@ def analyze(req):
             data, revision, msg = snapshot(repo)
             main = ("repo.zip", data)
         r = source.analyze(*main, trace[1] if trace else None, revision)
+        if ref:
+            source.compare_versions(r, main, ref)
         if repo:
             r["findings"].insert(0, ["GitHub snapshot", revision + " · " + msg])
         return r
