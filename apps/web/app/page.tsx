@@ -29,7 +29,7 @@ const modes = {
     types: ".jpg,.jpeg,.png,.webp",
     hint: "JPG, PNG or WebP",
     action: "Drop an image here",
-    note: "Inspect file history and compare visible changes.",
+    note: "Find repeated regions, inspect provenance or compare two images.",
   },
   code: {
     label: "Code",
@@ -46,7 +46,7 @@ const modes = {
     types: ".pdf,.docx,.md,.txt",
     hint: "PDF, DOCX, TXT or Markdown",
     action: "Drop a document here",
-    note: "Review revision clues and compare two drafts.",
+    note: "Read scans, check PDF signatures and compare drafts.",
   },
 };
 type Mode = keyof typeof modes;
@@ -59,6 +59,7 @@ type Report = {
   limits: string[];
   previews: Pair[];
   rows: Pair[];
+  ocr_preview?: Pair[];
 };
 function sample(value: string) {
   const c = document.createElement("canvas");
@@ -115,7 +116,13 @@ function download(report: Report) {
     new Blob(
       [
         JSON.stringify(
-          { ...report, rows: undefined, files: undefined, previews: undefined },
+          {
+            ...report,
+            rows: undefined,
+            files: undefined,
+            previews: undefined,
+            ocr_preview: undefined,
+          },
           null,
           2,
         ),
@@ -141,6 +148,7 @@ export default function Home() {
     [result, setResult] = useState<Report>(),
     [preview, setPreview] = useState(0),
     [drag, setDrag] = useState(false),
+    [estimate, setEstimate] = useState(false),
     [model, setModel] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     info = useRef<HTMLDialogElement>(null);
@@ -154,6 +162,7 @@ export default function Home() {
   }, []);
   function reset(next = mode) {
     setMode(next);
+    setEstimate(false);
     setFile(undefined);
     setOther(undefined);
     setRepo("");
@@ -192,6 +201,7 @@ export default function Home() {
     try {
       const fd = new FormData();
       fd.append("kind", mode);
+      if (!demo && estimate && mode !== "document") fd.append("estimate", "1");
       fd.append("threshold", String(demo ? 26 : tolerance));
       if (demo) {
         reset(mode);
@@ -461,6 +471,23 @@ export default function Home() {
                         {tolerance}/255
                       </label>
                     )}
+                    {mode !== "document" && (
+                      <label className="probe">
+                        <input
+                          type="checkbox"
+                          checked={estimate}
+                          onChange={(e) => setEstimate(e.target.checked)}
+                        />
+                        <span>
+                          Include experimental AI analysis
+                          <small>
+                            {code
+                              ? "Python only. Style estimates are separate from recorded authorship."
+                              : "Photo model. Scores are uncalibrated and can be wrong."}
+                          </small>
+                        </span>
+                      </label>
+                    )}
                     {!busy && (
                       <button className="primary full" type="submit">
                         Analyze{" "}
@@ -497,10 +524,10 @@ export default function Home() {
               {mode === "image"
                 ? model
                   ? "Experimental CPU model enabled. Scores are uncalibrated."
-                  : "Checks metadata and credentials. AI classifier is off."
+                  : "AI analysis is optional. Files are processed on this server."
                 : code
                   ? "Attribution needs a trace record. Code is never run."
-                  : "Text comparisons cannot establish AI authorship."}
+                  : "English OCR for scanned PDFs. Signatures are checked offline."}
             </p>
           </>
         ) : (
@@ -565,6 +592,21 @@ export default function Home() {
                   <p>{b}</p>
                 </div>
               ))}
+              {result.ocr_preview?.length ? (
+                <details className="ocr">
+                  <summary>Review OCR text</summary>
+                  <p>
+                    First 6,000 characters per recovered page. Confirm names and
+                    numbers against the scan.
+                  </p>
+                  {result.ocr_preview.map(([page, text]) => (
+                    <div key={page}>
+                      <b>{page}</b>
+                      <pre>{text}</pre>
+                    </div>
+                  ))}
+                </details>
+              ) : null}
               {result.rows.length > 0 && (
                 <div className="rows">
                   {result.rows.map(([a, b], i) => (
@@ -604,7 +646,8 @@ export default function Home() {
         <p>
           Use the newer file first. Add an earlier copy to see differences. Red
           pixels mark visible changes after alignment. PDFs use page renders and
-          extracted text.
+          extracted text. For a single image, red boxes identify similar patches
+          that could come from copying or repetition.
         </p>
         <h3>
           <FlaskConical /> Check the evidence
@@ -615,8 +658,7 @@ export default function Home() {
           work AI did.
         </p>
         <p>
-          Try an example to analyze a generated test fixture with the same
-          scanner.
+          Select Try an example to run a sample file through the same scanner.
         </p>
       </dialog>
       <dialog ref={info}>

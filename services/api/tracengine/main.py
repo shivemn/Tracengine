@@ -14,7 +14,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .core import MAX_FILE, MIB
 
-app = FastAPI(title="Tracengine", version="0.1.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="Tracengine", version="0.2.0", docs_url=None, redoc_url=None)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=os.getenv("TRACENGINE_HOSTS", "localhost,127.0.0.1,testserver").split(","),
@@ -76,6 +76,8 @@ async def job(payload):
             "HOME",
             "USERPROFILE",
             "TRACENGINE_MODEL_DIR",
+            "TRACENGINE_PDF_ROOTS",
+            "TESSDATA_PREFIX",
             "TRACENGINE_DEBUG",
             "SSL_CERT_FILE",
         }
@@ -131,6 +133,7 @@ async def scan(request: Request):
                 kind=kind,
                 repo=repo.strip(),
                 threshold=int(threshold),
+                estimate=form.get("estimate") == "1",
                 model=MODEL and kind == "image",
             )
             for key in ["file", "reference", "trace"]:

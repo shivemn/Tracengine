@@ -9,15 +9,17 @@ import pypdfium2 as pdf
 from defusedxml import ElementTree
 
 from .core import MIB, archive, clean, report, require, utf8
+from .pdf_checks import OCR, signature_checks
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MAX_TEXT = 500_000
 
 
-def pdf_pages(blob):
+def pdf_pages(blob, ocr_preview=None):
     require(blob.startswith(b"%PDF-"), "Missing PDF header.")
     doc = pdf.PdfDocument(blob)
     pages = []
+    ocr = OCR()
     count = 0
     try:
         require(0 < len(doc) <= 50, "Use a PDF with 1–50 pages.")
@@ -31,6 +33,10 @@ def pdf_pages(blob):
             require(count <= MAX_TEXT, "PDF has too much text.")
             text = layer.get_text_bounded()
             layer.close()
+            if not text.strip():
+                text = ocr.read(page, len(pages) + 1)
+                count += len(text)
+                require(count <= MAX_TEXT, "PDF has too much text.")
             bitmap = page.render(scale=min(2, 960 / max(w, h)), draw_annots=True)
             digest = hashlib.sha256(bitmap.to_numpy().tobytes()).hexdigest()
             pages.append((text, (w, h, digest)))
@@ -38,15 +44,12 @@ def pdf_pages(blob):
             page.close()
         facts = [
             ["PDF producer", clean(meta.get("Producer", "")) or "Not recorded"],
-            [
-                "Signature objects",
-                f"{signatures} detected. Signatures and post-signing permissions were not validated.",
-            ],
-            [
-                "Text coverage",
-                f"{sum(not t.strip() for t, _ in pages)} of {len(pages)} pages have no readable text. OCR is not applied.",
-            ],
+            ["Text coverage", ocr.summary()],
+            *signature_checks(blob, signatures),
         ]
+        if ocr_preview is not None:
+            for index in ocr.recovered:
+                ocr_preview.append([f"Page {index}", pages[index - 1][0][:6000]])
         return pages, facts
     finally:
         doc.close()
@@ -76,11 +79,11 @@ def docx_body(blob):
         ]
 
 
-def parse(name, data):
+def parse(name, data, ocr_preview=None):
     ext = PurePosixPath(name).suffix.lower()
     require(ext in (".pdf", ".docx", ".md", ".txt"), "Use PDF, DOCX, TXT or MD.")
     if ext == ".pdf":
-        return pdf_pages(data)
+        return pdf_pages(data, ocr_preview)
     if ext == ".docx":
         return docx_body(data)
     return [(utf8(data), None)], []
@@ -93,7 +96,8 @@ def textof(pages):
 
 
 def analyze(name, data, reference=None):
-    pages, facts = parse(name, data)
+    preview = []
+    pages, facts = parse(name, data, preview)
     text = textof(pages)
     words = text.split()
     ispdf = bool(pages[0][1])
@@ -108,6 +112,7 @@ def analyze(name, data, reference=None):
         ["Pages" if ispdf else "Characters", str(len(pages) if ispdf else len(text))],
     ]
     r["findings"] = facts
+    r["ocr_preview"] = preview
     r["limits"] = [
         "Writing style cannot establish AI authorship. Text comparison ignores whitespace and excludes embedded files, DOCX headers, comments and formatting."
     ]
@@ -119,7 +124,10 @@ def analyze(name, data, reference=None):
             ]
         )
     if reference:
-        old, _ = parse(*reference)
+        old, old_facts = parse(*reference)
+        for label, message in old_facts:
+            if label.startswith(("Text coverage", "Signature", "PDF signatures")):
+                r["findings"].append(["Reference · " + label, message])
         before = textof(old).split()
         require(len(words) + len(before) <= 100000, "Comparison exceeds 100,000 words.")
         if ispdf and old[0][1]:
@@ -150,7 +158,7 @@ def analyze(name, data, reference=None):
                 ]
             )
         added = removed = 0
-        if words and before:
+        if words and before and all(t.strip() for t, _ in pages + old):
             for tag, i, j, k, last in SequenceMatcher(None, before, words).get_opcodes():
                 if tag == "equal":
                     continue
@@ -173,7 +181,10 @@ def analyze(name, data, reference=None):
             )
         else:
             r["findings"].append(
-                ["Word comparison unavailable", "One or both inputs have no extractable text."]
+                [
+                    "Word comparison unavailable",
+                    "Some pages have no readable text. Word counts for changes are withheld.",
+                ]
             )
         r["title"] = "Document comparison"
         r["summary"] = (
@@ -181,7 +192,11 @@ def analyze(name, data, reference=None):
             if r["rows"]
             else "No differences reported by the available checks. Review coverage before drawing conclusions."
         )
-        r["word_changes"] = {"added": added, "removed": removed} if words and before else None
+        r["word_changes"] = (
+            {"added": added, "removed": removed}
+            if words and before and all(t.strip() for t, _ in pages + old)
+            else None
+        )
     else:
         r["findings"].append(
             [

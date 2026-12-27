@@ -10,6 +10,8 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from .core import clean, report, require
+from .detectors import image_features, predict, weights
+from .manipulation import inspect_copy_move
 
 cv2.setNumThreads(1)
 Image.MAX_IMAGE_PIXELS = 24_000_000
@@ -170,7 +172,7 @@ def compare(ref, img, threshold=26):
     )
 
 
-def analyze(name, data, reference=None, threshold=26, model=False):
+def analyze(name, data, reference=None, threshold=26, model=False, estimate=False):
     img, fmt, (w, h), software, markers = decode(name, data)
     state, actions = credentials(data, fmt)
     r = report(
@@ -203,6 +205,49 @@ def analyze(name, data, reference=None, threshold=26, model=False):
         "Ordinary metadata can be changed or removed. No software tag or model score proves authorship."
     )
     r["previews"] = [["Submitted", preview(img)]]
+    if estimate:
+        vector = image_features(img)
+        if vector is None:
+            r["findings"].append(
+                [
+                    "Tracengine image model",
+                    "Skipped. Input too small, flat, low contrast or outside supported proportions.",
+                ]
+            )
+        else:
+            params = weights("image")
+            score, flag = predict(params, vector)
+            r["image_probe"] = {
+                "model": params["version"],
+                "score": score,
+                "threshold": params["threshold"],
+                "flag": flag,
+            }
+            outcome = "Review suggested" if flag else "Inconclusive"
+            r["findings"].append(
+                [
+                    "Tracengine image model",
+                    f"{outcome}. Experimental score {score:.4f} on a 0–1 scale. Review threshold {params['threshold']:.4f}.",
+                ]
+            )
+            r["limits"].append(
+                "This photo model examines a central crop. It misses many AI images and can flag real photos. Its score is uncalibrated. It cannot measure AI usage or verify authenticity."
+            )
+    if reference is None:
+        evidence, overlay = inspect_copy_move(img)
+        r["copy_move"] = evidence
+        if overlay is not None:
+            r["previews"].insert(0, ["Repeated regions", preview(overlay)])
+            r["title"] = "Repeated texture found"
+            r["summary"] = (
+                "Review both marked regions. Similar patches may result from a copy or natural repetition."
+            )
+            note = f"{evidence['matched_points']} matching points support a shared offset. The boxes cannot establish which region came first."
+        elif evidence["status"] == "insufficient detail":
+            note = "Inconclusive. Too little distinctive detail to test for duplicated regions."
+        else:
+            note = "No strong matching patches found. Small, rotated or rescaled copies and other edits may go undetected."
+        r["findings"].append(["Copy-move check", note])
     if model:
         from .model import classify
 

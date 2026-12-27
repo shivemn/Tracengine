@@ -11,3 +11,4 @@
 !apps/web/package*.json
 !apps/web/tsconfig.json
 !apps/web/next.config.mjs
+!services/api/tracengine/*_v1.json

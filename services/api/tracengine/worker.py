@@ -31,7 +31,7 @@ def analyze(req):
 
             data, revision, msg = snapshot(repo)
             main = ("repo.zip", data)
-        r = source.analyze(*main, trace[1] if trace else None, revision)
+        r = source.analyze(*main, trace[1] if trace else None, revision, req.get("estimate", False))
         if ref:
             source.compare_versions(r, main, ref)
         if repo:
@@ -40,7 +40,9 @@ def analyze(req):
     if kind == "image":
         from . import images
 
-        return images.analyze(*main, ref, req["threshold"], req["model"])
+        return images.analyze(
+            *main, ref, req["threshold"], req["model"], req.get("estimate", False)
+        )
     if kind == "document":
         from . import documents
 

@@ -1,0 +1,15 @@
+{
+  "untouched": {
+    "no strong match": 116
+  },
+  "copied": {
+    "candidate": 98,
+    "correct_offset": 98,
+    "no strong match": 18
+  },
+  "jpeg": {
+    "candidate": 95,
+    "correct_offset": 95,
+    "no strong match": 21
+  }
+}

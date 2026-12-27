@@ -1,0 +1,158 @@
+{
+  "train": 13796,
+  "tune": 1808,
+  "threshold": 0.9129747498449711,
+  "test": {
+    "positives": 873,
+    "negatives": 408,
+    "tp": 94,
+    "fp": 8,
+    "recall": 0.1077,
+    "fpr": 0.0196,
+    "auc": 0.7712
+  },
+  "selected": "linear",
+  "validation": {
+    "boosted": {
+      "positives": 821,
+      "negatives": 987,
+      "tp": 133,
+      "fp": 10,
+      "recall": 0.162,
+      "fpr": 0.0101,
+      "auc": 0.8204
+    },
+    "linear": {
+      "positives": 821,
+      "negatives": 987,
+      "tp": 113,
+      "fp": 10,
+      "recall": 0.1376,
+      "fpr": 0.0101,
+      "auc": 0.8234
+    }
+  },
+  "coverage": {
+    "test": {
+      "ai": {
+        "total": 1000,
+        "ineligible": 116,
+        "duplicate": 11
+      },
+      "real": {
+        "total": 1000,
+        "ineligible": 184,
+        "duplicate": 408
+      }
+    },
+    "development": {
+      "ai": {
+        "total": 5195,
+        "ineligible": 848,
+        "duplicate": 201
+      },
+      "real": {
+        "total": 5500,
+        "ineligible": 923,
+        "duplicate": 1
+      }
+    },
+    "external": {
+      "real": {
+        "total": 4000,
+        "ineligible": 300,
+        "duplicate": 0
+      },
+      "ai": {
+        "total": 2500,
+        "ineligible": 217,
+        "duplicate": 0
+      }
+    },
+    "holdout": {
+      "ai": {
+        "total": 833,
+        "ineligible": 24,
+        "duplicate": 0
+      },
+      "real": {
+        "total": 1667,
+        "ineligible": 79,
+        "duplicate": 2
+      }
+    }
+  },
+  "train_originals": 6914,
+  "holdout_known_vectors": 0,
+  "holdout": {
+    "positives": 809,
+    "negatives": 1586,
+    "tp": 113,
+    "fp": 11,
+    "recall": 0.1397,
+    "fpr": 0.0069,
+    "auc": 0.7818
+  },
+  "comparison": {
+    "boosted": {
+      "threshold": 0.833758141588064,
+      "test": {
+        "positives": 873,
+        "negatives": 408,
+        "tp": 116,
+        "fp": 10,
+        "recall": 0.1329,
+        "fpr": 0.0245,
+        "auc": 0.7584
+      },
+      "external": {
+        "positives": 2283,
+        "negatives": 3700,
+        "tp": 230,
+        "fp": 251,
+        "recall": 0.1007,
+        "fpr": 0.0678,
+        "auc": 0.5293
+      }
+    },
+    "linear": {
+      "threshold": 0.9129747498449711,
+      "test": {
+        "positives": 873,
+        "negatives": 408,
+        "tp": 94,
+        "fp": 8,
+        "recall": 0.1077,
+        "fpr": 0.0196,
+        "auc": 0.7712
+      },
+      "external": {
+        "positives": 2283,
+        "negatives": 3700,
+        "tp": 306,
+        "fp": 98,
+        "recall": 0.134,
+        "fpr": 0.0265,
+        "auc": 0.6087
+      }
+    }
+  },
+  "jpeg": {
+    "positives": 870,
+    "negatives": 408,
+    "tp": 84,
+    "fp": 7,
+    "recall": 0.0966,
+    "fpr": 0.0172,
+    "auc": 0.7852
+  },
+  "external": {
+    "positives": 2283,
+    "negatives": 3700,
+    "tp": 306,
+    "fp": 98,
+    "recall": 0.134,
+    "fpr": 0.0265,
+    "auc": 0.6087
+  }
+}

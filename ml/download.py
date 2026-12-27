@@ -1,0 +1,47 @@
+"""Fetch only the pinned public benchmark files and verify bytes before use."""
+
+import argparse
+import json
+from pathlib import Path
+
+import requests
+from train import verify
+
+CODE = {
+    "url": "https://huggingface.co/datasets/serafeimdossas/ai-code-detection/resolve/8ef63892e892c84e6dea2e71456354d7e882aa1b/data/ai_code_detection.parquet",
+    "sha256": "dbb4324d8b7af04d20898ca506d50f2866b028f4b9e2b969ba5dedd85bf34dea",
+}
+
+
+def fetch(folder, files):
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, spec in files.items():
+        path = folder / name
+        if path.exists():
+            verify(path, spec["sha256"])
+            continue
+        print("Fetching", name, flush=True)
+        tmp = path.with_suffix(".parquet.part")
+        try:
+            with requests.get(spec["url"], stream=True, timeout=90) as response:
+                response.raise_for_status()
+                with tmp.open("wb") as dest:
+                    for chunk in response.iter_content(1024 * 1024):
+                        dest.write(chunk)
+            verify(tmp, spec["sha256"])
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("kind", choices=["image", "python"])
+    parser.add_argument("folder", type=Path)
+    args = parser.parse_args()
+    fetch(
+        args.folder,
+        {"code.parquet": CODE}
+        if args.kind == "python"
+        else json.loads(Path(__file__).with_name("corpus.json").read_text()),
+    )

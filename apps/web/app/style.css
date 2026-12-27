@@ -557,3 +557,48 @@ dialog h3 {
     font-size: 14px;
   }
 }
+.probe {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 4px 2px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+.probe input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+.probe small {
+  font-weight: 400;
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.ocr {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ocr summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--blue);
+}
+.ocr pre {
+  font: 14px/1.6 monospace;
+  white-space: pre-wrap;
+  max-height: 20rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: #f4f6fc;
+  padding: 16px;
+  border-radius: 10px;
+}
+.ocr p {
+  font-size: 14px;
+  margin: 8px 0 12px;
+}

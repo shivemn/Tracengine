@@ -19,3 +19,9 @@ uploads/
 artifacts/
 models/
 .DS_Store
+*.parquet
+*.part
+*.npz
+corpora/
+compose.override.yaml
+roots.pem

@@ -15,15 +15,19 @@ docker compose up --build
 
 Open [localhost:8000](http://localhost:8000). Select **Try an example** for a scan with no personal files. The image example draws two store cards in your browser, changes a price digit and sends both through the real comparison pipeline. Switch to the aligned reference to check it. Stop with Ctrl+C. For later updates, run `git pull --ff-only` followed by `docker compose up --build`.
 
-No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build excludes model weights.
+No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes two small Tracengine models and English Tesseract OCR. The separate SigLIP experiment is excluded.
 
 ## What works
 
 | Mode | Input | Output |
 | --- | --- | --- |
-| Image | JPG, PNG or WebP, plus an optional reference | Embedded C2PA status and action claims, software and workflow clues. For aligned copies, see a red overlay, reference, changed area and overlap. |
-| Code | UTF-8 source, project ZIP, or a public GitHub owner/repository | Language and line counts, Python function inventory, possible AI disclosure phrases, and recent GitHub co-author markers. Add a second source file or ZIP to see exact changes, or supply a trace record for line attribution. |
-| Document | PDF, DOCX, TXT or Markdown, plus an optional earlier copy | PDF page render changes, signature object counts, DOCX tracked revision counts, and word-level differences with excerpts. |
+| Image | JPG, PNG or WebP, plus an optional reference | Embedded C2PA status and action claims, software and workflow clues, optional AI scoring and a single-image check for copied regions. For aligned copies, see a red overlay, reference, changed area and overlap. |
+| Code | UTF-8 source, project ZIP, or a public GitHub owner/repository | Language and line counts, Python function inventory, optional Python style analysis, possible AI disclosure phrases, and recent GitHub co-author markers. Add a second source file or ZIP to see exact changes, or supply a trace record for line attribution. |
+| Document | PDF, DOCX, TXT or Markdown, plus an optional earlier copy | English OCR for scanned PDF pages, PDF page render changes, offline digital signature checks, DOCX tracked revision counts, and word-level differences with excerpts. |
+
+After choosing an image or project, select **Include experimental AI analysis** to see a review score. A high score can be a false alarm. Both models miss many AI examples. Read [measured results and limitations](docs/benchmarks.md) before interpreting a scan.
+
+With one image, the two red boxes mark similar regions. They cannot determine copy direction or prove an edit. For PDFs the app checks signed bytes and reports revision coverage. Signer trust requires [configured roots](docs/engineering.md#document-support). Handwritten signatures are outside scope.
 
 Use the newer copy first. Neither input is inherently authoritative. Files may be altered without leaving recoverable evidence. The JSON summary excludes previews, source listings and document excerpts, but can contain user-supplied metadata. Review it before sharing.
 
@@ -49,6 +53,8 @@ npm --prefix apps/web ci
 npm --prefix apps/web run build
 python -m uvicorn tracengine.main:app --app-dir services/api
 ```
+
+For native installs, add Tesseract with English data to PATH. Confirm that `tesseract --list-langs` lists `eng`. Missing Tesseract leaves OCR unavailable.
 
 Rebuild the frontend after edits and restart the server. Next.js exports static pages, which FastAPI serves on the same origin. There is no separate Node server in the runtime image.
 

@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import PurePosixPath
 
 from .core import MIB, archive, clean, report, require, utf8
+from .detectors import predict, python_features, weights
 
 LANGS = {
     ".py": "Python",
@@ -50,7 +51,10 @@ IGNORE = {
     "third_party",
 }
 MARKER = re.compile(
-    r"(?i)\b(?:generated|written|created|assisted) (?:with|by|using) (?:an? )?(?:ai\b|chatgpt|copilot|claude|cursor|openai|codex|gemini)"
+    r"(?i)\b(?:ai[- ](?:generated|assisted|written)|"
+    r"(?:generated|written|created|assisted|edited|refactored)\s+(?:with|by|using)\s+"
+    r"(?:(?:an?|github|anthropic|google)\s+)?"
+    r"(?:ai|chatgpt|copilot|claude|cursor|openai|codex|gemini))\b"
 )
 TYPES = ("ai", "human", "mixed", "unknown")
 
@@ -115,11 +119,12 @@ def parse_trace(blob, revision):
     return result
 
 
-def analyze(name, data, trace=None, revision=None):
+def analyze(name, data, trace=None, revision=None, estimate=False):
     attribution = parse_trace(trace, revision)
     langs = Counter()
     totals = Counter()
     files = []
+    scored = flagged = 0
     skipped = marked = functions = 0
     for path, blob in sources(name, data):
         if path is None:
@@ -137,11 +142,19 @@ def analyze(name, data, trace=None, revision=None):
         require(len(lines) + totals.total() <= 400_000, "Limit of 400,000 source lines exceeded.")
         lang = LANGS[PurePosixPath(path).suffix.lower()]
         langs[lang] += len(lines)
+        signal = None
         if lang == "Python":
             try:
+                tree = ast.parse(text)
+                if estimate and scored < 200:
+                    features = python_features(text, tree)
+                    if features is not None:
+                        value, flag = predict(weights("python"), features)
+                        signal = {"score": value, "flag": flag}
+                        scored += 1
+                        flagged += int(flag)
                 functions += sum(
-                    isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-                    for n in ast.walk(ast.parse(text))
+                    isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) for n in ast.walk(tree)
                 )
             except (SyntaxError, ValueError, RecursionError):
                 pass
@@ -153,7 +166,13 @@ def analyze(name, data, trace=None, revision=None):
         count = Counter(tags.values())
         count["unknown"] += len(lines) - len(tags)
         totals.update(count)
-        marker = any(MARKER.search(line) for line in lines)
+        disclosure_lines = []
+        for number, line in enumerate(lines, 1):
+            if MARKER.search(line):
+                disclosure_lines.append(number)
+                if len(disclosure_lines) == 5:
+                    break
+        marker = bool(disclosure_lines)
         marked += int(marker)
         files.append(
             dict(
@@ -162,6 +181,8 @@ def analyze(name, data, trace=None, revision=None):
                 lines=len(lines),
                 ai=count["ai"],
                 marker=marker,
+                disclosure_lines=disclosure_lines,
+                style=signal,
             )
         )
     require(files, "No supported UTF-8 source files found.")
@@ -180,13 +201,32 @@ def analyze(name, data, trace=None, revision=None):
         ["Lines by language", ", ".join(f"{k} · {v:,}" for k, v in langs.most_common())],
         [
             "AI disclosure clues",
-            f"{marked} files contain a possible AI disclosure phrase. Text matches can include examples or copied comments.",
+            f"{marked} files contain a possible AI disclosure phrase. The first five matches per file can include examples or copied comments.",
         ],
         [
             "Coverage",
             f"{skipped} files excluded or unsupported. {functions} function definitions found in parseable Python.",
         ],
     ]
+    if estimate:
+        params = weights("python")
+        r["python_probe"] = {
+            "model": params["version"],
+            "threshold": params["threshold"],
+            "scored": scored,
+            "flagged": flagged,
+        }
+        r["findings"].append(
+            [
+                "Experimental Python model",
+                f"{flagged} of {scored} assessed files reached the review threshold ({params['threshold']:.3f})."
+                if scored
+                else "No eligible Python files. Other languages and short snippets are not scored.",
+            ]
+        )
+        r["limits"].append(
+            "Style scores are uncalibrated. This model missed most AI examples in a test on coding exercises. Up to 200 parseable Python files are assessed. No prediction counts as line attribution."
+        )
     if trace:
         r["title"] = "Reported line attribution"
         r["findings"].insert(
@@ -208,13 +248,31 @@ def analyze(name, data, trace=None, revision=None):
             "No line attribution supplied. Style and commit messages alone cannot measure AI authorship."
         )
     r["attribution"] = {k: totals[k] for k in TYPES}
-    r["files"] = sorted(files, key=lambda f: (-f["ai"], -f["marker"], -f["lines"], f["path"]))[:100]
+    r["files"] = sorted(
+        files,
+        key=lambda f: (
+            not (f["style"] and f["style"]["flag"]),
+            -f["ai"],
+            -f["marker"],
+            -f["lines"],
+            f["path"],
+        ),
+    )[:100]
     r["rows"] = [
         [
             f["path"],
             f"{f['language']} · {f['lines']} lines"
             + (f" · {f['ai']} AI-tagged" if trace else "")
-            + (" · disclosure clue" if f["marker"] else ""),
+            + (
+                f" · style {f['style']['score']:.3f}" + (" (review)" if f["style"]["flag"] else "")
+                if f["style"]
+                else ""
+            )
+            + (
+                " · disclosure at " + ", ".join(f"L{n}" for n in f["disclosure_lines"])
+                if f["marker"]
+                else ""
+            ),
         ]
         for f in r["files"]
     ]
@@ -270,7 +328,7 @@ def compare_versions(r, main, reference):
         else:
             msg = "Removed"
         rows.append([clean(path, 200), msg])
-    r["rows"] = rows
+    r["rows"] = rows + (r["rows"] if r.get("python_probe") else [])
     r["limits"].append(
         "Comparison uses exact source bytes, including whitespace. Renames may appear as removals and additions. A change does not identify its author."
     )
