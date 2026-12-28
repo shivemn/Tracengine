@@ -16,18 +16,25 @@ from v3_extract import decode, encode, image_features, prepare
 
 os.environ["TRACENGINE_V3"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "services/api"))
+from tracengine import main  # noqa: E402
 from tracengine.detectors import weights  # noqa: E402
-from tracengine.main import app  # noqa: E402
+from tracengine.forensics import texture  # noqa: E402
 from tracengine.v3_model import restore  # noqa: E402
+from tracengine.v4_model import predict, unpack  # noqa: E402
 
 
 @torch.no_grad()
-def check(folder):
+def check(folder, version="v3"):
+    main.V4 = version == "v4"
     times, errors = [], []
-    params = weights("image", "v3")
-    model = restore(params)
-    with TestClient(app, headers={"X-Tracengine": "1"}) as client:
-        for shard in ["j0", "j1", "2", "s0", "s6", "coco", "wukong", "coco2"]:
+    params = weights("image", version)
+    model = restore(weights("image", "v3"))
+    shards = ["j0", "j1", "2", "s0", "s6", "coco", "wukong", "coco2"]
+    if version == "v4":
+        state = unpack(params)
+        shards.extend(["nano", "oi", "flickr", "flickrb"])
+    with TestClient(main.app, headers={"X-Tracengine": "1"}) as client:
+        for shard in shards:
             batch = next(pq.ParquetFile(folder / (shard + ".parquet")).iter_batches(batch_size=12))
             for row in batch.to_pylist():
                 blob = row["image"]["bytes"]
@@ -38,11 +45,17 @@ def check(folder):
                     ext = im.format.lower()
                 if ext not in ("jpeg", "png", "webp"):
                     continue
-                expected = model(torch.from_numpy(encode([prepare(rgb)]))).sigmoid().item()
+                pair = prepare(rgb)
+                logit = model(torch.from_numpy(encode([pair])))
+                expected = logit.sigmoid().item()
+                if version == "v4":
+                    expected = float(
+                        predict(np.concatenate([pair[1], texture(rgb), logit.numpy()]), state)
+                    )
                 start = time.perf_counter()
                 res = client.post(
                     "/api/scans",
-                    data={"kind": "image", "estimate": "1", "detector": "v3"},
+                    data={"kind": "image", "estimate": "1", "detector": version},
                     files={"file": ("photo." + ext, blob)},
                 )
                 times.append(time.perf_counter() - start)
@@ -50,7 +63,7 @@ def check(folder):
                 probe = res.json()["image_probe"]
                 errors.append(abs(probe["score"] - expected))
                 if (
-                    probe["model"] != "image-v3"
+                    probe["model"] != "image-" + version
                     or not errors[-1] < 1e-4
                     or probe["flag"] != (expected >= params["threshold"])
                 ):
@@ -69,4 +82,6 @@ def check(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    check(parser.parse_args().folder)
+    parser.add_argument("--version", choices=["v3", "v4"], default="v3")
+    args = parser.parse_args()
+    check(args.folder, args.version)

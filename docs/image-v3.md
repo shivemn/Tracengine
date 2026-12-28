@@ -55,7 +55,7 @@ $env:TRACENGINE_V3="1"
 docker compose up --build
 ```
 
-For native use, run `python services/api/tracengine/dino.py` once and set the same environment variable before starting Uvicorn. Choose the experimental image analysis option and then **Use Image Detector v3**. To restore the standard Docker build, set the variable to `"0"` and rebuild. See [API options](engineering.md#image-detector-v3-preview).
+For native use, run `python services/api/tracengine/dino.py` once and set the same environment variable before starting Uvicorn. Choose the experimental image analysis option and then choose **v3** under **Image detector**. To restore the standard Docker build, set the variable to `"0"` and rebuild. See [API options](engineering.md#image-detector-v3-preview).
 
 The additional encoder is 88.25 MB and the trained adapter file is about 101 KB. Across eight complete local API scans, one from each of eight evaluation shards, median response time was 1.076 seconds on the test CPU. Every decision matched the PyTorch reference. The largest absolute score difference was approximately 0.0000035. This is a numerical spot check and a small latency sample. It does not measure concurrent capacity.
 

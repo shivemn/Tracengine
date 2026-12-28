@@ -12,6 +12,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       TRACENGINE_V3: "1"
+      TRACENGINE_V4: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +39,7 @@ jobs:
       - run: docker compose config --quiet && docker compose up --build -d --wait
       - run: docker compose exec -T tracengine tesseract --list-langs | grep -x eng
       - run: docker compose exec -T -e PYTHONPATH=services/api tracengine python -c "from tracengine.detectors import weights; from tracengine.vision import encoder; assert encoder() and weights('image','v2') and weights('python')"
-      - name: Scan a generated test pattern through the v3 container API
+      - name: Scan a generated test pattern through both preview detectors in Docker
         run: |
           python - <<'PYTHON'
           import io
@@ -49,12 +50,13 @@ jobs:
           data = io.BytesIO()
           pixels = np.random.default_rng(567).integers(0, 256, (288, 320, 3), dtype=np.uint8)
           Image.fromarray(pixels).save(data, format="PNG")
-          res = httpx.post("http://127.0.0.1:8000/api/scans",
-              headers={"X-Tracengine": "1"},
-              data={"kind": "image", "estimate": "1", "detector": "v3"},
-              files={"file": ("test.png", data.getvalue())}, timeout=45)
-          res.raise_for_status()
-          assert res.json()["image_probe"]["model"] == "image-v3"
+          for version in ("v3", "v4"):
+              res = httpx.post("http://127.0.0.1:8000/api/scans",
+                  headers={"X-Tracengine": "1"},
+                  data={"kind": "image", "estimate": "1", "detector": version},
+                  files={"file": ("test.png", data.getvalue())}, timeout=45)
+              res.raise_for_status()
+              assert res.json()["image_probe"]["model"] == "image-" + version
           PYTHON
       - run: curl --fail http://127.0.0.1:8000/api/health && curl --fail -H "X-Tracengine:1" -F kind=document -F file=@requirements.txt http://127.0.0.1:8000/api/scans
       - if: always()

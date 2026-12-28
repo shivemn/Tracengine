@@ -137,30 +137,40 @@ sys.stdout.buffer.write(b.getvalue())
   expect(raw).not.toContain("7300");
 });
 
-test("v3 requires an explicit choice on enabled servers", async ({ page }) => {
-  test.skip(process.env.TRACENGINE_V3 !== "1", "Optional encoder required");
-  const buffer = execFileSync("python", [
-    "-c",
-    `
+for (const version of ["v3", "v4"]) {
+  test(
+    version + " requires an explicit choice on enabled servers",
+    async ({ page }) => {
+      test.skip(
+        process.env["TRACENGINE_" + version.toUpperCase()] !== "1",
+        "Optional encoder required",
+      );
+      const buffer = execFileSync("python", [
+        "-c",
+        `
 import sys
 import numpy as np
 from PIL import Image
 Image.fromarray(np.random.default_rng(1).integers(0,256,(320,320,3),dtype=np.uint8)).save(sys.stdout.buffer,'PNG')
 `,
-  ]);
-  await page.goto("/");
-  await page
-    .getByLabel("Choose file")
-    .setInputFiles({ name: "photo.png", mimeType: "image/png", buffer });
-  const select = page.getByRole("checkbox", { name: /Use Image Detector v3/ });
-  await expect(select).toHaveCount(0);
-  await page.getByRole("checkbox", { name: /experimental AI/ }).check();
-  await expect(select).not.toBeChecked();
-  await select.check();
-  await page.getByRole("button", { name: "Analyze file" }).click();
-  await expect(page.getByText(/image-v3 score/)).toBeVisible({
-    timeout: 15000,
-  });
-  await page.getByRole("button", { name: "Clear", exact: true }).click();
-  await expect(select).toHaveCount(0);
-});
+      ]);
+      await page.goto("/");
+      await page
+        .getByLabel("Choose file")
+        .setInputFiles({ name: "photo.png", mimeType: "image/png", buffer });
+      const select = page.getByRole("combobox", { name: /Image detector/ });
+      await expect(select).toHaveCount(0);
+      await page.getByRole("checkbox", { name: /experimental AI/ }).check();
+      await expect(select).toHaveValue("v2");
+      await select.selectOption(version);
+      await page.getByRole("button", { name: "Analyze file" }).click();
+      await expect(
+        page.getByText(new RegExp("image-" + version + " score")),
+      ).toBeVisible({
+        timeout: 15000,
+      });
+      await page.getByRole("button", { name: "Clear", exact: true }).click();
+      await expect(select).toHaveCount(0);
+    },
+  );
+}

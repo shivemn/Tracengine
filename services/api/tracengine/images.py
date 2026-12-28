@@ -173,8 +173,10 @@ def compare(ref, img, threshold=26):
     )
 
 
-def assess_image(img, report, v3=False):
+def assess_image(img, report, detector="v2"):
     """No network in a scan. Missing native encoder supports the legacy scorer only."""
+    if detector not in ("v2", "v3", "v4"):
+        raise ValueError("Unknown image detector")
     base = image_features(img)
     label = "Tracengine image model"
     if base is None:
@@ -185,18 +187,21 @@ def assess_image(img, report, v3=False):
             ]
         )
         return
-    if v3:
+    if detector in ("v3", "v4"):
         try:
-            from .dino_cpu import score as score_v3
+            if detector == "v4":
+                from .v4_model import score as score_image
+            else:
+                from .dino_cpu import score as score_image
 
-            params = weights("image", "v3")
-            score = score_v3(img)
+            params = weights("image", detector)
+            score = score_image(img)
             flag = score >= params["threshold"]
         except (OSError, ImportError, IndexError, KeyError, TypeError, ValueError, RuntimeError):
             report["findings"].append(
                 [
                     label,
-                    "Image v3 unavailable. Check the local encoder, adapter and CPU dependencies.",
+                    f"Image {detector} unavailable. Check the local encoder, adapter and CPU dependencies.",
                 ]
             )
             return
@@ -215,7 +220,7 @@ def assess_image(img, report, v3=False):
                 [label, "Unavailable. Check the v2 encoder and model installation."]
             )
             return
-    if not v3:
+    if detector == "v2":
         score, flag = predict(params, vector)
     report["image_probe"] = {
         "model": params["version"],
@@ -223,6 +228,10 @@ def assess_image(img, report, v3=False):
         "threshold": params["threshold"],
         "flag": flag,
     }
+    if detector == "v4":
+        report["limits"].append(
+            "V4 missed many compressed images and falsely flagged 11 of 188 real photos in the Synthbuster Plus benchmark. Check the original and its provenance before acting."
+        )
     outcome = "Review suggested" if flag else "Inconclusive"
     report["findings"].append(
         [
@@ -235,7 +244,7 @@ def assess_image(img, report, v3=False):
     )
 
 
-def analyze(name, data, reference=None, threshold=26, model=False, estimate=False, v3=False):
+def analyze(name, data, reference=None, threshold=26, model=False, estimate=False, detector="v2"):
     img, fmt, (w, h), software, markers = decode(name, data)
     state, actions = credentials(data, fmt)
     r = report(
@@ -269,7 +278,7 @@ def analyze(name, data, reference=None, threshold=26, model=False, estimate=Fals
     )
     r["previews"] = [["Submitted", preview(img)]]
     if estimate:
-        assess_image(img, r, v3)
+        assess_image(img, r, detector)
     if reference is None:
         evidence, overlay = inspect_copy_move(img)
         r["copy_move"] = evidence

@@ -54,7 +54,7 @@ def cpu():
     return load_cpu(weights("image", "v3"))
 
 
-def forward(pair, w, adapter):
+def forward(pair, w, adapter, *, logit=False):
     def dense(x, key):
         return x @ w[key + ".weight"].T + w[key + ".bias"]
 
@@ -102,6 +102,8 @@ def forward(pair, w, adapter):
     value = float(adapter["readout.weight"][0] @ z + adapter["readout.bias"][0])
     if not np.isfinite(value):
         raise ValueError("Invalid image score")
+    if logit:
+        return value
     return 1 / (1 + np.exp(-float(np.clip(value, -50, 50))).item())
 
 

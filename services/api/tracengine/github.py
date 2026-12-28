@@ -42,7 +42,7 @@ def snapshot(value, transport=None):
             verify=os.getenv("SSL_CERT_FILE") or True,
             follow_redirects=False,
             transport=transport,
-            headers={"User-Agent": "Tracengine/0.4", "Accept-Encoding": "identity"},
+            headers={"User-Agent": "Tracengine/0.5", "Accept-Encoding": "identity"},
         ) as client:
             commits = json.loads(
                 read(client, f"https://api.github.com/repos/{slug}/commits?per_page=30", 4 * MIB)

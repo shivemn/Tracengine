@@ -3,6 +3,7 @@ services:
     build:
       context: .
       args:
+        TRACENGINE_V4: "${TRACENGINE_V4:-0}"
         TRACENGINE_V3: "${TRACENGINE_V3:-0}"
     init: true
     ports:

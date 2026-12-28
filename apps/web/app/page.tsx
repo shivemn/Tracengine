@@ -150,7 +150,8 @@ export default function Home() {
     [drag, setDrag] = useState(false),
     [estimate, setEstimate] = useState(false),
     [canUseV3, setCanUseV3] = useState(false),
-    [v3, setV3] = useState(false),
+    [canUseV4, setCanUseV4] = useState(false),
+    [detector, setDetector] = useState("v2"),
     [model, setModel] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     info = useRef<HTMLDialogElement>(null);
@@ -162,13 +163,14 @@ export default function Home() {
       .then((j) => {
         setModel(!!j.model_enabled);
         setCanUseV3(!!j.image_v3);
+        setCanUseV4(!!j.image_v4);
       })
       .catch(() => {});
   }, []);
   function reset(next = mode) {
     setMode(next);
     setEstimate(false);
-    setV3(false);
+    setDetector("v2");
     setFile(undefined);
     setOther(undefined);
     setRepo("");
@@ -208,8 +210,8 @@ export default function Home() {
       const fd = new FormData();
       fd.append("kind", mode);
       if (!demo && estimate && mode !== "document") fd.append("estimate", "1");
-      if (!demo && estimate && mode === "image" && v3)
-        fd.append("detector", "v3");
+      if (!demo && estimate && mode === "image" && detector !== "v2")
+        fd.append("detector", detector);
       fd.append("threshold", String(demo ? 26 : tolerance));
       if (demo) {
         reset(mode);
@@ -484,7 +486,10 @@ export default function Home() {
                         <input
                           type="checkbox"
                           checked={estimate}
-                          onChange={(e) => setEstimate(e.target.checked)}
+                          onChange={(e) => {
+                            setEstimate(e.target.checked);
+                            setDetector("v2");
+                          }}
                         />
                         <span>
                           Include experimental AI analysis
@@ -496,20 +501,29 @@ export default function Home() {
                         </span>
                       </label>
                     )}
-                    {estimate && canUseV3 && mode === "image" && (
-                      <label className="probe">
-                        <input
-                          type="checkbox"
-                          checked={v3}
-                          onChange={(e) => setV3(e.target.checked)}
-                        />
-                        <span>
-                          Use Image Detector v3
+                    {estimate && (canUseV3 || canUseV4) && mode === "image" && (
+                      <label className="probe detector">
+                        Image detector
+                        <select
+                          value={detector}
+                          onChange={(e) => setDetector(e.target.value)}
+                        >
+                          <option value="v2">v2 · Standard</option>
+                          {canUseV3 && (
+                            <option value="v3">v3 · Transformer preview</option>
+                          )}
+                          {canUseV4 && (
+                            <option value="v4">
+                              v4 · Texture and transformer preview
+                            </option>
+                          )}
+                        </select>
+                        {detector === "v4" && (
                           <small>
-                            Research preview. Slower CPU scan with multi-scale
-                            frequency checks.
+                            Experimental. Results vary by generator and image
+                            quality. A low score leaves the origin uncertain.
                           </small>
-                        </span>
+                        )}
                       </label>
                     )}
                     {!busy && (
@@ -546,7 +560,7 @@ export default function Home() {
             <p className="caption">
               <Info size={15} />
               {mode === "image"
-                ? model && !(v3 && estimate)
+                ? model && !(detector !== "v2" && estimate)
                   ? "Experimental CPU model enabled. Scores are uncalibrated."
                   : "AI analysis is optional. Files are processed on this server."
                 : code

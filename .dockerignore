@@ -14,3 +14,4 @@
 !services/api/tracengine/*_v1.json
 !services/api/tracengine/*_v2.json
 !services/api/tracengine/*_v3.json
+!services/api/tracengine/*_v4.json

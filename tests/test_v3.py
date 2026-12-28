@@ -40,7 +40,7 @@ def test_spectra_and_eligibility():
     assert vector.shape == (816,) and np.isfinite(vector).all()
     assert np.allclose(dino.basis() @ dino.basis().T, np.eye(8), atol=1e-6)
     report = {"findings": []}
-    images.assess_image(np.zeros_like(pixels), report, True)
+    images.assess_image(np.zeros_like(pixels), report, "v3")
     assert "Skipped" in str(report) and "image_probe" not in report
 
 
@@ -51,7 +51,7 @@ def test_integrity_and_missing_encoder(monkeypatch, tmp_path):
     for _ in range(2):
         report = {"findings": []}
         images.assess_image(
-            np.random.default_rng(1).integers(0, 256, (324, 400, 3), dtype=np.uint8), report, True
+            np.random.default_rng(1).integers(0, 256, (324, 400, 3), dtype=np.uint8), report, "v3"
         )
         assert "unavailable" in str(report) and "image_probe" not in report
         fake.write_bytes(b"corrupt")

@@ -1,0 +1,491 @@
+{
+  "fit": {
+    "selection": {
+      "full": {
+        "epoch": 19,
+        "partial_auc": [
+          0.639464,
+          0.671702,
+          0.702318,
+          0.716442,
+          0.71933,
+          0.750021,
+          0.773089,
+          0.763038,
+          0.765206,
+          0.755621,
+          0.778924,
+          0.787047,
+          0.764202,
+          0.782137,
+          0.78463,
+          0.778336,
+          0.79629,
+          0.758993,
+          0.797307,
+          0.785843
+        ]
+      },
+      "local": {
+        "epoch": 16,
+        "partial_auc": [
+          0.619281,
+          0.627134,
+          0.671626,
+          0.664168,
+          0.698126,
+          0.682522,
+          0.692078,
+          0.693613,
+          0.69587,
+          0.696331,
+          0.70157,
+          0.720304,
+          0.703175,
+          0.713575,
+          0.693947,
+          0.725493,
+          0.712593,
+          0.695774,
+          0.71119,
+          0.70152
+        ]
+      }
+    },
+    "validation_partial_auc": 0.894727,
+    "mix": [
+      0.4124999940395355,
+      0.0,
+      0.13750000298023224,
+      0.44999998807907104
+    ],
+    "threshold": 0.8236792151624979,
+    "calibration": {
+      "positives": 1426,
+      "negatives": 830,
+      "tp": 1080,
+      "fp": 4,
+      "recall": 0.75736,
+      "fpr": 0.00482,
+      "auc": 0.98421,
+      "accuracy": 0.84486,
+      "balanced_accuracy": 0.87627
+    },
+    "worst_view_false_alarms": 4,
+    "controls": 830
+  },
+  "coverage": {
+    "j0": {
+      "input": 1000,
+      "eligible": 843,
+      "retained": 843,
+      "copies": 0
+    },
+    "j1": {
+      "input": 1000,
+      "eligible": 857,
+      "retained": 435,
+      "copies": 0
+    },
+    "2": {
+      "input": 2500,
+      "eligible": 2397,
+      "retained": 2393,
+      "copies": 0
+    },
+    "s0": {
+      "input": 312,
+      "eligible": 301,
+      "retained": 301,
+      "copies": 52
+    },
+    "s1": {
+      "input": 311,
+      "eligible": 306,
+      "retained": 305,
+      "copies": 58
+    },
+    "s2": {
+      "input": 311,
+      "eligible": 297,
+      "retained": 293,
+      "copies": 67
+    },
+    "s3": {
+      "input": 311,
+      "eligible": 306,
+      "retained": 305,
+      "copies": 43
+    },
+    "s4": {
+      "input": 311,
+      "eligible": 297,
+      "retained": 297,
+      "copies": 47
+    },
+    "s5": {
+      "input": 311,
+      "eligible": 305,
+      "retained": 304,
+      "copies": 53
+    },
+    "s6": {
+      "input": 311,
+      "eligible": 295,
+      "retained": 293,
+      "copies": 53
+    },
+    "s7": {
+      "input": 311,
+      "eligible": 307,
+      "retained": 304,
+      "copies": 55
+    },
+    "s8": {
+      "input": 311,
+      "eligible": 302,
+      "retained": 299,
+      "copies": 62
+    },
+    "coco": {
+      "input": 2503,
+      "eligible": 2315,
+      "retained": 2302,
+      "copies": 0
+    },
+    "wukong": {
+      "input": 700,
+      "eligible": 675,
+      "retained": 675,
+      "copies": 144
+    },
+    "coco2": {
+      "input": 2503,
+      "eligible": 2356,
+      "retained": 2099,
+      "copies": 395
+    },
+    "nano": {
+      "input": 306,
+      "eligible": 304,
+      "retained": 304,
+      "copies": 52
+    },
+    "oi": {
+      "input": 1630,
+      "eligible": 1468,
+      "retained": 1460,
+      "copies": 302
+    },
+    "flickr": {
+      "input": 3223,
+      "eligible": 3106,
+      "retained": 3091,
+      "copies": 0
+    },
+    "flickrb": {
+      "input": 3223,
+      "eligible": 3077,
+      "retained": 3066,
+      "copies": 0
+    },
+    "j2": {
+      "input": 520,
+      "eligible": 444,
+      "retained": 444,
+      "copies": 152
+    },
+    "j3": {
+      "input": 520,
+      "eligible": 440,
+      "retained": 439,
+      "copies": 166
+    },
+    "j4": {
+      "input": 520,
+      "eligible": 436,
+      "retained": 429,
+      "copies": 143
+    },
+    "j5": {
+      "input": 520,
+      "eligible": 446,
+      "retained": 442,
+      "copies": 147
+    },
+    "j6": {
+      "input": 520,
+      "eligible": 439,
+      "retained": 420,
+      "copies": 139
+    },
+    "j7": {
+      "input": 520,
+      "eligible": 427,
+      "retained": 385,
+      "copies": 124
+    },
+    "j8": {
+      "input": 520,
+      "eligible": 425,
+      "retained": 391,
+      "copies": 114
+    },
+    "j9": {
+      "input": 520,
+      "eligible": 432,
+      "retained": 432,
+      "copies": 159
+    },
+    "j10": {
+      "input": 520,
+      "eligible": 427,
+      "retained": 426,
+      "copies": 135
+    },
+    "0": {
+      "input": 1550,
+      "eligible": 1440,
+      "retained": 1357,
+      "copies": 484
+    },
+    "1": {
+      "input": 1550,
+      "eligible": 1410,
+      "retained": 1409,
+      "copies": 476
+    },
+    "3": {
+      "input": 1200,
+      "eligible": 765,
+      "retained": 763,
+      "copies": 261
+    },
+    "flux": {
+      "input": 1200,
+      "eligible": 1143,
+      "retained": 1140,
+      "copies": 354
+    },
+    "sdxl": {
+      "input": 1200,
+      "eligible": 1162,
+      "retained": 1162,
+      "copies": 384
+    },
+    "div": {
+      "input": 100,
+      "eligible": 97,
+      "retained": 97,
+      "copies": 28
+    },
+    "imagen": {
+      "input": 212,
+      "eligible": 203,
+      "retained": 203,
+      "copies": 74
+    },
+    "imagen1": {
+      "input": 247,
+      "eligible": 234,
+      "retained": 234,
+      "copies": 84
+    },
+    "imagen2": {
+      "input": 221,
+      "eligible": 188,
+      "retained": 188,
+      "copies": 57
+    },
+    "imagen3": {
+      "input": 243,
+      "eligible": 224,
+      "retained": 224,
+      "copies": 77
+    },
+    "imagen4": {
+      "input": 237,
+      "eligible": 217,
+      "retained": 215,
+      "copies": 64
+    },
+    "gpt": {
+      "input": 160,
+      "eligible": 147,
+      "retained": 146,
+      "copies": 54
+    }
+  },
+  "model_sha256": "bfdb52b003a8777cc6b4a3e1d67f6910709a96494faed5d61c492f16ba9601f2",
+  "splits": {
+    "julienlucas": {
+      "originals": 1278,
+      "copies": 0,
+      "sources": {
+        "julienlucas-1": 870,
+        "julienlucas-0": 408
+      }
+    },
+    "rawal": {
+      "originals": 2393,
+      "copies": 0,
+      "sources": {
+        "rawal-1": 808,
+        "rawal-0": 1585
+      }
+    },
+    "synthbuster": {
+      "originals": 2701,
+      "copies": 490,
+      "sources": {
+        "dalle2-1": 189,
+        "dalle3-1": 200,
+        "firefly-1": 200,
+        "glide-1": 177,
+        "midjourney-v5-1": 195,
+        "stable-diffusion-1-3-1": 199,
+        "stable-diffusion-1-4-1": 199,
+        "stable-diffusion-2-1": 183,
+        "stable-diffusion-xl-1": 199,
+        "raise1k-0": 188,
+        "FLUX.1-schnell-1": 190,
+        "imagen3-1": 196,
+        "FLUX.1-dev-1": 194,
+        "SD3-medium-1": 192
+      }
+    },
+    "coco": {
+      "originals": 2302,
+      "copies": 0,
+      "sources": {
+        "coco-0": 2302
+      }
+    },
+    "wukong": {
+      "originals": 675,
+      "copies": 144,
+      "sources": {
+        "wukong-1": 675
+      }
+    },
+    "coco2": {
+      "originals": 2099,
+      "copies": 395,
+      "sources": {
+        "coco2-0": 2099
+      }
+    },
+    "nano": {
+      "originals": 304,
+      "copies": 52,
+      "sources": {
+        "nano-1": 304
+      }
+    },
+    "oi": {
+      "originals": 1460,
+      "copies": 302,
+      "sources": {
+        "oi-0": 1460
+      }
+    },
+    "flickr": {
+      "originals": 6157,
+      "copies": 0,
+      "sources": {
+        "flickr-0": 3091,
+        "flickrb-0": 3066
+      }
+    },
+    "validation": {
+      "originals": 1659,
+      "copies": 562,
+      "sources": {
+        "julienlucas-1": 259,
+        "julienlucas-0": 346,
+        "rawal-0": 334,
+        "rawal-1": 220,
+        "flux-1": 160,
+        "sdxl-1": 151,
+        "div-0": 13,
+        "4o-26-3-25-1": 16,
+        "imagen-4.0-ultra-generate-exp-05-20-1": 20,
+        "aurora-20-1-25-1": 10,
+        "dalle-3-1": 13,
+        "flux-1-pro-1": 13,
+        "flux-1.1-pro-1": 14,
+        "halfmoon-4-4-25-1": 12,
+        "hidream-I1-full-1": 8,
+        "ideogram-1": 8,
+        "janus-7b-1": 10,
+        "stable-diffusion-3-1": 8,
+        "frames-23-1-25-1": 5,
+        "imagen-3-1": 5,
+        "lumina-17-2-25-1": 5,
+        "midjourney-5.2-1": 5,
+        "recraft-v2-1": 6,
+        "gpt-1": 18
+      }
+    },
+    "calibration": {
+      "originals": 2256,
+      "copies": 762,
+      "sources": {
+        "julienlucas-1": 393,
+        "julienlucas-0": 376,
+        "rawal-0": 434,
+        "rawal-1": 285,
+        "flux-1": 253,
+        "sdxl-1": 236,
+        "div-0": 20,
+        "4o-26-3-25-1": 11,
+        "imagen-4.0-ultra-generate-exp-05-20-1": 29,
+        "aurora-20-1-25-1": 15,
+        "dalle-3-1": 17,
+        "flux-1-pro-1": 18,
+        "flux-1.1-pro-1": 10,
+        "frames-23-1-25-1": 18,
+        "halfmoon-4-4-25-1": 17,
+        "hidream-I1-full-1": 13,
+        "ideogram-1": 10,
+        "janus-7b-1": 15,
+        "midjourney-5.2-1": 13,
+        "recraft-v2-1": 13,
+        "stable-diffusion-3-1": 13,
+        "imagen-3-1": 12,
+        "lumina-17-2-25-1": 5,
+        "gpt-1": 30
+      }
+    },
+    "train": {
+      "originals": 7031,
+      "copies": 2352,
+      "sources": {
+        "julienlucas-1": 1162,
+        "julienlucas-0": 1272,
+        "rawal-0": 1352,
+        "rawal-1": 904,
+        "flux-1": 727,
+        "sdxl-1": 775,
+        "div-0": 64,
+        "4o-26-3-25-1": 35,
+        "imagen-4.0-ultra-generate-exp-05-20-1": 82,
+        "aurora-20-1-25-1": 48,
+        "dalle-3-1": 35,
+        "flux-1-pro-1": 42,
+        "flux-1.1-pro-1": 43,
+        "frames-23-1-25-1": 45,
+        "halfmoon-4-4-25-1": 29,
+        "hidream-I1-full-1": 36,
+        "ideogram-1": 37,
+        "imagen-3-1": 39,
+        "janus-7b-1": 57,
+        "midjourney-5.2-1": 38,
+        "recraft-v2-1": 40,
+        "stable-diffusion-3-1": 48,
+        "lumina-17-2-25-1": 23,
+        "gpt-1": 98
+      }
+    }
+  }
+}

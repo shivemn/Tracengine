@@ -602,3 +602,19 @@ dialog h3 {
   font-size: 14px;
   margin: 8px 0 12px;
 }
+.probe.detector {
+  display: block;
+  margin-left: 30px;
+}
+.detector select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  background: white;
+  margin: 5px 0;
+  padding: 9px;
+  border: 1px solid #afb6dc;
+  border-radius: 9px;
+}

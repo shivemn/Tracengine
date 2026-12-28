@@ -2,9 +2,9 @@
 
 ## Request flow
 
-The static Next.js application sends multipart form data to FastAPI. The coordinator rejects unsupported or over-limit fields, limits in-flight jobs to two per server process (one when v3 or SigLIP is configured), closes file handles and sends a bounded message via stdin to a new Python worker. Reports return via stdout. No durable queue or database is needed for this local workflow.
+The static Next.js application sends multipart form data to FastAPI. The coordinator rejects unsupported or over-limit fields, limits in-flight jobs to two per server process (one when v3, v4 or SigLIP is configured), closes file handles and sends a bounded message via stdin to a new Python worker. Reports return via stdout. No durable queue or database is needed for this local workflow.
 
-- `GET /api/health` reports server version, v3 configuration (`image_v3`) and SigLIP configuration (`model_enabled`). It is not a model readiness check.
+- `GET /api/health` reports server version, detector configuration (`image_v3`, `image_v4`) and SigLIP configuration (`model_enabled`). It is not a model readiness check.
 - `POST /api/scans` requires the header `X-Tracengine: 1`, a known Content-Length, and form field `kind` equal to `image`, `code` or `document`. Send `file` or a public GitHub slug in `repo` for code. Add the optional `reference` or `trace`. Image tolerance is an integer `threshold` from 5 to 80, default 26.
 - Optional multipart field `estimate=1` requests the local model on the submitted image or Python files. Omit to skip. The `image_probe` result has a score, review threshold, flag and model version when eligible. For code, `python_probe` summarizes coverage and flags. Each listed file may have a `style` result. See the [image v2 evaluation](image-v2.md) and [Python benchmarks](benchmarks.md).
 - Responses contain a versioned report with metrics, findings, caveats, table rows and optional data-URL previews. Bad input returns 422, oversized files return 413, occupied slots return 429 and worker timeouts return 504. Do not log raw request or response bodies.
@@ -37,6 +37,12 @@ Docker runs `python services/api/tracengine/vision.py` at build time. Native use
 Set `TRACENGINE_V3=1` before the Compose build, or run `python services/api/tracengine/dino.py` and set the variable before starting a native server. The installer verifies the DINOv2-S encoder and stores it under `models/dino/`. The repository includes the trained adapter and review threshold. The scan worker uses NumPy, OpenCV and safetensors on CPU. It never downloads the encoder during a request.
 
 Send both `estimate=1` and `detector=v3` on an image request. An unknown detector, disabled v3, missing opt-in or use of v3 on another input type returns HTTP 422. A v3 request skips the separate SigLIP classifier. Eligible results carry `image_probe.model` equal to `image-v3`. A missing or unreadable encoder leaves the scan without a score and adds an availability finding. See [v3 results, stress tests and reproduction](image-v3.md).
+
+### Image Detector v4 preview
+
+Set `TRACENGINE_V4=1` before building in Compose or starting a native server. Native users install the DINOv2 encoder with the v3 setup command. The v4 runtime uses the bundled v3 transformer adapter and an additional CPU classifier. It checks the v3 file digest and v4 tensor digest. Enabling v4 leaves v3 selection off unless separately configured.
+
+Request `kind=image`, `estimate=1` and `detector=v4`. The response identifies the model as `image-v4`. V4 shares v3's eligibility rules, timeouts and single-worker limit. Ineligible images and model failures return a finding without an image score. The model never runs automatically or falls back to an older version. See the [evaluation protocol and results](image-v4.md).
 
 ### Separate optional SigLIP research classifier
 

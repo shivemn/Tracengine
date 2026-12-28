@@ -46,7 +46,7 @@ def analyze(req):
             req["threshold"],
             req["model"],
             req.get("estimate", False),
-            req.get("v3", False),
+            req.get("detector", "v2"),
         )
     if kind == "document":
         from . import documents
