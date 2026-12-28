@@ -14,6 +14,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && pip check
 COPY services/api/tracengine/vision.py services/api/tracengine/vision.py
 RUN python services/api/tracengine/vision.py
+ARG TRACENGINE_V3=0
+ENV TRACENGINE_V3=${TRACENGINE_V3}
+COPY services/api/tracengine/dino.py services/api/tracengine/dino.py
+RUN if [ "$TRACENGINE_V3" = 1 ]; then python services/api/tracengine/dino.py; fi
 COPY services/api/ services/api/
 COPY --from=web /web/out apps/web/out
 USER 10001:10001

@@ -1,0 +1,30 @@
+{
+  "ADM.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/GenImage_ADM/resolve/1995f2193243dca5d2ccbe1fba4a932119ed6925/data/train-00000-of-00046.parquet",
+    "sha256": "3288abf4e5e666f6fd691a93995983afd6a00d969a41ce97a94331e57f6e098c"
+  },
+  "VQDM.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/GenImage_VQDM/resolve/864fb24bdd342f6a5345b969b2f5ef8927067520/data/train-00000-of-00032.parquet",
+    "sha256": "e4975eb9729f3f65798bab3602e6b57486aade9c86ce45d830f83ae0aa0af4bf"
+  },
+  "glide.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/GenImage_glide/resolve/86339ebc9f48265f699b44084c50f3569724da32/data/train-00000-of-00021.parquet",
+    "sha256": "5fa94bc3d39e373eca55bd29603b0d833ba37a5f4252198448b1a28fb9ac039d"
+  },
+  "wukong.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/GenImage_wukong/resolve/49d7f5e14a5b8fd4e2dfffb88e6c4fc39de51e1d/data/train-00000-of-00157.parquet",
+    "sha256": "660026732f2d840f679bc94decd8a879263ee586428f06a21e25c5c019ba26e6"
+  },
+  "coco2.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/MS-COCO-unique/resolve/21aa022d20f360544a30e0c5a303b4c2bdbec8b5/data/test-00001-of-00002.parquet",
+    "sha256": "d42ef0be7f9e3ab303ed5bd99fca0151cfd453b9c65a276aa96a344083a756b4"
+  },
+  "3.parquet": {
+    "url": "https://huggingface.co/datasets/Parveshiiii/AI-vs-Real/resolve/bce7ac5b95c36c5013389341b94c75aa44882165/data/train-00003-of-00005.parquet",
+    "sha256": "f1bc98e9147e7736e3197366e698f3a31a41b48617de0a0316ef27f8d6afb22a"
+  },
+  "MidJourney.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/GenImage_MidJourney/resolve/583d750ace927061a1159de64ca65b82f784f661/data/train-00000-of-00402.parquet",
+    "sha256": "0451648aab92a46fd072b1bf3c02049483ad4002ef8f67c45e5e5b1f704266bd"
+  }
+}

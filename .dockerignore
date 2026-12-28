@@ -13,3 +13,4 @@
 !apps/web/next.config.mjs
 !services/api/tracengine/*_v1.json
 !services/api/tracengine/*_v2.json
+!services/api/tracengine/*_v3.json

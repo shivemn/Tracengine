@@ -14,14 +14,15 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .core import MAX_FILE, MIB
 
-app = FastAPI(title="Tracengine", version="0.3.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="Tracengine", version="0.4.0", docs_url=None, redoc_url=None)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=os.getenv("TRACENGINE_HOSTS", "localhost,127.0.0.1,testserver").split(","),
 )
 WEB = Path(__file__).resolve().parents[3] / "apps/web/out"
 MODEL = os.getenv("TRACENGINE_MODEL") == "1"
-SLOTS = asyncio.Semaphore(1 if MODEL else 2)
+V3 = os.getenv("TRACENGINE_V3") == "1"
+SLOTS = asyncio.Semaphore(1 if MODEL or V3 else 2)
 
 
 @app.middleware("http")
@@ -57,7 +58,7 @@ async def headers(request: Request, call_next):
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "model_enabled": MODEL, "version": app.version}
+    return {"status": "ok", "model_enabled": MODEL, "version": app.version, "image_v3": V3}
 
 
 async def job(payload):
@@ -129,12 +130,18 @@ async def scan(request: Request):
                 raise HTTPException(422, "Select a valid scan type.")
             if not isinstance(threshold, str) or threshold not in {str(i) for i in range(5, 81)}:
                 raise HTTPException(422, "Tolerance must be between 5 and 80.")
+            v3 = form.get("detector") == "v3"
+            if form.get("detector") not in (None, "v2", "v3") or (
+                v3 and (not V3 or kind != "image" or form.get("estimate") != "1")
+            ):
+                raise HTTPException(422, "Select an enabled detector for an opted-in image scan.")
             payload = dict(
+                v3=v3,
                 kind=kind,
                 repo=repo.strip(),
                 threshold=int(threshold),
                 estimate=form.get("estimate") == "1",
-                model=MODEL and kind == "image",
+                model=MODEL and kind == "image" and not v3,
             )
             for key in ["file", "reference", "trace"]:
                 field = form.get(key)

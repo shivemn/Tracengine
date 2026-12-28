@@ -149,6 +149,8 @@ export default function Home() {
     [preview, setPreview] = useState(0),
     [drag, setDrag] = useState(false),
     [estimate, setEstimate] = useState(false),
+    [canUseV3, setCanUseV3] = useState(false),
+    [v3, setV3] = useState(false),
     [model, setModel] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     info = useRef<HTMLDialogElement>(null);
@@ -157,12 +159,16 @@ export default function Home() {
   useEffect(() => {
     fetch("/api/health")
       .then((r) => r.json())
-      .then((j) => setModel(!!j.model_enabled))
+      .then((j) => {
+        setModel(!!j.model_enabled);
+        setCanUseV3(!!j.image_v3);
+      })
       .catch(() => {});
   }, []);
   function reset(next = mode) {
     setMode(next);
     setEstimate(false);
+    setV3(false);
     setFile(undefined);
     setOther(undefined);
     setRepo("");
@@ -202,6 +208,8 @@ export default function Home() {
       const fd = new FormData();
       fd.append("kind", mode);
       if (!demo && estimate && mode !== "document") fd.append("estimate", "1");
+      if (!demo && estimate && mode === "image" && v3)
+        fd.append("detector", "v3");
       fd.append("threshold", String(demo ? 26 : tolerance));
       if (demo) {
         reset(mode);
@@ -488,6 +496,22 @@ export default function Home() {
                         </span>
                       </label>
                     )}
+                    {estimate && canUseV3 && mode === "image" && (
+                      <label className="probe">
+                        <input
+                          type="checkbox"
+                          checked={v3}
+                          onChange={(e) => setV3(e.target.checked)}
+                        />
+                        <span>
+                          Use Image Detector v3
+                          <small>
+                            Research preview. Slower CPU scan with multi-scale
+                            frequency checks.
+                          </small>
+                        </span>
+                      </label>
+                    )}
                     {!busy && (
                       <button className="primary full" type="submit">
                         Analyze{" "}
@@ -522,7 +546,7 @@ export default function Home() {
             <p className="caption">
               <Info size={15} />
               {mode === "image"
-                ? model
+                ? model && !(v3 && estimate)
                   ? "Experimental CPU model enabled. Scores are uncalibrated."
                   : "AI analysis is optional. Files are processed on this server."
                 : code

@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 18
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      TRACENGINE_V3: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +29,7 @@ jobs:
       - run: ruff check services tests ml && ruff format --check services tests ml
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
       - run: python services/api/tracengine/vision.py
+      - run: python services/api/tracengine/dino.py
       - run: python -m pytest -q && python ml/check_pairs.py
       - run: npm ci && npm run build && npm run typecheck
         working-directory: apps/web
@@ -36,6 +38,24 @@ jobs:
       - run: docker compose config --quiet && docker compose up --build -d --wait
       - run: docker compose exec -T tracengine tesseract --list-langs | grep -x eng
       - run: docker compose exec -T -e PYTHONPATH=services/api tracengine python -c "from tracengine.detectors import weights; from tracengine.vision import encoder; assert encoder() and weights('image','v2') and weights('python')"
+      - name: Scan a generated test pattern through the v3 container API
+        run: |
+          python - <<'PYTHON'
+          import io
+          import httpx
+          import numpy as np
+          from PIL import Image
+
+          data = io.BytesIO()
+          pixels = np.random.default_rng(567).integers(0, 256, (288, 320, 3), dtype=np.uint8)
+          Image.fromarray(pixels).save(data, format="PNG")
+          res = httpx.post("http://127.0.0.1:8000/api/scans",
+              headers={"X-Tracengine": "1"},
+              data={"kind": "image", "estimate": "1", "detector": "v3"},
+              files={"file": ("test.png", data.getvalue())}, timeout=45)
+          res.raise_for_status()
+          assert res.json()["image_probe"]["model"] == "image-v3"
+          PYTHON
       - run: curl --fail http://127.0.0.1:8000/api/health && curl --fail -H "X-Tracengine:1" -F kind=document -F file=@requirements.txt http://127.0.0.1:8000/api/scans
       - if: always()
         run: docker compose down

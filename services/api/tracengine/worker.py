@@ -41,7 +41,12 @@ def analyze(req):
         from . import images
 
         return images.analyze(
-            *main, ref, req["threshold"], req["model"], req.get("estimate", False)
+            *main,
+            ref,
+            req["threshold"],
+            req["model"],
+            req.get("estimate", False),
+            req.get("v3", False),
         )
     if kind == "document":
         from . import documents

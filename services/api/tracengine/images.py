@@ -173,7 +173,7 @@ def compare(ref, img, threshold=26):
     )
 
 
-def assess_image(img, report):
+def assess_image(img, report, v3=False):
     """No network in a scan. Missing native encoder supports the legacy scorer only."""
     base = image_features(img)
     label = "Tracengine image model"
@@ -185,7 +185,22 @@ def assess_image(img, report):
             ]
         )
         return
-    if not vision.FILE.is_file():
+    if v3:
+        try:
+            from .dino_cpu import score as score_v3
+
+            params = weights("image", "v3")
+            score = score_v3(img)
+            flag = score >= params["threshold"]
+        except (OSError, ImportError, IndexError, KeyError, TypeError, ValueError, RuntimeError):
+            report["findings"].append(
+                [
+                    label,
+                    "Image v3 unavailable. Check the local encoder, adapter and CPU dependencies.",
+                ]
+            )
+            return
+    elif not vision.FILE.is_file():
         params = weights("image")
         vector = base
         report["limits"].append("The v2 encoder is absent. This scan used the older v1 model.")
@@ -200,7 +215,8 @@ def assess_image(img, report):
                 [label, "Unavailable. Check the v2 encoder and model installation."]
             )
             return
-    score, flag = predict(params, vector)
+    if not v3:
+        score, flag = predict(params, vector)
     report["image_probe"] = {
         "model": params["version"],
         "score": score,
@@ -219,7 +235,7 @@ def assess_image(img, report):
     )
 
 
-def analyze(name, data, reference=None, threshold=26, model=False, estimate=False):
+def analyze(name, data, reference=None, threshold=26, model=False, estimate=False, v3=False):
     img, fmt, (w, h), software, markers = decode(name, data)
     state, actions = credentials(data, fmt)
     r = report(
@@ -253,7 +269,7 @@ def analyze(name, data, reference=None, threshold=26, model=False, estimate=Fals
     )
     r["previews"] = [["Submitted", preview(img)]]
     if estimate:
-        assess_image(img, r)
+        assess_image(img, r, v3)
     if reference is None:
         evidence, overlay = inspect_copy_move(img)
         r["copy_move"] = evidence

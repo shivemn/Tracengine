@@ -1,0 +1,319 @@
+{
+  "coverage": {
+    "j0": {
+      "input": 1000,
+      "eligible": 843,
+      "retained": 843
+    },
+    "j1": {
+      "input": 1000,
+      "eligible": 857,
+      "retained": 435
+    },
+    "2": {
+      "input": 2500,
+      "eligible": 2397,
+      "retained": 2393
+    },
+    "s0": {
+      "input": 312,
+      "eligible": 301,
+      "retained": 301
+    },
+    "s1": {
+      "input": 311,
+      "eligible": 306,
+      "retained": 305
+    },
+    "s2": {
+      "input": 311,
+      "eligible": 297,
+      "retained": 293
+    },
+    "s3": {
+      "input": 311,
+      "eligible": 306,
+      "retained": 305
+    },
+    "s4": {
+      "input": 311,
+      "eligible": 297,
+      "retained": 297
+    },
+    "s5": {
+      "input": 311,
+      "eligible": 305,
+      "retained": 304
+    },
+    "s6": {
+      "input": 311,
+      "eligible": 295,
+      "retained": 293
+    },
+    "s7": {
+      "input": 311,
+      "eligible": 307,
+      "retained": 304
+    },
+    "s8": {
+      "input": 311,
+      "eligible": 302,
+      "retained": 299
+    },
+    "coco": {
+      "input": 2503,
+      "eligible": 2315,
+      "retained": 2302
+    },
+    "wukong": {
+      "input": 700,
+      "eligible": 675,
+      "retained": 675
+    },
+    "coco2": {
+      "input": 2503,
+      "eligible": 2356,
+      "retained": 2239
+    },
+    "j2": {
+      "input": 1189,
+      "eligible": 1015,
+      "retained": 1013
+    },
+    "j3": {
+      "input": 1189,
+      "eligible": 1009,
+      "retained": 1005
+    },
+    "j4": {
+      "input": 1189,
+      "eligible": 999,
+      "retained": 986
+    },
+    "j5": {
+      "input": 1188,
+      "eligible": 1022,
+      "retained": 1014
+    },
+    "j6": {
+      "input": 1188,
+      "eligible": 982,
+      "retained": 931
+    },
+    "j7": {
+      "input": 1188,
+      "eligible": 969,
+      "retained": 854
+    },
+    "j8": {
+      "input": 1188,
+      "eligible": 982,
+      "retained": 899
+    },
+    "j9": {
+      "input": 1188,
+      "eligible": 976,
+      "retained": 974
+    },
+    "j10": {
+      "input": 1188,
+      "eligible": 970,
+      "retained": 967
+    },
+    "0": {
+      "input": 4000,
+      "eligible": 3700,
+      "retained": 3332
+    },
+    "1": {
+      "input": 2500,
+      "eligible": 2283,
+      "retained": 2281
+    },
+    "ADM": {
+      "input": 700,
+      "eligible": 656,
+      "retained": 656
+    },
+    "VQDM": {
+      "input": 700,
+      "eligible": 600,
+      "retained": 591
+    },
+    "glide": {
+      "input": 700,
+      "eligible": 547,
+      "retained": 546
+    },
+    "3": {
+      "input": 2500,
+      "eligible": 1558,
+      "retained": 1547
+    },
+    "MidJourney": {
+      "input": 403,
+      "eligible": 384,
+      "retained": 382
+    }
+  },
+  "training": {
+    "validation_partial_auc": [
+      0.90534,
+      0.92657,
+      0.933178,
+      0.941896,
+      0.940217,
+      0.942486,
+      0.947566,
+      0.944985,
+      0.94457,
+      0.946039,
+      0.944396,
+      0.943988,
+      0.940571,
+      0.942504,
+      0.941343,
+      0.937677,
+      0.942852,
+      0.939031,
+      0.945525,
+      0.935953,
+      0.942398,
+      0.942191,
+      0.935681,
+      0.935789
+    ],
+    "selected_epoch": 7,
+    "update_norm": 2.303096294403076,
+    "threshold": 0.9378261566162109,
+    "calibration": {
+      "positives": 1735,
+      "negatives": 1847,
+      "tp": 1112,
+      "fp": 9,
+      "recall": 0.64092,
+      "fpr": 0.00487,
+      "auc": 0.96516,
+      "accuracy": 0.82356,
+      "balanced_accuracy": 0.81802
+    },
+    "calibration_by_source": {
+      "ADM": {
+        "positives": 121,
+        "negatives": 0,
+        "tp": 116,
+        "fp": 0,
+        "recall": 0.95868
+      },
+      "MidJourney": {
+        "positives": 75,
+        "negatives": 0,
+        "tp": 67,
+        "fp": 0,
+        "recall": 0.89333
+      },
+      "VQDM": {
+        "positives": 113,
+        "negatives": 0,
+        "tp": 99,
+        "fp": 0,
+        "recall": 0.87611
+      },
+      "glide": {
+        "positives": 108,
+        "negatives": 0,
+        "tp": 105,
+        "fp": 0,
+        "recall": 0.97222
+      },
+      "julienlucas": {
+        "positives": 837,
+        "negatives": 892,
+        "tp": 300,
+        "fp": 8,
+        "recall": 0.35842,
+        "fpr": 0.00897,
+        "auc": 0.91502,
+        "accuracy": 0.68479,
+        "balanced_accuracy": 0.67473
+      },
+      "rawal": {
+        "positives": 481,
+        "negatives": 955,
+        "tp": 425,
+        "fp": 1,
+        "recall": 0.88358,
+        "fpr": 0.00105,
+        "auc": 0.99779,
+        "accuracy": 0.96031,
+        "balanced_accuracy": 0.94126
+      }
+    }
+  },
+  "counts": {
+    "julienlucas": {
+      "julienlucas-1": 870,
+      "julienlucas-0": 408
+    },
+    "rawal": {
+      "rawal-1": 808,
+      "rawal-0": 1585
+    },
+    "synthbuster": {
+      "dalle2-1": 189,
+      "dalle3-1": 200,
+      "firefly-1": 200,
+      "glide-1": 177,
+      "midjourney-v5-1": 195,
+      "stable-diffusion-1-3-1": 199,
+      "stable-diffusion-1-4-1": 199,
+      "stable-diffusion-2-1": 183,
+      "stable-diffusion-xl-1": 199,
+      "raise1k-0": 188,
+      "FLUX.1-schnell-1": 190,
+      "imagen3-1": 196,
+      "FLUX.1-dev-1": 194,
+      "SD3-medium-1": 192
+    },
+    "coco": {
+      "coco-0": 2302
+    },
+    "wukong": {
+      "wukong-1": 675
+    },
+    "coco2": {
+      "coco2-0": 2239
+    },
+    "calibration": {
+      "julienlucas-1": 837,
+      "julienlucas-0": 892,
+      "rawal-0": 955,
+      "rawal-1": 481,
+      "ADM-1": 121,
+      "VQDM-1": 113,
+      "glide-1": 108,
+      "MidJourney-1": 75
+    },
+    "validation": {
+      "julienlucas-1": 627,
+      "julienlucas-0": 710,
+      "rawal-0": 745,
+      "rawal-1": 347,
+      "ADM-1": 103,
+      "VQDM-1": 99,
+      "glide-1": 70,
+      "MidJourney-1": 62
+    },
+    "train": {
+      "julienlucas-1": 2634,
+      "julienlucas-0": 2943,
+      "rawal-0": 3179,
+      "rawal-1": 1453,
+      "ADM-1": 432,
+      "VQDM-1": 379,
+      "glide-1": 368,
+      "MidJourney-1": 245
+    }
+  },
+  "model_sha256": "99ae9fd4dac15039e26b8e65ad0febb93a4d726310366eb43c1fadfda0af6438"
+}

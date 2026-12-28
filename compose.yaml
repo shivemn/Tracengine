@@ -1,6 +1,9 @@
 services:
   tracengine:
-    build: .
+    build:
+      context: .
+      args:
+        TRACENGINE_V3: "${TRACENGINE_V3:-0}"
     init: true
     ports:
       - "127.0.0.1:8000:8000"
