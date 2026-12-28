@@ -15,7 +15,7 @@ docker compose up --build
 
 Open [localhost:8000](http://localhost:8000). Select **Try an example** for a scan with no personal files. The image example draws two store cards in your browser, changes a price digit and sends both through the real comparison pipeline. Switch to the aligned reference to check it. Stop with Ctrl+C. For later updates, run `git pull --ff-only` followed by `docker compose up --build`.
 
-No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes two small Tracengine models and English Tesseract OCR. The separate SigLIP experiment is excluded.
+No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes Image Detector v2, the Python classifier and English Tesseract OCR. It downloads a pinned 22.9 MB ViT-Tiny encoder once during setup. Image inference runs locally. The separate SigLIP experiment is excluded.
 
 ## What works
 
@@ -25,7 +25,7 @@ No accounts, API tokens, database, paid services or GPU are needed. Initial setu
 | Code | UTF-8 source, project ZIP, or a public GitHub owner/repository | Language and line counts, Python function inventory, optional Python style analysis, possible AI disclosure phrases, and recent GitHub co-author markers. Add a second source file or ZIP to see exact changes, or supply a trace record for line attribution. |
 | Document | PDF, DOCX, TXT or Markdown, plus an optional earlier copy | English OCR for scanned PDF pages, PDF page render changes, offline digital signature checks, DOCX tracked revision counts, and word-level differences with excerpts. |
 
-After choosing an image or project, select **Include experimental AI analysis** to see a review score. A high score can be a false alarm. Both models miss many AI examples. Read [measured results and limitations](docs/benchmarks.md) before interpreting a scan.
+After choosing an image or project, select **Include experimental AI analysis** to see a review score. A high score can be a false alarm. Both classifiers can miss AI examples. Read the [v2 image benchmarks](docs/image-v2.md) and [Python benchmarks](docs/benchmarks.md) before interpreting a scan.
 
 With one image, the two red boxes mark similar regions. They cannot determine copy direction or prove an edit. For PDFs the app checks signed bytes and reports revision coverage. Signer trust requires [configured roots](docs/engineering.md#document-support). Handwritten signatures are outside scope.
 
@@ -38,6 +38,7 @@ Use Python 3.12 and Node 24. From the repository root on Windows:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe services/api/tracengine/vision.py
 npm --prefix apps/web ci
 npm --prefix apps/web run build
 .\.venv\Scripts\python.exe -m uvicorn tracengine.main:app --app-dir services/api --host 127.0.0.1 --port 8000
@@ -49,10 +50,13 @@ On Linux or macOS:
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
+python services/api/tracengine/vision.py
 npm --prefix apps/web ci
 npm --prefix apps/web run build
 python -m uvicorn tracengine.main:app --app-dir services/api
 ```
+
+For native installs, the vision setup command verifies the encoder before saving it. Without that file, eligible scans explicitly report the v1 fallback. A failed integrity check disables image scoring.
 
 For native installs, add Tesseract with English data to PATH. Confirm that `tesseract --list-langs` lists `eng`. Missing Tesseract leaves OCR unavailable.
 

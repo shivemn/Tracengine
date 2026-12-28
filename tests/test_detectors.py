@@ -5,7 +5,7 @@ import io
 import numpy as np
 from fastapi.testclient import TestClient
 from PIL import Image
-from tracengine import images, source
+from tracengine import images, source, vision
 from tracengine.main import app
 from tracengine.manipulation import inspect_copy_move
 
@@ -29,7 +29,7 @@ def test_image_upload():
     )
     assert result.status_code == 200, result.text
     probe = result.json()["image_probe"]
-    assert probe["model"] == "image-v1"
+    assert probe["model"] == ("image-v2" if vision.FILE.is_file() else "image-v1")
     assert 0 <= probe["score"] <= 1
     assert probe["flag"] == (probe["score"] >= probe["threshold"])
 
@@ -80,3 +80,57 @@ def test_benchmarks_and_bundled_thresholds_stay_in_sync():
             stats = benchmark[split]
             assert round(stats["tp"] / stats["positives"], 4) == stats["recall"]
             assert round(stats["fp"] / stats["negatives"], 4) == stats["fpr"]
+
+
+def test_v2_benchmark_matches_shipped_artifacts():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from tracengine.detectors import weights
+    from tracengine.vision import DIGEST
+
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root / "ml/image_v2_benchmark.json").read_text())
+    model = weights("image", "v2")
+    blob = (root / "services/api/tracengine/image_v2.json").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(blob).hexdigest() == report["model_sha256"]
+    assert model["threshold"] == report["fit"]["threshold"]
+    assert model["encoder_sha256"] == DIGEST
+    assert len(model["coef"]) == len(model["center"]) == len(model["scale"]) == 1854
+    assert report["splits"]["calibration"]["image-v2"]["fpr"] <= 0.0075
+    for versions in report["splits"].values():
+        for count in ("positives", "negatives"):
+            assert versions["image-v1"][count] == versions["image-v2"][count]
+        for stats in versions.values():
+            if stats["positives"]:
+                assert round(stats["tp"] / stats["positives"], 5) == stats["recall"]
+            if stats["negatives"]:
+                assert round(stats["fp"] / stats["negatives"], 5) == stats["fpr"]
+
+
+def test_missing_and_corrupt_encoder(monkeypatch, tmp_path):
+
+    fake = tmp_path / "model.safetensors"
+    monkeypatch.setattr(vision, "FILE", fake)
+    vision.encoder.cache_clear()
+    pixels = encode(texture())
+    old = images.analyze("test.png", pixels, estimate=True)
+    assert old["image_probe"]["model"] == "image-v1"
+    assert "older v1" in str(old["limits"])
+    fake.write_bytes(b"bad weights")
+    r = images.analyze("test.png", pixels, estimate=True)
+    assert "image_probe" not in r
+    assert "Unavailable" in str(r["findings"])
+    assert "copy_move" in r
+
+
+def test_model_install_rejects_mismatched_download(monkeypatch, tmp_path):
+    import pytest
+
+    path = tmp_path / "weights"
+    monkeypatch.setattr(vision, "FILE", path)
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **kw: io.BytesIO(b"wrong"))
+    with pytest.raises(ValueError, match="Unexpected"):
+        vision.install()
+    assert not path.exists()

@@ -483,7 +483,7 @@ export default function Home() {
                           <small>
                             {code
                               ? "Python only. Style estimates are separate from recorded authorship."
-                              : "Photo model. Scores are uncalibrated and can be wrong."}
+                              : "For photos. Review scores can be wrong and do not measure a percentage of AI use."}
                           </small>
                         </span>
                       </label>

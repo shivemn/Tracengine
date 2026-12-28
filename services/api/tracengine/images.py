@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
+from . import vision
 from .core import clean, report, require
 from .detectors import image_features, predict, weights
 from .manipulation import inspect_copy_move
@@ -172,6 +173,52 @@ def compare(ref, img, threshold=26):
     )
 
 
+def assess_image(img, report):
+    """No network in a scan. Missing native encoder supports the legacy scorer only."""
+    base = image_features(img)
+    label = "Tracengine image model"
+    if base is None:
+        report["findings"].append(
+            [
+                label,
+                "Skipped. Input too small, flat, low contrast or outside supported proportions.",
+            ]
+        )
+        return
+    if not vision.FILE.is_file():
+        params = weights("image")
+        vector = base
+        report["limits"].append("The v2 encoder is absent. This scan used the older v1 model.")
+    else:
+        try:
+            params = weights("image", "v2")
+            if params["encoder_sha256"] != vision.DIGEST:
+                raise ValueError("Mismatched image model")
+            vector = np.concatenate((base, vision.embedding(img)))
+        except (ImportError, OSError, KeyError, ValueError):
+            report["findings"].append(
+                [label, "Unavailable. Check the v2 encoder and model installation."]
+            )
+            return
+    score, flag = predict(params, vector)
+    report["image_probe"] = {
+        "model": params["version"],
+        "score": score,
+        "threshold": params["threshold"],
+        "flag": flag,
+    }
+    outcome = "Review suggested" if flag else "Inconclusive"
+    report["findings"].append(
+        [
+            label,
+            f"{outcome}. {params['version']} score {score:.4f} on a 0–1 scale. Review threshold {params['threshold']:.4f}.",
+        ]
+    )
+    report["limits"].append(
+        "The score is uncalibrated. This photo model can miss generated images and flag real ones. It cannot measure AI usage or verify authenticity."
+    )
+
+
 def analyze(name, data, reference=None, threshold=26, model=False, estimate=False):
     img, fmt, (w, h), software, markers = decode(name, data)
     state, actions = credentials(data, fmt)
@@ -206,33 +253,7 @@ def analyze(name, data, reference=None, threshold=26, model=False, estimate=Fals
     )
     r["previews"] = [["Submitted", preview(img)]]
     if estimate:
-        vector = image_features(img)
-        if vector is None:
-            r["findings"].append(
-                [
-                    "Tracengine image model",
-                    "Skipped. Input too small, flat, low contrast or outside supported proportions.",
-                ]
-            )
-        else:
-            params = weights("image")
-            score, flag = predict(params, vector)
-            r["image_probe"] = {
-                "model": params["version"],
-                "score": score,
-                "threshold": params["threshold"],
-                "flag": flag,
-            }
-            outcome = "Review suggested" if flag else "Inconclusive"
-            r["findings"].append(
-                [
-                    "Tracengine image model",
-                    f"{outcome}. Experimental score {score:.4f} on a 0–1 scale. Review threshold {params['threshold']:.4f}.",
-                ]
-            )
-            r["limits"].append(
-                "This photo model examines a central crop. It misses many AI images and can flag real photos. Its score is uncalibrated. It cannot measure AI usage or verify authenticity."
-            )
+        assess_image(img, r)
     if reference is None:
         evidence, overlay = inspect_copy_move(img)
         r["copy_move"] = evidence

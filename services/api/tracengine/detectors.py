@@ -11,8 +11,10 @@ import numpy as np
 
 
 @cache
-def weights(kind):
-    return json.loads(Path(__file__).with_name(kind + "_v1.json").read_text(encoding="utf-8"))
+def weights(kind, version="v1"):
+    return json.loads(
+        Path(__file__).with_name(f"{kind}_{version}.json").read_text(encoding="utf-8")
+    )
 
 
 def predict(params, features):

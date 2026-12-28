@@ -27,6 +27,7 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt && python -m pip check
       - run: ruff check services tests ml && ruff format --check services tests ml
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+      - run: python services/api/tracengine/vision.py
       - run: python -m pytest -q && python ml/check_pairs.py
       - run: npm ci && npm run build && npm run typecheck
         working-directory: apps/web
@@ -34,7 +35,7 @@ jobs:
         working-directory: apps/web
       - run: docker compose config --quiet && docker compose up --build -d --wait
       - run: docker compose exec -T tracengine tesseract --list-langs | grep -x eng
-      - run: docker compose exec -T -e PYTHONPATH=services/api tracengine python -c "from tracengine.detectors import weights; assert weights('image') and weights('python')"
+      - run: docker compose exec -T -e PYTHONPATH=services/api tracengine python -c "from tracengine.detectors import weights; from tracengine.vision import encoder; assert encoder() and weights('image','v2') and weights('python')"
       - run: curl --fail http://127.0.0.1:8000/api/health && curl --fail -H "X-Tracengine:1" -F kind=document -F file=@requirements.txt http://127.0.0.1:8000/api/scans
       - if: always()
         run: docker compose down

@@ -1,0 +1,42 @@
+{
+  "s0.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00000-of-00009.parquet",
+    "sha256": "75284688cf12fb2fd20e58afb3e838d5811f39e0a37f9f555d2b0ccb3ef0ba81"
+  },
+  "s1.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00001-of-00009.parquet",
+    "sha256": "764ceaf06dd59b1af20858740a0f783c8575478ec8cf79efc02dc4ab63d8280a"
+  },
+  "s2.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00002-of-00009.parquet",
+    "sha256": "88df2548bb00f67cf4a26b5c986dcf4ef454d3fed973bd40ea1596e4b6eb63bc"
+  },
+  "s3.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00003-of-00009.parquet",
+    "sha256": "1fc8d049cfbd7050b0fe9b5fb686c69045f72caddce38124cc7de58e423e42a9"
+  },
+  "s4.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00004-of-00009.parquet",
+    "sha256": "7777265b741069c6a7a7fdcf31a6cb4cd24e98951b8ccfb62cfc9885b62627ed"
+  },
+  "s5.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00005-of-00009.parquet",
+    "sha256": "d51dfaa37582c9873387e47cdc35f6ea98834dd276b7a442ed2f43b53e49676b"
+  },
+  "s6.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00006-of-00009.parquet",
+    "sha256": "76c161f942a20e6ac86ffe11921e726e543e1c3a4a44fcf7042cf5a5276a833d"
+  },
+  "s7.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00007-of-00009.parquet",
+    "sha256": "fa6b1139280f9e33f463d16c3033190bf9e53737870428b7960d383e07d347ff"
+  },
+  "s8.parquet": {
+    "url": "https://huggingface.co/datasets/marco-willi/synthbuster-plus/resolve/dbfb72f1ee96e953ee5cff80c58832fe89e1d2b5/data/test-00008-of-00009.parquet",
+    "sha256": "6922a008773e96cf8bb6f6ad87fd931525eae82b449d9bcf4fa6f82e4487c6f4"
+  },
+  "coco.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/MS-COCO-unique/resolve/21aa022d20f360544a30e0c5a303b4c2bdbec8b5/data/test-00000-of-00002.parquet",
+    "sha256": "90cf3d2fe6fb74db624ed664fa42f319284cf9b1a6fd131ed828193ee8a433b8"
+  }
+}

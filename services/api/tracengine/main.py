@@ -14,7 +14,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .core import MAX_FILE, MIB
 
-app = FastAPI(title="Tracengine", version="0.2.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="Tracengine", version="0.3.0", docs_url=None, redoc_url=None)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=os.getenv("TRACENGINE_HOSTS", "localhost,127.0.0.1,testserver").split(","),

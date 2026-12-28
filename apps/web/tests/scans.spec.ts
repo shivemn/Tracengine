@@ -98,6 +98,7 @@ Image.fromarray(rgb).save(sys.stdout.buffer,"JPEG",quality=82)
     timeout: 15000,
   });
   await expect(page.getByText("Tracengine image model")).toBeVisible();
+  await expect(page.getByText(/image-v[12] score/)).toBeVisible();
   await page.getByRole("button", { name: "Submitted", exact: true }).click();
   await expect(page.getByAltText("Submitted")).toBeVisible();
 });

@@ -12,6 +12,8 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 tesseract-ocr tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && pip check
+COPY services/api/tracengine/vision.py services/api/tracengine/vision.py
+RUN python services/api/tracengine/vision.py
 COPY services/api/ services/api/
 COPY --from=web /web/out apps/web/out
 USER 10001:10001

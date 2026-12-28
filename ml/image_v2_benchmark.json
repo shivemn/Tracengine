@@ -1,0 +1,440 @@
+{
+  "coverage": {
+    "julienlucas": {
+      "input": 2000,
+      "ineligible": 300,
+      "retained": 1278,
+      "duplicate": 422
+    },
+    "rawal": {
+      "input": 2500,
+      "ineligible": 103,
+      "retained": 2393,
+      "duplicate": 4
+    },
+    "synthbuster": {
+      "input": 2800,
+      "ineligible": 84,
+      "retained": 2701,
+      "duplicate": 15
+    },
+    "coco": {
+      "input": 2503,
+      "ineligible": 188,
+      "retained": 2302,
+      "duplicate": 13
+    },
+    "julienlucas_development": {
+      "input": 5490,
+      "ineligible": 884,
+      "retained": 4487,
+      "duplicate": 119
+    },
+    "rawal_development": {
+      "input": 3700,
+      "ineligible": 306,
+      "retained": 3288,
+      "duplicate": 106
+    }
+  },
+  "fit": {
+    "validation_partial_auc": {
+      "10": 0.821759,
+      "100": 0.83529,
+      "1000": 0.834764,
+      "10000": 0.799827
+    },
+    "selected_alpha": 100,
+    "calibration_negatives": 801,
+    "threshold": 0.9750879702870887
+  },
+  "counts": {
+    "train": {
+      "rows": 6258,
+      "augmented": 1297,
+      "ai": 3045,
+      "real": 3213
+    },
+    "validation": {
+      "rows": 1186,
+      "augmented": 0,
+      "ai": 587,
+      "real": 599
+    },
+    "calibration": {
+      "rows": 1628,
+      "augmented": 0,
+      "ai": 827,
+      "real": 801
+    },
+    "julienlucas": {
+      "rows": 1278,
+      "augmented": 0,
+      "ai": 870,
+      "real": 408
+    },
+    "jpeg": {
+      "rows": 1275,
+      "augmented": 1275,
+      "ai": 867,
+      "real": 408
+    },
+    "rawal": {
+      "rows": 2393,
+      "augmented": 0,
+      "ai": 808,
+      "real": 1585
+    },
+    "synthbuster": {
+      "rows": 2701,
+      "augmented": 0,
+      "ai": 2513,
+      "real": 188
+    },
+    "coco": {
+      "rows": 2302,
+      "augmented": 0,
+      "ai": 0,
+      "real": 2302
+    }
+  },
+  "splits": {
+    "calibration": {
+      "image-v1": {
+        "positives": 827,
+        "negatives": 801,
+        "tp": 112,
+        "fp": 12,
+        "recall": 0.13543,
+        "fpr": 0.01498,
+        "auc": 0.75338,
+        "accuracy": 0.55344,
+        "balanced_accuracy": 0.56022
+      },
+      "image-v2": {
+        "positives": 827,
+        "negatives": 801,
+        "tp": 443,
+        "fp": 6,
+        "recall": 0.53567,
+        "fpr": 0.00749,
+        "auc": 0.94974,
+        "accuracy": 0.76044,
+        "balanced_accuracy": 0.76409
+      }
+    },
+    "julienlucas": {
+      "image-v1": {
+        "positives": 870,
+        "negatives": 408,
+        "tp": 94,
+        "fp": 8,
+        "recall": 0.10805,
+        "fpr": 0.01961,
+        "auc": 0.77117,
+        "accuracy": 0.38654,
+        "balanced_accuracy": 0.54422
+      },
+      "image-v2": {
+        "positives": 870,
+        "negatives": 408,
+        "tp": 226,
+        "fp": 6,
+        "recall": 0.25977,
+        "fpr": 0.01471,
+        "auc": 0.87444,
+        "accuracy": 0.49139,
+        "balanced_accuracy": 0.62253
+      }
+    },
+    "jpeg": {
+      "image-v1": {
+        "positives": 867,
+        "negatives": 408,
+        "tp": 84,
+        "fp": 7,
+        "recall": 0.09689,
+        "fpr": 0.01716,
+        "auc": 0.78561,
+        "accuracy": 0.38039,
+        "balanced_accuracy": 0.53986
+      },
+      "image-v2": {
+        "positives": 867,
+        "negatives": 408,
+        "tp": 204,
+        "fp": 5,
+        "recall": 0.23529,
+        "fpr": 0.01225,
+        "auc": 0.87215,
+        "accuracy": 0.47608,
+        "balanced_accuracy": 0.61152
+      }
+    },
+    "rawal": {
+      "image-v1": {
+        "positives": 808,
+        "negatives": 1585,
+        "tp": 113,
+        "fp": 11,
+        "recall": 0.13985,
+        "fpr": 0.00694,
+        "auc": 0.78197,
+        "accuracy": 0.70497,
+        "balanced_accuracy": 0.56646
+      },
+      "image-v2": {
+        "positives": 808,
+        "negatives": 1585,
+        "tp": 497,
+        "fp": 7,
+        "recall": 0.6151,
+        "fpr": 0.00442,
+        "auc": 0.96224,
+        "accuracy": 0.86711,
+        "balanced_accuracy": 0.80534
+      }
+    },
+    "synthbuster": {
+      "image-v1": {
+        "positives": 2513,
+        "negatives": 188,
+        "tp": 207,
+        "fp": 9,
+        "recall": 0.08237,
+        "fpr": 0.04787,
+        "auc": 0.56122,
+        "accuracy": 0.14291,
+        "balanced_accuracy": 0.51725,
+        "by_source": {
+          "FLUX.1-dev": {
+            "positives": 194,
+            "negatives": 0,
+            "tp": 16,
+            "fp": 0,
+            "recall": 0.08247
+          },
+          "FLUX.1-schnell": {
+            "positives": 190,
+            "negatives": 0,
+            "tp": 25,
+            "fp": 0,
+            "recall": 0.13158
+          },
+          "SD3-medium": {
+            "positives": 192,
+            "negatives": 0,
+            "tp": 25,
+            "fp": 0,
+            "recall": 0.13021
+          },
+          "dalle2": {
+            "positives": 189,
+            "negatives": 0,
+            "tp": 18,
+            "fp": 0,
+            "recall": 0.09524
+          },
+          "dalle3": {
+            "positives": 200,
+            "negatives": 0,
+            "tp": 23,
+            "fp": 0,
+            "recall": 0.115
+          },
+          "firefly": {
+            "positives": 200,
+            "negatives": 0,
+            "tp": 9,
+            "fp": 0,
+            "recall": 0.045
+          },
+          "glide": {
+            "positives": 177,
+            "negatives": 0,
+            "tp": 9,
+            "fp": 0,
+            "recall": 0.05085
+          },
+          "imagen3": {
+            "positives": 196,
+            "negatives": 0,
+            "tp": 21,
+            "fp": 0,
+            "recall": 0.10714
+          },
+          "midjourney-v5": {
+            "positives": 195,
+            "negatives": 0,
+            "tp": 11,
+            "fp": 0,
+            "recall": 0.05641
+          },
+          "raise1k": {
+            "positives": 0,
+            "negatives": 188,
+            "tp": 0,
+            "fp": 9,
+            "fpr": 0.04787
+          },
+          "stable-diffusion-1-3": {
+            "positives": 199,
+            "negatives": 0,
+            "tp": 22,
+            "fp": 0,
+            "recall": 0.11055
+          },
+          "stable-diffusion-1-4": {
+            "positives": 199,
+            "negatives": 0,
+            "tp": 14,
+            "fp": 0,
+            "recall": 0.07035
+          },
+          "stable-diffusion-2": {
+            "positives": 183,
+            "negatives": 0,
+            "tp": 8,
+            "fp": 0,
+            "recall": 0.04372
+          },
+          "stable-diffusion-xl": {
+            "positives": 199,
+            "negatives": 0,
+            "tp": 6,
+            "fp": 0,
+            "recall": 0.03015
+          }
+        }
+      },
+      "image-v2": {
+        "positives": 2513,
+        "negatives": 188,
+        "tp": 238,
+        "fp": 1,
+        "recall": 0.09471,
+        "fpr": 0.00532,
+        "auc": 0.63336,
+        "accuracy": 0.15735,
+        "balanced_accuracy": 0.54469,
+        "by_source": {
+          "FLUX.1-dev": {
+            "positives": 194,
+            "negatives": 0,
+            "tp": 15,
+            "fp": 0,
+            "recall": 0.07732
+          },
+          "FLUX.1-schnell": {
+            "positives": 190,
+            "negatives": 0,
+            "tp": 13,
+            "fp": 0,
+            "recall": 0.06842
+          },
+          "SD3-medium": {
+            "positives": 192,
+            "negatives": 0,
+            "tp": 8,
+            "fp": 0,
+            "recall": 0.04167
+          },
+          "dalle2": {
+            "positives": 189,
+            "negatives": 0,
+            "tp": 8,
+            "fp": 0,
+            "recall": 0.04233
+          },
+          "dalle3": {
+            "positives": 200,
+            "negatives": 0,
+            "tp": 96,
+            "fp": 0,
+            "recall": 0.48
+          },
+          "firefly": {
+            "positives": 200,
+            "negatives": 0,
+            "tp": 17,
+            "fp": 0,
+            "recall": 0.085
+          },
+          "glide": {
+            "positives": 177,
+            "negatives": 0,
+            "tp": 4,
+            "fp": 0,
+            "recall": 0.0226
+          },
+          "imagen3": {
+            "positives": 196,
+            "negatives": 0,
+            "tp": 21,
+            "fp": 0,
+            "recall": 0.10714
+          },
+          "midjourney-v5": {
+            "positives": 195,
+            "negatives": 0,
+            "tp": 15,
+            "fp": 0,
+            "recall": 0.07692
+          },
+          "raise1k": {
+            "positives": 0,
+            "negatives": 188,
+            "tp": 0,
+            "fp": 1,
+            "fpr": 0.00532
+          },
+          "stable-diffusion-1-3": {
+            "positives": 199,
+            "negatives": 0,
+            "tp": 6,
+            "fp": 0,
+            "recall": 0.03015
+          },
+          "stable-diffusion-1-4": {
+            "positives": 199,
+            "negatives": 0,
+            "tp": 6,
+            "fp": 0,
+            "recall": 0.03015
+          },
+          "stable-diffusion-2": {
+            "positives": 183,
+            "negatives": 0,
+            "tp": 6,
+            "fp": 0,
+            "recall": 0.03279
+          },
+          "stable-diffusion-xl": {
+            "positives": 199,
+            "negatives": 0,
+            "tp": 23,
+            "fp": 0,
+            "recall": 0.11558
+          }
+        }
+      }
+    },
+    "coco": {
+      "image-v1": {
+        "positives": 0,
+        "negatives": 2302,
+        "tp": 0,
+        "fp": 136,
+        "fpr": 0.05908
+      },
+      "image-v2": {
+        "positives": 0,
+        "negatives": 2302,
+        "tp": 0,
+        "fp": 15,
+        "fpr": 0.00652
+      }
+    }
+  },
+  "model_sha256": "794bb84e0e786720a8d2b15dc600b6748c77dabf4a4019f332f8bf9d174be302"
+}

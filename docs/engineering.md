@@ -6,7 +6,7 @@ The static Next.js application sends multipart form data to FastAPI. The coordin
 
 - `GET /api/health` reports server version and whether the separate SigLIP classifier is configured. It is not a model readiness check.
 - `POST /api/scans` requires the header `X-Tracengine: 1`, a known Content-Length, and form field `kind` equal to `image`, `code` or `document`. Send `file` or a public GitHub slug in `repo` for code. Add the optional `reference` or `trace`. Image tolerance is an integer `threshold` from 5 to 80, default 26.
-- Optional multipart field `estimate=1` requests the local model on the submitted image or Python files. Omit to skip. The `image_probe` result has a score, review threshold, flag and model version when eligible. For code, `python_probe` summarizes coverage and flags. Each listed file may have a `style` result. See [benchmark methodology](benchmarks.md).
+- Optional multipart field `estimate=1` requests the local model on the submitted image or Python files. Omit to skip. The `image_probe` result has a score, review threshold, flag and model version when eligible. For code, `python_probe` summarizes coverage and flags. Each listed file may have a `style` result. See the [image v2 evaluation](image-v2.md) and [Python benchmarks](benchmarks.md).
 - Responses contain a versioned report with metrics, findings, caveats, table rows and optional data-URL previews. Bad input returns 422, oversized files return 413, occupied slots return 429 and worker timeouts return 504. Do not log raw request or response bodies.
 - GitHub requires network access to api.github.com and codeload.github.com. If needed, configure the operator-owned TRACENGINE_HTTPS_PROXY on the host. The app accepts no arbitrary download URL, token or user-specified proxy.
 
@@ -25,6 +25,12 @@ For a single image, ORB descriptors vote on repeated patches with a common trans
 The comparator tries similar framing first, then ORB matches and a RANSAC similarity transform. It declines weak alignments. Within the overlap, it thresholds the largest channel difference after mild Gaussian blur. Denominator and overlap are returned separately. The working image is bounded to 1,800 px on its longer side, with transparency composited on white. Fine edits, colour management, similar backgrounds, resampling and framing can affect the result.
 
 Run `python ml/check_pairs.py` for a repeatable geometry regression over seeded random textures with known white rectangles and unrelated controls. These artificial examples test bookkeeping and alignment. They provide no estimate of detector accuracy on real media.
+
+### Image Detector v2
+
+The `estimate=1` option scores the submitted photo. It does not score the reference. The Python worker runs a frozen ViT-Tiny with NumPy and OpenCV and a Tracengine-trained linear classifier. The API exposes `image_probe.model` as `image-v2` or `image-v1`. The review threshold is specific to each model. Low scores remain inconclusive. No preprocessing, score or scan content goes to a third-party inference service.
+
+Docker runs `python services/api/tracengine/vision.py` at build time. Native users can run it before starting the server. It reads one revision-pinned checkpoint, verifies SHA-256 and installs it in `models/vit/`. The runtime does not fetch missing weights. If the file is absent the scanner uses v1 with a warning. A corrupt encoder withholds the model score while leaving other checks available. No GPU, PyTorch, scikit-learn or background inference server is required to scan.
 
 ### Separate optional SigLIP research classifier
 

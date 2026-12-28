@@ -9,3 +9,4 @@ pypdfium2==5.13.0
 defusedxml==0.7.1
 httpx==0.28.1
 pyHanko==0.38.2
+safetensors==0.8.0

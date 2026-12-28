@@ -1,5 +1,7 @@
 # Tracengine 0.2 detector benchmarks
 
+For the current photo classifier see [Image Detector v2](image-v2.md). This page documents the v1 baseline, Python classifier and copy-move checks.
+
 Both classifiers are **opt-in review tools**. The fraction of a project made with AI is unknown. A low score cannot clear a file and a high score cannot establish authorship. The models run locally on CPU using data-only JSON weights. No scan content is used to train them.
 
 ## Interpreting the results

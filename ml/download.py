@@ -36,9 +36,11 @@ def fetch(folder, files):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["image", "python"])
+    parser.add_argument("kind", choices=["image", "python", "v2"])
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
+    if args.kind == "v2":
+        fetch(args.folder, json.loads(Path(__file__).with_name("challenge.json").read_text()))
     fetch(
         args.folder,
         {"code.parquet": CODE}
