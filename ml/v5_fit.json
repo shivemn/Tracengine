@@ -1,0 +1,174 @@
+{
+  "fit": {
+    "vision": {
+      "epoch": 10,
+      "partial_auc": [
+        0.558363,
+        0.603106,
+        0.591845,
+        0.603748,
+        0.612398,
+        0.593906,
+        0.610343,
+        0.604945,
+        0.610689,
+        0.615764,
+        0.614403,
+        0.610952,
+        0.615414,
+        0.614842,
+        0.602001,
+        0.608639
+      ]
+    },
+    "cnn": {
+      "epoch": 16,
+      "partial_auc": [
+        0.555855,
+        0.593036,
+        0.547929,
+        0.591707,
+        0.6041,
+        0.624873,
+        0.580347,
+        0.570277,
+        0.634816,
+        0.611099,
+        0.64483,
+        0.58431,
+        0.584072,
+        0.617447,
+        0.643521,
+        0.649671
+      ]
+    },
+    "adapter_norm": 21.987573623657227,
+    "validation_auc": 0.892024126471128,
+    "shares": [
+      0.2,
+      0.1,
+      0.7
+    ],
+    "threshold": 0.7736523558877383,
+    "distance": 1.3823620080947876,
+    "margin": 0.12,
+    "calibration": {
+      "controls": 1121,
+      "false_alarms": 4,
+      "positives": 1426,
+      "tp": 987,
+      "abstained": 76
+    }
+  },
+  "coverage": {
+    "oi5": {
+      "input": 1630,
+      "eligible": 1473,
+      "retained": 1467
+    }
+  },
+  "development_sha256": "1c567bf95bd57cfab06daa276b1d4977b8f706eaa63b6c1f17e14d9ed449c6b4",
+  "sha256": "6736e272fd3081e4bf89fd4bf9c4a2454de7216463eadd47e2b0a4e5aa1ef311",
+  "splits": {
+    "validation": {
+      "views": {
+        "original": 1892
+      },
+      "sources": {
+        "julienlucas-1": 259,
+        "julienlucas-0": 346,
+        "rawal-0": 334,
+        "rawal-1": 220,
+        "flux-1": 160,
+        "sdxl-1": 151,
+        "div-0": 13,
+        "4o-26-3-25-1": 16,
+        "imagen-4.0-ultra-generate-exp-05-20-1": 20,
+        "aurora-20-1-25-1": 10,
+        "dalle-3-1": 13,
+        "flux-1-pro-1": 13,
+        "flux-1.1-pro-1": 14,
+        "halfmoon-4-4-25-1": 12,
+        "hidream-I1-full-1": 8,
+        "ideogram-1": 8,
+        "janus-7b-1": 10,
+        "stable-diffusion-3-1": 8,
+        "frames-23-1-25-1": 5,
+        "imagen-3-1": 5,
+        "lumina-17-2-25-1": 5,
+        "midjourney-5.2-1": 5,
+        "recraft-v2-1": 6,
+        "gpt-1": 18,
+        "oi5-0": 233
+      }
+    },
+    "calibration": {
+      "views": {
+        "original": 2547
+      },
+      "sources": {
+        "julienlucas-1": 393,
+        "julienlucas-0": 376,
+        "rawal-0": 434,
+        "rawal-1": 285,
+        "flux-1": 253,
+        "sdxl-1": 236,
+        "div-0": 20,
+        "4o-26-3-25-1": 11,
+        "imagen-4.0-ultra-generate-exp-05-20-1": 29,
+        "aurora-20-1-25-1": 15,
+        "dalle-3-1": 17,
+        "flux-1-pro-1": 18,
+        "flux-1.1-pro-1": 10,
+        "frames-23-1-25-1": 18,
+        "halfmoon-4-4-25-1": 17,
+        "hidream-I1-full-1": 13,
+        "ideogram-1": 10,
+        "janus-7b-1": 15,
+        "midjourney-5.2-1": 13,
+        "recraft-v2-1": 13,
+        "stable-diffusion-3-1": 13,
+        "imagen-3-1": 12,
+        "lumina-17-2-25-1": 5,
+        "gpt-1": 30,
+        "oi5-0": 291
+      }
+    },
+    "train": {
+      "views": {
+        "original": 7974,
+        "resize": 585,
+        "crop": 575,
+        "feed": 623,
+        "jpeg": 669
+      },
+      "sources": {
+        "julienlucas-1": 1162,
+        "julienlucas-0": 1272,
+        "rawal-0": 1352,
+        "rawal-1": 904,
+        "flux-1": 727,
+        "sdxl-1": 775,
+        "div-0": 64,
+        "4o-26-3-25-1": 35,
+        "imagen-4.0-ultra-generate-exp-05-20-1": 82,
+        "aurora-20-1-25-1": 48,
+        "dalle-3-1": 35,
+        "flux-1-pro-1": 42,
+        "flux-1.1-pro-1": 43,
+        "frames-23-1-25-1": 45,
+        "halfmoon-4-4-25-1": 29,
+        "hidream-I1-full-1": 36,
+        "ideogram-1": 37,
+        "imagen-3-1": 39,
+        "janus-7b-1": 57,
+        "midjourney-5.2-1": 38,
+        "recraft-v2-1": 40,
+        "stable-diffusion-3-1": 48,
+        "lumina-17-2-25-1": 23,
+        "gpt-1": 98,
+        "oi5-0": 943
+      }
+    }
+  }
+}

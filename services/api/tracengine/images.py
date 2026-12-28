@@ -175,7 +175,7 @@ def compare(ref, img, threshold=26):
 
 def assess_image(img, report, detector="v2"):
     """No network in a scan. Missing native encoder supports the legacy scorer only."""
-    if detector not in ("v2", "v3", "v4"):
+    if detector not in ("v2", "v3", "v4", "v5"):
         raise ValueError("Unknown image detector")
     base = image_features(img)
     label = "Tracengine image model"
@@ -187,15 +187,35 @@ def assess_image(img, report, detector="v2"):
             ]
         )
         return
-    if detector in ("v3", "v4"):
+    if detector in ("v3", "v4", "v5"):
         try:
-            if detector == "v4":
+            if detector == "v5":
+                from .v5_model import score as score_image
+            elif detector == "v4":
                 from .v4_model import score as score_image
             else:
                 from .dino_cpu import score as score_image
 
             params = weights("image", detector)
             score = score_image(img)
+            if score is None:
+                report["image_probe"] = {
+                    "model": params["version"],
+                    "status": "abstained",
+                    "score": None,
+                    "flag": None,
+                    "threshold": params["threshold"],
+                }
+                report["findings"].append(
+                    [
+                        label,
+                        "image-v5 abstained. The image falls outside familiar examples or too close to the review threshold. Origin remains unresolved.",
+                    ]
+                )
+                report["limits"].append(
+                    "No score was issued. Check provenance or request the original photo."
+                )
+                return
             flag = score >= params["threshold"]
         except (OSError, ImportError, IndexError, KeyError, TypeError, ValueError, RuntimeError):
             report["findings"].append(
@@ -228,6 +248,11 @@ def assess_image(img, report, detector="v2"):
         "threshold": params["threshold"],
         "flag": flag,
     }
+    if detector == "v5":
+        report["image_probe"]["status"] = "scored"
+        report["limits"].append(
+            "Research preview. V5 missed nearly half of AI images in testing and flagged 2 of 37 professionally edited photos. Check the original and its source before acting."
+        )
     if detector == "v4":
         report["limits"].append(
             "V4 missed many compressed images and falsely flagged 11 of 188 real photos in the Synthbuster Plus benchmark. Check the original and its provenance before acting."

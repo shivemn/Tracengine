@@ -1,0 +1,22 @@
+{
+  "oi5.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/open-images-v7-subset-splits/resolve/1c1af63101acf109985032aa4dbb0e656a277667/data/test-00001-of-00077.parquet",
+    "sha256": "cae54085f644ff8e843be6d440a0db0bfae8e469d98a5847b0fddf3ea2c698e3"
+  },
+  "fresh.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/nano-banana/resolve/9ea8da32a5be03f4946e6cb10c2d2f8e90f0a0a4/data/train-00001-of-00031.parquet",
+    "sha256": "3527cb558879154ebcb73a749c34a195f919f6a0c4cbaf5705472894875fca15"
+  },
+  "five.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/e/train-00081-of-00088.parquet",
+    "sha256": "d215991b8d42f2e19e7de798a4f821e7c29102fc463eef7975343a0d661310e4"
+  },
+  "dped.tar.zst": {
+    "url": "https://huggingface.co/datasets/i44p/dped-pytorch/resolve/720079fac4578a00cd73f4739ea2f82a62b37f9f/test.tar.zst",
+    "sha256": "dacd6f288dd450023e73f2e42db4d65d1b4d78448d5759f005ceebec48843706"
+  },
+  "realvis.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/white_paper_holdout_4___RealVisXL_V4.0/resolve/456a39d2186ffd064a1f4fbc4c3952f655534f12/data/train-00000-of-00006.parquet",
+    "sha256": "66f626b46199f97ea71355868a1c29c3b191c5ef991e5ce46924c9b591b0f1d6"
+  }
+}

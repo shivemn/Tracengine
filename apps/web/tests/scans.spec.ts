@@ -137,7 +137,7 @@ sys.stdout.buffer.write(b.getvalue())
   expect(raw).not.toContain("7300");
 });
 
-for (const version of ["v3", "v4"]) {
+for (const version of ["v3", "v4", "v5"]) {
   test(
     version + " requires an explicit choice on enabled servers",
     async ({ page }) => {
@@ -165,7 +165,7 @@ Image.fromarray(np.random.default_rng(1).integers(0,256,(320,320,3),dtype=np.uin
       await select.selectOption(version);
       await page.getByRole("button", { name: "Analyze file" }).click();
       await expect(
-        page.getByText(new RegExp("image-" + version + " score")),
+        page.getByText(new RegExp("image-" + version + " (score|abstained)")),
       ).toBeVisible({
         timeout: 15000,
       });

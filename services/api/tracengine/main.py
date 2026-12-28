@@ -14,7 +14,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .core import MAX_FILE, MIB
 
-app = FastAPI(title="Tracengine", version="0.5.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="Tracengine", version="0.6.0", docs_url=None, redoc_url=None)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=os.getenv("TRACENGINE_HOSTS", "localhost,127.0.0.1,testserver").split(","),
@@ -23,7 +23,8 @@ WEB = Path(__file__).resolve().parents[3] / "apps/web/out"
 MODEL = os.getenv("TRACENGINE_MODEL") == "1"
 V3 = os.getenv("TRACENGINE_V3") == "1"
 V4 = os.getenv("TRACENGINE_V4") == "1"
-SLOTS = asyncio.Semaphore(1 if MODEL or V3 or V4 else 2)
+V5 = os.getenv("TRACENGINE_V5") == "1"
+SLOTS = asyncio.Semaphore(1 if MODEL or V3 or V4 or V5 else 2)
 
 
 @app.middleware("http")
@@ -65,6 +66,7 @@ async def health():
         "version": app.version,
         "image_v3": V3,
         "image_v4": V4,
+        "image_v5": V5,
     }
 
 
@@ -138,7 +140,7 @@ async def scan(request: Request):
             if not isinstance(threshold, str) or threshold not in {str(i) for i in range(5, 81)}:
                 raise HTTPException(422, "Tolerance must be between 5 and 80.")
             detector = form.get("detector", "v2")
-            enabled = {"v2": True, "v3": V3, "v4": V4}
+            enabled = {"v2": True, "v3": V3, "v4": V4, "v5": V5}
             if (
                 not isinstance(detector, str)
                 or not enabled.get(detector)

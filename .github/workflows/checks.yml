@@ -13,6 +13,7 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
       TRACENGINE_V3: "1"
       TRACENGINE_V4: "1"
+      TRACENGINE_V5: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +32,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
       - run: python services/api/tracengine/vision.py
       - run: python services/api/tracengine/dino.py
+      - run: python services/api/tracengine/model.py download
       - run: python -m pytest -q && python ml/check_pairs.py
       - run: npm ci && npm run build && npm run typecheck
         working-directory: apps/web
@@ -39,7 +41,7 @@ jobs:
       - run: docker compose config --quiet && docker compose up --build -d --wait
       - run: docker compose exec -T tracengine tesseract --list-langs | grep -x eng
       - run: docker compose exec -T -e PYTHONPATH=services/api tracengine python -c "from tracengine.detectors import weights; from tracengine.vision import encoder; assert encoder() and weights('image','v2') and weights('python')"
-      - name: Scan a generated test pattern through both preview detectors in Docker
+      - name: Scan a generated test pattern through all preview detectors in Docker
         run: |
           python - <<'PYTHON'
           import io
@@ -50,7 +52,7 @@ jobs:
           data = io.BytesIO()
           pixels = np.random.default_rng(567).integers(0, 256, (288, 320, 3), dtype=np.uint8)
           Image.fromarray(pixels).save(data, format="PNG")
-          for version in ("v3", "v4"):
+          for version in ("v3","v4","v5"):
               res = httpx.post("http://127.0.0.1:8000/api/scans",
                   headers={"X-Tracengine": "1"},
                   data={"kind": "image", "estimate": "1", "detector": version},

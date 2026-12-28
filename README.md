@@ -17,6 +17,8 @@ Open [localhost:8000](http://localhost:8000). Select **Try an example** for a sc
 
 No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes Image Detector v2, the Python classifier and English Tesseract OCR. It downloads a pinned 22.9 MB ViT-Tiny encoder once during setup. Image inference runs locally. The separate SigLIP experiment is excluded.
 
+To try [Image Detector v5](docs/image-v5.md), set `$env:TRACENGINE_V5="1"` before running `docker compose up --build`. Select **Include experimental AI analysis** and choose **v5** in the image detector menu. This research preview can decline to score uncertain images. It adds about 460 MB of encoder downloads and runs locally on CPU. [Review its measured limitations](docs/image-v5.md#results) before use.
+
 To try [Image Detector v4](docs/image-v4.md), set `$env:TRACENGINE_V4="1"` in PowerShell before running `docker compose up --build`. For a comparison with [v3](docs/image-v3.md), also set `$env:TRACENGINE_V3="1"`. Both previews share the same 88.25 MB encoder. Select **Include experimental AI analysis**, then choose the version under **Image detector**. V2 remains selected by default. Read the [comparison and limitations](docs/image-v4.md#results) before interpreting a score.
 
 ## What works

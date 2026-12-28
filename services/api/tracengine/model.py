@@ -21,7 +21,7 @@ def verified(path, expected):
 
 
 def download():
-    import requests
+    from urllib.request import urlopen
 
     ROOT.mkdir(parents=True, exist_ok=True)
     for name, digest in DIGESTS.items():
@@ -30,13 +30,12 @@ def download():
             continue
         temp = target.with_suffix(".part")
         try:
-            with requests.get(
-                f"https://huggingface.co/{REPO}/resolve/{REV}/{name}", stream=True, timeout=90
-            ) as res:
-                res.raise_for_status()
-                with temp.open("wb") as dest:
-                    for chunk in res.iter_content(1024 * 1024):
-                        dest.write(chunk)
+            url = f"https://huggingface.co/{REPO}/resolve/{REV}/{name}"
+            with urlopen(url, timeout=180) as response, temp.open("wb") as dest:
+                while chunk := response.read(1024 * 1024):
+                    dest.write(chunk)
+                    if dest.tell() > 372_000_000:
+                        raise RuntimeError("Unexpected model size")
             if not verified(temp, digest):
                 raise RuntimeError("Unexpected model digest")
             temp.replace(target)

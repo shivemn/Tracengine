@@ -36,13 +36,16 @@ def fetch(folder, files):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["image", "python", "v2", "v3", "v4"])
+    parser.add_argument("kind", choices=["image", "python", "v2", "v3", "v4", "v5"])
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
-    if args.kind == "v4":
+    if args.kind in ("v4", "v5"):
         from v4_extract import manifest
 
         fetch(args.folder, manifest())
+        if args.kind == "v5":
+            for file in ("v5_sources.json", "v5_devices.json", "v5_dresden.json"):
+                fetch(args.folder, json.loads(Path(__file__).with_name(file).read_text()))
         raise SystemExit
     if args.kind == "v3":
         fetch(args.folder, json.loads(Path(__file__).with_name("genimage.json").read_text()))

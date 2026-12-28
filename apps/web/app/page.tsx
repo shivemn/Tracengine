@@ -151,6 +151,7 @@ export default function Home() {
     [estimate, setEstimate] = useState(false),
     [canUseV3, setCanUseV3] = useState(false),
     [canUseV4, setCanUseV4] = useState(false),
+    [canUseV5, setCanUseV5] = useState(false),
     [detector, setDetector] = useState("v2"),
     [model, setModel] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
@@ -164,6 +165,7 @@ export default function Home() {
         setModel(!!j.model_enabled);
         setCanUseV3(!!j.image_v3);
         setCanUseV4(!!j.image_v4);
+        setCanUseV5(!!j.image_v5);
       })
       .catch(() => {});
   }, []);
@@ -501,31 +503,47 @@ export default function Home() {
                         </span>
                       </label>
                     )}
-                    {estimate && (canUseV3 || canUseV4) && mode === "image" && (
-                      <label className="probe detector">
-                        Image detector
-                        <select
-                          value={detector}
-                          onChange={(e) => setDetector(e.target.value)}
-                        >
-                          <option value="v2">v2 · Standard</option>
-                          {canUseV3 && (
-                            <option value="v3">v3 · Transformer preview</option>
+                    {estimate &&
+                      (canUseV3 || canUseV4 || canUseV5) &&
+                      mode === "image" && (
+                        <label className="probe detector">
+                          Image detector
+                          <select
+                            value={detector}
+                            onChange={(e) => setDetector(e.target.value)}
+                          >
+                            <option value="v2">v2 · Standard</option>
+                            {canUseV3 && (
+                              <option value="v3">
+                                v3 · Transformer preview
+                              </option>
+                            )}
+                            {canUseV4 && (
+                              <option value="v4">
+                                v4 · Texture and transformer preview
+                              </option>
+                            )}
+                            {canUseV5 && (
+                              <option value="v5">
+                                v5 · Frequency and vision preview
+                              </option>
+                            )}
+                          </select>
+                          {detector === "v5" && (
+                            <small>
+                              V5 missed nearly half of AI images in testing. It
+                              can withhold a score or flag conventional edits.
+                              Check the original and its source.
+                            </small>
                           )}
-                          {canUseV4 && (
-                            <option value="v4">
-                              v4 · Texture and transformer preview
-                            </option>
+                          {detector === "v4" && (
+                            <small>
+                              Experimental. Results vary by generator and image
+                              quality. A low score leaves the origin uncertain.
+                            </small>
                           )}
-                        </select>
-                        {detector === "v4" && (
-                          <small>
-                            Experimental. Results vary by generator and image
-                            quality. A low score leaves the origin uncertain.
-                          </small>
-                        )}
-                      </label>
-                    )}
+                        </label>
+                      )}
                     {!busy && (
                       <button className="primary full" type="submit">
                         Analyze{" "}

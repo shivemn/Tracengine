@@ -1,0 +1,50 @@
+{
+  "dresden0.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00000/shard.00000.mds",
+    "sha256": "a0b2e1d8497d56c456c939d40a2cf1b25975b060feae1a9931e3e42b9a7abf5c"
+  },
+  "dresden1.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00001/shard.00000.mds",
+    "sha256": "b068b3a8a51d62a883250de6087c9aca99e4ba68a1a63fd18763cf93f15265e3"
+  },
+  "dresden10.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00010/shard.00000.mds",
+    "sha256": "5c115c5895b7805c784e1a8cdf533bcc21252922e3ca9320a3351b93e3a16b73"
+  },
+  "dresden11.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00011/shard.00000.mds",
+    "sha256": "ba1cf15fe82aa565a2192fc99e5d1e93f408ddeb020aebc7b0861452b75a4cc3"
+  },
+  "dresden2.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00002/shard.00000.mds",
+    "sha256": "4ce238d5040c38df8969d7823e7b4270725ddc4983b632209b9577c5a149d25e"
+  },
+  "dresden3.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00003/shard.00000.mds",
+    "sha256": "a9f17cf18cb0b50b97b244501035d98b44b0c1000d7e9e56f24b06ef8f87d36e"
+  },
+  "dresden4.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00004/shard.00000.mds",
+    "sha256": "764d05e175c2f9c357ca0b254b7bcd70388065614c940a034c2e9da9ad028e59"
+  },
+  "dresden5.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00005/shard.00000.mds",
+    "sha256": "4ff86665e8eb59da3b7e8e12b0152a23a39b91e7beafa0f8abc70ce970bdffe7"
+  },
+  "dresden6.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00006/shard.00000.mds",
+    "sha256": "b3b02b2dc8711e2a9fd153a73d3549fd72705fa610f9b9ea00d4506e9c0f43be"
+  },
+  "dresden7.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00007/shard.00000.mds",
+    "sha256": "f23fff7244bcb51488ac551d711803b53c749bc5f88f0efd1be452d3993d875b"
+  },
+  "dresden8.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00008/shard.00000.mds",
+    "sha256": "142dd52fae9e0af4bc10ce05e9f50d38ab0226762a756dadb173703f462f2779"
+  },
+  "dresden9.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00009/shard.00000.mds",
+    "sha256": "03d961da1d2757e3c55ea9767810a15d5f86afdad8056e1f6770f0522eab410b"
+  }
+}
