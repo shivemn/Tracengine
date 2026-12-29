@@ -2,19 +2,24 @@ import asyncio
 import base64
 import json
 import os
+import sqlite3
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from . import accounts, billing
 from .core import MAX_FILE, MIB
 
-app = FastAPI(title="Tracengine", version="0.7.0", docs_url=None, redoc_url=None)
+app = FastAPI(title="Tracengine", version="0.8.0", docs_url=None, redoc_url=None)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=os.getenv("TRACENGINE_HOSTS", "localhost,127.0.0.1,testserver").split(","),
@@ -29,24 +34,57 @@ V61 = os.getenv("TRACENGINE_V61") == "1"
 SLOTS = asyncio.Semaphore(1 if MODEL or V3 or V4 or V5 or V6 or V61 else 2)
 
 
+WORKER = os.getenv("TRACENGINE_SCANNER_ONLY") == "1"
+if not WORKER:
+    app.include_router(accounts.router)
+    app.include_router(billing.router)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_body(request, exc):
+    return JSONResponse({"detail": "Check the submitted fields."}, 422)
+
+
+@app.exception_handler(sqlite3.Error)
+async def storage_error(request, exc):
+    return JSONResponse({"detail": "Account storage is unavailable."}, 503)
+
+
 @app.middleware("http")
 async def headers(request: Request, call_next):
+    path = request.url.path
+    if WORKER and path not in ("/api/health", "/internal/scan"):
+        return JSONResponse({"detail": "Not found."}, 404)
     if request.method == "POST":
+        webhook = path == "/api/billing/webhook"
+        internal = WORKER and path == "/internal/scan"
         origin = request.headers.get("origin")
-        if (
-            origin and urlsplit(origin).netloc != request.headers.get("host")
-        ) or request.headers.get("x-tracengine") != "1":
+        try:
+            mismatch = origin and (
+                urlsplit(origin).netloc != request.headers.get("host")
+                or (os.getenv("TRACENGINE_SECURE") == "1" and urlsplit(origin).scheme != "https")
+            )
+        except ValueError:
+            mismatch = True
+        if not (webhook or internal) and (mismatch or request.headers.get("x-tracengine") != "1"):
             return JSONResponse({"detail": "Use the same-origin scan form."}, 403)
+        maximum = (
+            48 * MIB
+            if internal
+            else 32 * MIB
+            if path == "/api/scans"
+            else 256 * 1024
+            if webhook
+            else 4096
+        )
         length = request.headers.get("content-length", "")
         if (
             not length.isdecimal()
             or len(length) > 9
-            or int(length) > 32 * MIB
+            or int(length) > maximum
             or "transfer-encoding" in request.headers
         ):
-            return JSONResponse(
-                {"detail": "Provide a request under 32 MiB with a known size."}, 413
-            )
+            return JSONResponse({"detail": "Check the request size and Content-Length."}, 413)
     response = await call_next(request)
     response.headers.update(
         {
@@ -132,6 +170,11 @@ async def job(payload):
 
 @app.post("/api/scans")
 async def scan(request: Request):
+    if os.getenv("TRACENGINE_TUNNEL") == "1":
+        accounts.limit(request, "scans", 30, 60)
+    owner = accounts.session(request) if request.headers.get("x-save-summary") == "1" else None
+    if owner and request.headers.get("x-account") != owner["handle"]:
+        raise HTTPException(409, "Your account changed. Reload before saving.")
     if SLOTS.locked():
         raise HTTPException(429, "All local workers are busy. Try again shortly.")
     async with SLOTS:
@@ -174,8 +217,50 @@ async def scan(request: Request):
                     raise HTTPException(413, f"Use a nonempty file up to {limit // MIB} MiB.")
                 name = field.filename.replace(chr(92), "/").split("/")[-1]
                 payload[key] = [name, base64.b64encode(await field.read()).decode()]
+        result = await dispatch(payload)
+        if owner:
+            try:
+                result["saved"] = accounts.save(request, owner["id"], result)
+            except sqlite3.Error:
+                result["saved"] = False
+        return result
+
+
+async def dispatch(payload):
+    if os.getenv("TRACENGINE_ISOLATED") != "1":
         return await job(payload)
+    # Fetch only from allowlisted GitHub hosts. Parse untrusted files on the private service.
+    if payload["repo"]:
+        from .core import Invalid
+        from .github import snapshot
+
+        if payload["kind"] != "code" or "file" in payload:
+            raise HTTPException(422, "Provide one file or one GitHub repository.")
+        try:
+            data, revision, msg = await run_in_threadpool(snapshot, payload["repo"])
+        except Invalid as exc:
+            raise HTTPException(422, str(exc)) from exc
+        payload.update(
+            repo="", file=["repo.zip", base64.b64encode(data).decode()], snapshot=[revision, msg]
+        )
+    try:
+        async with httpx.AsyncClient(timeout=48, trust_env=False) as client:
+            res = await client.post("http://scanner:8000/internal/scan", json=payload)
+        if res.status_code in (422, 504):
+            raise HTTPException(res.status_code, res.json()["detail"])
+        res.raise_for_status()
+        return res.json()
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        raise HTTPException(503, "The scan service is busy. Please retry.") from exc
 
 
-if WEB.is_dir():
+if WORKER:
+
+    @app.post("/internal/scan")
+    async def internal_scan(request: Request):
+        async with SLOTS:
+            return await job(await request.json())
+
+
+if WEB.is_dir() and not WORKER:
     app.mount("/", StaticFiles(directory=WEB, html=True))

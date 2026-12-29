@@ -1,21 +1,74 @@
+x-runtime: &runtime
+  image: tracengine:local
+  pull_policy: never
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=128m
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  mem_limit: 2g
+  pids_limit: 128
+
 services:
   tracengine:
+    <<: *runtime
     build:
       context: .
       args:
+        SITE_URL: "${SITE_URL:-http://localhost:8000}"
         TRACENGINE_V61: "${TRACENGINE_V61:-0}"
         TRACENGINE_V6: "${TRACENGINE_V6:-0}"
-        TRACENGINE_V5: "${TRACENGINE_V5:-0}"
-        TRACENGINE_V4: "${TRACENGINE_V4:-0}"
         TRACENGINE_V3: "${TRACENGINE_V3:-0}"
-    init: true
+        TRACENGINE_V4: "${TRACENGINE_V4:-0}"
+        TRACENGINE_V5: "${TRACENGINE_V5:-0}"
+    environment:
+      TRACENGINE_HOSTS: "127.0.0.1,localhost,tracengine,${PUBLIC_HOST:-localhost}"
+      TRACENGINE_SECURE: "${PUBLIC_MODE:-0}"
+      TRACENGINE_TUNNEL: "${PUBLIC_MODE:-0}"
+      TRACENGINE_ISOLATED: "1"
+      TRACENGINE_DB: /app/data/tracengine.db
+      TRACENGINE_PRO_PAISE: "${TRACENGINE_PRO_PAISE:-19900}"
+      RAZORPAY_KEY_ID: "${RAZORPAY_KEY_ID:-}"
+      RAZORPAY_KEY_SECRET: "${RAZORPAY_KEY_SECRET:-}"
+      RAZORPAY_PLAN_ID: "${RAZORPAY_PLAN_ID:-}"
+      RAZORPAY_WEBHOOK_SECRET: "${RAZORPAY_WEBHOOK_SECRET:-}"
     ports:
       - "127.0.0.1:8000:8000"
-    read_only: true
-    tmpfs:
-      - /tmp:rw,nosuid,nodev,noexec,size=128m
+    volumes:
+      - account-data:/app/data
+    networks: [default, private]
+    depends_on:
+      scanner:
+        condition: service_healthy
+
+  scanner:
+    <<: *runtime
+    environment:
+      TRACENGINE_SCANNER_ONLY: "1"
+      TRACENGINE_HOSTS: "scanner,127.0.0.1"
+    networks: [private]
+
+  tunnel:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}"
+    depends_on:
+      tracengine:
+        condition: service_healthy
+    networks: [default]
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
-    mem_limit: 2g
-    pids_limit: 128
+
+networks:
+  private:
+    internal: true
+
+volumes:
+  account-data:

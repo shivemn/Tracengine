@@ -25,3 +25,8 @@ models/
 corpora/
 compose.override.yaml
 roots.pem
+
+/data/
+*.db
+*.db-shm
+*.db-wal

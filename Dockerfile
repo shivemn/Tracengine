@@ -1,5 +1,7 @@
 FROM node:24-bookworm-slim AS web
 WORKDIR /web
+ARG SITE_URL=http://localhost:8000
+ENV NEXT_PUBLIC_SITE_URL=${SITE_URL}
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY apps/web/package*.json ./
 RUN npm ci --no-fund --no-audit
@@ -26,6 +28,7 @@ COPY services/api/tracengine/model.py services/api/tracengine/model.py
 RUN if [ "$TRACENGINE_V5" = 1 ]; then python services/api/tracengine/model.py download; fi
 COPY services/api/ services/api/
 COPY --from=web /web/out apps/web/out
+RUN install -d -o 10001 -g 10001 -m 0700 /app/data
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3)"

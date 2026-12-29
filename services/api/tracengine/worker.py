@@ -31,10 +31,12 @@ def analyze(req):
 
             data, revision, msg = snapshot(repo)
             main = ("repo.zip", data)
+        if req.get("snapshot"):
+            revision, msg = req["snapshot"]
         r = source.analyze(*main, trace[1] if trace else None, revision, req.get("estimate", False))
         if ref:
             source.compare_versions(r, main, ref)
-        if repo:
+        if repo or req.get("snapshot"):
             r["findings"].insert(0, ["GitHub snapshot", revision + " · " + msg])
         return r
     if kind == "image":
