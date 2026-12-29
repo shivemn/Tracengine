@@ -2,9 +2,9 @@
 
 ## Request flow
 
-The static Next.js application sends multipart form data to FastAPI. The coordinator rejects unsupported or over-limit fields, limits in-flight jobs to two per server process (one when v3, v4, v5, v6 or SigLIP is configured), closes file handles and sends a bounded message via stdin to a new Python worker. Reports return via stdout. No durable queue or database is needed for this local workflow.
+The static Next.js application sends multipart form data to FastAPI. The coordinator rejects unsupported or over-limit fields, limits in-flight jobs to two per server process (one when v3, v4, v5, v6, v6.1 or SigLIP is configured), closes file handles and sends a bounded message via stdin to a new Python worker. Reports return via stdout. No durable queue or database is needed for this local workflow.
 
-- `GET /api/health` reports server version, detector configuration (`image_v3`, `image_v4`, `image_v5`, `image_v6`) and SigLIP configuration (`model_enabled`). It is not a model readiness check.
+- `GET /api/health` reports server version, detector configuration (`image_v3`, `image_v4`, `image_v5`, `image_v6`, `image_v61`) and SigLIP configuration (`model_enabled`). It is not a model readiness check.
 - `POST /api/scans` requires the header `X-Tracengine: 1`, a known Content-Length, and form field `kind` equal to `image`, `code` or `document`. Send `file` or a public GitHub slug in `repo` for code. Add the optional `reference` or `trace`. Image tolerance is an integer `threshold` from 5 to 80, default 26.
 - Optional multipart field `estimate=1` requests the local model on the submitted image or Python files. Omit to skip. The `image_probe` result has a score, review threshold, flag and model version when eligible. For code, `python_probe` summarizes coverage and flags. Each listed file may have a `style` result. See the [image v2 evaluation](image-v2.md) and [Python benchmarks](benchmarks.md).
 - Responses contain a versioned report with metrics, findings, caveats, table rows and optional data-URL previews. Bad input returns 422, oversized files return 413, occupied slots return 429 and worker timeouts return 504. Do not log raw request or response bodies.
@@ -55,6 +55,10 @@ Send `kind=image`, `estimate=1` and `detector=v5`. On eligible images `image_pro
 Set `TRACENGINE_V6=1` before building with Compose or starting the native server. Native users run `python services/api/tracengine/dino.py` from the repository root first. Enabling v6 alone loads DINOv2-S without SigLIP. V6 uses the fixed positional resampling grid bundled with v3 and bypasses the v3 learned projection and classifier. The v3, v4 and v5 choices remain independently configurable. Enabling any preview limits the server to one active scan per process.
 
 Choose `kind=image`, `estimate=1`, `detector=v6`. A scored result has `image_probe.model=image-v6`, `status=scored`, a numeric review score and a boolean flag. A flag suggests checking the original source. With `status=abstained`, both score and flag are null. An unavailable detector or ineligible image produces an explanatory finding and no probe. No preview silently substitutes a different detector. [V6 methodology and limitations](image-v6.md) include separate thresholds for review and the model release decision.
+
+### Image Detector v6.1 research preview
+
+For noncommercial experiments set `TRACENGINE_V61=1` before building with Compose. Native installations use the same encoder setup as v6. The v6.1 switch alone enables `detector=v6.1`. It requires `kind=image` and `estimate=1` and returns `image_probe.model=image-v6.1` with the same decision states as v6. Both model files and the pinned encoder must match. The preview shares one encoder pass with its internal v6 classifier even when the v6 menu choice is disabled. Review [benchmark scope and limitations](image-v6.1.md) before use.
 
 ### Separate optional SigLIP research classifier
 

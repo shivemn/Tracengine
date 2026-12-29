@@ -1,0 +1,102 @@
+{
+  "tiny0.parquet": {
+    "url": "https://huggingface.co/datasets/TheKernel01/Tiny-GenImage/resolve/89c4fe9efd0ebc7ce5c7641ef57d578ccd639c69/data/train-00000-of-00014.parquet",
+    "sha256": "27cfe6c9f36c97246107bd7e54f0ddf55c8584833d7843d96f6674e6536140ce"
+  },
+  "tiny1.parquet": {
+    "url": "https://huggingface.co/datasets/TheKernel01/Tiny-GenImage/resolve/89c4fe9efd0ebc7ce5c7641ef57d578ccd639c69/data/train-00003-of-00014.parquet",
+    "sha256": "e1bd805829ceb886a2656ffd62c7285dbf8690a9e3de6cc4d1a81e42a2855144"
+  },
+  "sd.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/flickr30k-stable-diffusion/resolve/756acb43c11d2488e0c0f166ed2a6ec0afa64fc6/data/train-00002-of-00006.parquet",
+    "sha256": "c5871c7dd80557e1ffd35770f62ee24f8988035f5fe290fe4d56a733ec3e3202"
+  },
+  "oi.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/open-images-v7-subset-splits/resolve/1c1af63101acf109985032aa4dbb0e656a277667/data/train-00007-of-01102.parquet",
+    "sha256": "0249af3574d7d459006132b9c38db0c6a97c9e22c7247104c74ad4abfcf70916"
+  },
+  "wild.parquet": {
+    "url": "https://huggingface.co/datasets/techjam-aigc/wildfake-eval-subset/resolve/a24ae914e4fe8ae1956c671b4fcd902f5bca1a0d/cross_generator/validation-00000-of-00001.parquet",
+    "sha256": "28ae98e9954aad3b543feff5d8962cfbdf6b5e1d116040f1e8efeadfdcbefbf1"
+  },
+  "nano.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/nano-banana/resolve/9ea8da32a5be03f4946e6cb10c2d2f8e90f0a0a4/data/train-00004-of-00031.parquet",
+    "sha256": "90b76ab7df6b2bc9c19b8323bde59852f4aed133060398e137fa85670f6efaa0"
+  },
+  "oie.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/open-images-v7-subset-splits/resolve/1c1af63101acf109985032aa4dbb0e656a277667/data/test-00006-of-00077.parquet",
+    "sha256": "3bf15b13cf00278a19410f819704ad4c1862ccfd910437dddc1234f2636320e1"
+  },
+  "sd15.parquet": {
+    "url": "https://huggingface.co/datasets/Chengpong/genimage_test/resolve/e8c009886f2fb44f43034ac5cb5243f9493a15e1/data/stable_diffusion_v_1_5-00002-of-00005.parquet",
+    "sha256": "97a1e8a63cc93cedac74c98fbbac3df545577d1b117cf1dfe518ef5a42291ab6"
+  },
+  "flux.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/white_paper_holdout_3___FLUX.1-dev/resolve/09dc95716d8e9232f13d387008cb5e7a247ba70f/data/train-00002-of-00004.parquet",
+    "sha256": "90a86f35dc50309815d7f065aab9feef7d56a28586b7f6104becbedf6f6a5260"
+  },
+  "d22.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00022/shard.00000.mds",
+    "sha256": "2aa3568b9f6b8e3edc0d5610bcc8a789befb8a7ffb5c90d9ea6bd0df9c56ee25"
+  },
+  "d23.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00023/shard.00000.mds",
+    "sha256": "e61bada5a22f69d7791861848bb06509992da0599539fe64c6fd932116e57f11"
+  },
+  "d24.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00024/shard.00000.mds",
+    "sha256": "6ea59bf587db31295416eb2af54d4a1fbc23368c075f5f70c51d66cfd8e58b65"
+  },
+  "d25.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00025/shard.00000.mds",
+    "sha256": "1fc335b456462de684ad24322233c4246a000896173cdf8aefbb75877f1d869a"
+  },
+  "d26.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00026/shard.00000.mds",
+    "sha256": "c6fc7523bb1b3daf925b06103287ad3ae3f659560298d81350442420f0f706fc"
+  },
+  "d27.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00027/shard.00000.mds",
+    "sha256": "5d2d05ff85f17a5ebe82bf0c58c4c8f69a83414f62bf768f505588e9a5809eae"
+  },
+  "d28.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00028/shard.00000.mds",
+    "sha256": "8f030ca4ed0b1b7c2d7e29b034ff08ad463da6349a50ef561180f497e130ef77"
+  },
+  "d29.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00029/shard.00000.mds",
+    "sha256": "bc316c7c426b2c9788ca392268c9245fd3bb16ecf15c1830fc51f6777629d2f9"
+  },
+  "d30.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00030/shard.00000.mds",
+    "sha256": "0f7c7f97e03c66bac9f0b4a83eae39721b5cfc8243c8b3e148be66ae850347a4"
+  },
+  "d31.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00031/shard.00000.mds",
+    "sha256": "e8cde375972e1873615a2acb43edafb2b145b2afbd56dbb40574e14bf592ed5d"
+  },
+  "d32.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00032/shard.00000.mds",
+    "sha256": "52487e39873cb5ea9c9a720b45477840e19e0d486697a74be56a37675e3e4854"
+  },
+  "edit0.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/e/validation-00000-of-00013.parquet",
+    "sha256": "6c7755f6c32a41248b59851f02ae684905717cfd922495e38287c845dfb99a62"
+  },
+  "edit1.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/e/validation-00001-of-00013.parquet",
+    "sha256": "c692178cf314a22ce0da46653f209b31d823f5ef286fe9f9051b6f2a30d21cfe"
+  },
+  "edit2.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/e/validation-00002-of-00013.parquet",
+    "sha256": "8c03ce2e86e46d68480bcbd974bfdb7734cf8a449b9be1741a0be400bc028d79"
+  },
+  "edit3.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/e/validation-00003-of-00013.parquet",
+    "sha256": "031ef10e9bb6abc5f204f838bfde81b461aa05d2d7941bb512c93c7181f913fa"
+  },
+  "flux_coco.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/MS-COCO-unique___FLUX.1-dev/resolve/b9e1cd5861bae8661baec48f2016e99dc7321ee9/data/train-00004-of-00023.parquet",
+    "sha256": "aa7f1d9d33681a9ff6b310dc34aee39bac1c597d7d72239aeb5d6d6c884a764f"
+  }
+}

@@ -137,12 +137,13 @@ sys.stdout.buffer.write(b.getvalue())
   expect(raw).not.toContain("7300");
 });
 
-for (const version of ["v3", "v4", "v5", "v6"]) {
+for (const version of ["v3", "v4", "v5", "v6", "v6.1"]) {
   test(
     version + " requires an explicit choice on enabled servers",
     async ({ page }) => {
       test.skip(
-        process.env["TRACENGINE_" + version.toUpperCase()] !== "1",
+        process.env["TRACENGINE_" + version.toUpperCase().replace(".", "")] !==
+          "1",
         "Optional encoder required",
       );
       const buffer = execFileSync("python", [

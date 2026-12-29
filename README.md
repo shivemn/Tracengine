@@ -17,6 +17,8 @@ Open [localhost:8000](http://localhost:8000). Select **Try an example** for a sc
 
 No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes Image Detector v2, the Python classifier and English Tesseract OCR. It downloads a pinned 22.9 MB ViT-Tiny encoder once during setup. Image inference runs locally. The separate SigLIP experiment is excluded.
 
+[Image Detector v6.1](docs/image-v6.1.md) is an opt-in, noncommercial research experiment. On the same 13,833 retained originals, v6.1 reduced false flags from 273 to 62 but detected 496 fewer AI images than v6. Both versions failed the release criteria. See the [WildFake results](docs/image-v6.1.md#original-images) before enabling either preview. The default remains v2.
+
 To try [Image Detector v6](docs/image-v6.md), set `$env:TRACENGINE_V6="1"` before running `docker compose up --build`. Choose **Include experimental AI analysis** and select **v6**. It examines whole images and local detail. This preview uses a single 88 MB encoder on CPU. Read the [per-dataset results](docs/image-v6.md#results) before using its review flag.
 
 To try [Image Detector v5](docs/image-v5.md), set `$env:TRACENGINE_V5="1"` before running `docker compose up --build`. Select **Include experimental AI analysis** and choose **v5** in the image detector menu. This research preview can decline to score uncertain images. It adds about 460 MB of encoder downloads and runs locally on CPU. [Review its measured limitations](docs/image-v5.md#results) before use.

@@ -13,15 +13,17 @@ from v6_extract import decode, features, image_features, prep, stream
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "services/api"))
 
-from tracengine import main, v6_model  # noqa: E402
+from tracengine import main, v6_model, v61_model  # noqa: E402
 from tracengine.detectors import weights  # noqa: E402
 
 
-def check(folder):
-    main.V6 = True
+def check(folder, version):
+    main.V6 = version == "v6"
+    main.V61 = version == "v6.1"
+    model = v61_model if main.V61 else v6_model
     main.V3 = main.V4 = main.V5 = main.MODEL = False
-    params = weights("image", "v6")
-    state = v6_model.unpack(params)
+    params = weights("image", version)
+    state = model.unpack(params)
     errors = []
     times = []
     with TestClient(main.app, headers={"X-Tracengine": "1"}) as client:
@@ -36,17 +38,20 @@ def check(folder):
                     continue
                 row = prep((blob, y, source, False))[0]
                 x = np.concatenate([features([row[4]])[0], row[5]]).astype(np.float16)
-                prob, skip = v6_model.decide(v6_model.parts(x, state) @ state["mix"], params)
+                prob, skip = v6_model.decide(model.parts(x, state) @ state["mix"], params)
                 start = time.perf_counter()
                 response = client.post(
                     "/api/scans",
-                    data={"kind": "image", "estimate": "1", "detector": "v6"},
+                    data={"kind": "image", "estimate": "1", "detector": version},
                     files={"file": ("photo." + ext, blob)},
                 )
                 times.append(time.perf_counter() - start)
                 response.raise_for_status()
                 probe = response.json()["image_probe"]
-                if probe["model"] != "image-v6" or probe["threshold"] != params["threshold"]:
+                if (
+                    probe["model"] != "image-" + version
+                    or probe["threshold"] != params["threshold"]
+                ):
                     raise ValueError("Unexpected detector")
                 if skip:
                     if (
@@ -75,4 +80,6 @@ def check(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    check(parser.parse_args().folder)
+    parser.add_argument("--version", choices=["v6", "v6.1"], default="v6")
+    args = parser.parse_args()
+    check(args.folder, args.version)

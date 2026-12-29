@@ -1,5 +1,7 @@
 # Image Detector v6
 
+> **New evidence from the [v6.1 comparison](image-v6.1.md).** The same v6 model falsely flagged 248 of 259 real WildFake images. The original benchmark below did not include that collection. Avoid automated decisions based on the detector.
+
 **Keep v6 opt-in.** Two of ten groups missed the release target. Detection improved on the matched compression sample, but the model still missed three quarters of AI images on that test. V2 remains the default.
 
 ## Results

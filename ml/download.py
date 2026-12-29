@@ -36,9 +36,14 @@ def fetch(folder, files):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["image", "python", "v2", "v3", "v4", "v5", "v6"])
+    parser.add_argument("kind", choices=["image", "python", "v2", "v3", "v4", "v5", "v6", "v61"])
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
+    if args.kind == "v61":
+        from v61_extract import manifest
+
+        fetch(args.folder, manifest())
+        raise SystemExit
     if args.kind == "v6":
         from v6_extract import manifest
 

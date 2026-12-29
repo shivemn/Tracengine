@@ -17,3 +17,4 @@
 !services/api/tracengine/*_v4.json
 !services/api/tracengine/*_v5.json
 !services/api/tracengine/*_v6.json
+!services/api/tracengine/image_v6.1.json

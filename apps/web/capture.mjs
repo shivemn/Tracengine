@@ -1,6 +1,6 @@
-// Local-only browser rendering for the v3 screenshot benchmark.
+// Local-only browser rendering for screenshot benchmarks.
 import { chromium } from "@playwright/test";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 const folder = process.argv[2];
 const browser = await chromium.launch({
@@ -16,16 +16,28 @@ try {
   await page.setContent(
     `<style>body{margin:0;background:white;color:#1d2532;font:15px sans-serif}header,footer{padding:0 18px;line-height:44px}footer{line-height:36px}img{display:block;width:480px;height:440px;object-fit:cover}</style><header>Photos</header><img alt=""><footer>View photo</footer>`,
   );
+  // Use a local file input to avoid copying large data URLs through Playwright.
+  await page.evaluate(() => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.hidden = true;
+    document.body.appendChild(input);
+  });
   for (const name of (await readdir(folder))
     .filter((n) => n.endsWith(".input.png"))
     .sort()) {
-    const url =
-      "data:image/png;base64," +
-      (await readFile(join(folder, name))).toString("base64");
-    await page.locator("img").evaluate(async (image, src) => {
-      image.src = src;
-      await image.decode();
-    }, url);
+    await page.locator("input").setInputFiles(join(folder, name));
+    await page.evaluate(async () => {
+      const image = document.querySelector("img");
+      const file = document.querySelector("input").files[0];
+      const url = URL.createObjectURL(file);
+      try {
+        image.src = url;
+        await image.decode();
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    });
     await page.screenshot({
       path: join(folder, name.replace(".input.png", ".screen.png")),
     });

@@ -1,0 +1,3777 @@
+{
+  "sha256": "3a76357006803084c35d83cb6a889b32db3ad044680cc30548fc06376ea6575c",
+  "parent_sha256": "f160b0ea6f5c9b5e06594f10a747b7289c96c0352f3839d363387d3220fef027",
+  "required": [
+    "julienlucas",
+    "rawal",
+    "synthbuster",
+    "coco",
+    "wildfake",
+    "genimage_sd15",
+    "nano_open",
+    "flux",
+    "flux_coco",
+    "dresden",
+    "fivek",
+    "phones"
+  ],
+  "coverage": {
+    "j0": {
+      "input": 1000,
+      "eligible": 843,
+      "retained": 840
+    },
+    "j1": {
+      "input": 1000,
+      "eligible": 857,
+      "retained": 361
+    },
+    "2": {
+      "input": 2500,
+      "eligible": 2397,
+      "retained": 2392
+    },
+    "s0": {
+      "input": 312,
+      "eligible": 301,
+      "retained": 297
+    },
+    "s1": {
+      "input": 311,
+      "eligible": 306,
+      "retained": 304
+    },
+    "s2": {
+      "input": 311,
+      "eligible": 297,
+      "retained": 293
+    },
+    "s3": {
+      "input": 311,
+      "eligible": 306,
+      "retained": 305
+    },
+    "s4": {
+      "input": 311,
+      "eligible": 297,
+      "retained": 297
+    },
+    "s5": {
+      "input": 311,
+      "eligible": 305,
+      "retained": 304
+    },
+    "s6": {
+      "input": 311,
+      "eligible": 295,
+      "retained": 291
+    },
+    "s7": {
+      "input": 311,
+      "eligible": 307,
+      "retained": 304
+    },
+    "s8": {
+      "input": 311,
+      "eligible": 302,
+      "retained": 300
+    },
+    "coco": {
+      "input": 2503,
+      "eligible": 2315,
+      "retained": 2214
+    },
+    "wild": {
+      "input": 1400,
+      "eligible": 1205,
+      "retained": 1189
+    },
+    "sd15": {
+      "input": 1400,
+      "eligible": 1293,
+      "retained": 1290
+    },
+    "nano": {
+      "input": 305,
+      "eligible": 302,
+      "retained": 299
+    },
+    "oie": {
+      "input": 1629,
+      "eligible": 1473,
+      "retained": 1465
+    },
+    "flux": {
+      "input": 600,
+      "eligible": 0,
+      "retained": 0
+    },
+    "flux_coco": {
+      "input": 600,
+      "eligible": 569,
+      "retained": 568
+    },
+    "d22": {
+      "input": 31,
+      "eligible": 31,
+      "retained": 30
+    },
+    "d23": {
+      "input": 36,
+      "eligible": 35,
+      "retained": 33
+    },
+    "d24": {
+      "input": 35,
+      "eligible": 32,
+      "retained": 29
+    },
+    "d25": {
+      "input": 33,
+      "eligible": 32,
+      "retained": 31
+    },
+    "d26": {
+      "input": 38,
+      "eligible": 35,
+      "retained": 35
+    },
+    "d27": {
+      "input": 35,
+      "eligible": 35,
+      "retained": 34
+    },
+    "d28": {
+      "input": 36,
+      "eligible": 35,
+      "retained": 31
+    },
+    "d29": {
+      "input": 36,
+      "eligible": 34,
+      "retained": 33
+    },
+    "d30": {
+      "input": 29,
+      "eligible": 27,
+      "retained": 26
+    },
+    "d31": {
+      "input": 32,
+      "eligible": 28,
+      "retained": 26
+    },
+    "d32": {
+      "input": 32,
+      "eligible": 28,
+      "retained": 27
+    },
+    "edit0": {
+      "input": 39,
+      "eligible": 37,
+      "retained": 37
+    },
+    "edit1": {
+      "input": 39,
+      "eligible": 38,
+      "retained": 38
+    },
+    "edit2": {
+      "input": 39,
+      "eligible": 37,
+      "retained": 36
+    },
+    "edit3": {
+      "input": 39,
+      "eligible": 39,
+      "retained": 39
+    },
+    "phones": {
+      "input": 39,
+      "eligible": 35,
+      "retained": 35
+    },
+    "test_screen": {
+      "input": 200,
+      "retained": 200
+    },
+    "control_screen": {
+      "input": 100,
+      "retained": 93
+    }
+  },
+  "v6": {
+    "threshold": 0.7273428821344947,
+    "failed": [
+      "julienlucas",
+      "synthbuster",
+      "wildfake",
+      "genimage_sd15",
+      "flux",
+      "fivek"
+    ],
+    "meets_target": false,
+    "sets": {
+      "julienlucas": {
+        "abstained": 35,
+        "coverage": 0.970858,
+        "positives": 795,
+        "scored_positives": 762,
+        "tp": 420,
+        "recall": 0.528302,
+        "recall_wilson95": [
+          0.49355,
+          0.56278
+        ],
+        "conditional_recall": 0.551181,
+        "conditional_recall_wilson95": [
+          0.5157,
+          0.58615
+        ],
+        "negatives": 406,
+        "scored_negatives": 404,
+        "fp": 7,
+        "fpr": 0.017241,
+        "fpr_wilson95": [
+          0.00838,
+          0.03516
+        ],
+        "conditional_fpr": 0.017327,
+        "conditional_fpr_wilson95": [
+          0.00842,
+          0.03533
+        ]
+      },
+      "rawal": {
+        "abstained": 24,
+        "coverage": 0.989967,
+        "positives": 807,
+        "scored_positives": 783,
+        "tp": 691,
+        "recall": 0.856258,
+        "recall_wilson95": [
+          0.83036,
+          0.87878
+        ],
+        "conditional_recall": 0.882503,
+        "conditional_recall_wilson95": [
+          0.85806,
+          0.90321
+        ],
+        "negatives": 1585,
+        "scored_negatives": 1585,
+        "fp": 3,
+        "fpr": 0.001893,
+        "fpr_wilson95": [
+          0.00064,
+          0.00555
+        ],
+        "conditional_fpr": 0.001893,
+        "conditional_fpr_wilson95": [
+          0.00064,
+          0.00555
+        ]
+      },
+      "synthbuster": {
+        "abstained": 82,
+        "coverage": 0.969573,
+        "positives": 2508,
+        "scored_positives": 2426,
+        "tp": 1186,
+        "recall": 0.472887,
+        "recall_wilson95": [
+          0.4534,
+          0.49245
+        ],
+        "conditional_recall": 0.488871,
+        "conditional_recall_wilson95": [
+          0.46901,
+          0.50876
+        ],
+        "negatives": 187,
+        "scored_negatives": 187,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.02013
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.02013
+        ]
+      },
+      "coco": {
+        "abstained": 1,
+        "coverage": 0.999548,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 2214,
+        "scored_negatives": 2213,
+        "fp": 5,
+        "fpr": 0.002258,
+        "fpr_wilson95": [
+          0.00096,
+          0.00528
+        ],
+        "conditional_fpr": 0.002259,
+        "conditional_fpr_wilson95": [
+          0.00097,
+          0.00528
+        ]
+      },
+      "wildfake": {
+        "abstained": 5,
+        "coverage": 0.995795,
+        "positives": 930,
+        "scored_positives": 929,
+        "tp": 918,
+        "recall": 0.987097,
+        "recall_wilson95": [
+          0.97758,
+          0.9926
+        ],
+        "conditional_recall": 0.988159,
+        "conditional_recall_wilson95": [
+          0.97892,
+          0.99338
+        ],
+        "negatives": 259,
+        "scored_negatives": 255,
+        "fp": 248,
+        "fpr": 0.957529,
+        "fpr_wilson95": [
+          0.92556,
+          0.97612
+        ],
+        "conditional_fpr": 0.972549,
+        "conditional_fpr_wilson95": [
+          0.94443,
+          0.98664
+        ]
+      },
+      "genimage_sd15": {
+        "abstained": 43,
+        "coverage": 0.966667,
+        "positives": 654,
+        "scored_positives": 612,
+        "tp": 239,
+        "recall": 0.365443,
+        "recall_wilson95": [
+          0.32942,
+          0.40304
+        ],
+        "conditional_recall": 0.390523,
+        "conditional_recall_wilson95": [
+          0.35267,
+          0.42974
+        ],
+        "negatives": 636,
+        "scored_negatives": 635,
+        "fp": 4,
+        "fpr": 0.006289,
+        "fpr_wilson95": [
+          0.00245,
+          0.01606
+        ],
+        "conditional_fpr": 0.006299,
+        "conditional_fpr_wilson95": [
+          0.00245,
+          0.01608
+        ]
+      },
+      "nano_open": {
+        "abstained": 11,
+        "coverage": 0.993764,
+        "positives": 299,
+        "scored_positives": 291,
+        "tp": 246,
+        "recall": 0.822742,
+        "recall_wilson95": [
+          0.77544,
+          0.86185
+        ],
+        "conditional_recall": 0.845361,
+        "conditional_recall_wilson95": [
+          0.79935,
+          0.88238
+        ],
+        "negatives": 1465,
+        "scored_negatives": 1462,
+        "fp": 4,
+        "fpr": 0.00273,
+        "fpr_wilson95": [
+          0.00106,
+          0.007
+        ],
+        "conditional_fpr": 0.002736,
+        "conditional_fpr_wilson95": [
+          0.00106,
+          0.00701
+        ]
+      },
+      "flux": null,
+      "flux_coco": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 568,
+        "scored_positives": 568,
+        "tp": 568,
+        "recall": 1.0,
+        "recall_wilson95": [
+          0.99328,
+          1.0
+        ],
+        "conditional_recall": 1.0,
+        "conditional_recall_wilson95": [
+          0.99328,
+          1.0
+        ],
+        "negatives": 0,
+        "scored_negatives": 0,
+        "fp": 0,
+        "fpr": null,
+        "fpr_wilson95": null,
+        "conditional_fpr": null,
+        "conditional_fpr_wilson95": null
+      },
+      "dresden": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 335,
+        "scored_negatives": 335,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.01134
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.01134
+        ]
+      },
+      "fivek": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 150,
+        "scored_negatives": 150,
+        "fp": 2,
+        "fpr": 0.013333,
+        "fpr_wilson95": [
+          0.00366,
+          0.04731
+        ],
+        "conditional_fpr": 0.013333,
+        "conditional_fpr_wilson95": [
+          0.00366,
+          0.04731
+        ]
+      },
+      "phones": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 35,
+        "scored_negatives": 35,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.0989
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.0989
+        ]
+      },
+      "legacy": {
+        "abstained": 142,
+        "coverage": 0.983298,
+        "positives": 4110,
+        "scored_positives": 3971,
+        "tp": 2297,
+        "recall": 0.558881,
+        "recall_wilson95": [
+          0.54365,
+          0.574
+        ],
+        "conditional_recall": 0.578444,
+        "conditional_recall_wilson95": [
+          0.56302,
+          0.59372
+        ],
+        "negatives": 4392,
+        "scored_negatives": 4389,
+        "fp": 15,
+        "fpr": 0.003415,
+        "fpr_wilson95": [
+          0.00207,
+          0.00563
+        ],
+        "conditional_fpr": 0.003418,
+        "conditional_fpr_wilson95": [
+          0.00207,
+          0.00563
+        ]
+      },
+      "additional": {
+        "abstained": 59,
+        "coverage": 0.988933,
+        "positives": 2451,
+        "scored_positives": 2400,
+        "tp": 1971,
+        "recall": 0.804162,
+        "recall_wilson95": [
+          0.78798,
+          0.81939
+        ],
+        "conditional_recall": 0.82125,
+        "conditional_recall_wilson95": [
+          0.80541,
+          0.83606
+        ],
+        "negatives": 2880,
+        "scored_negatives": 2872,
+        "fp": 258,
+        "fpr": 0.089583,
+        "fpr_wilson95": [
+          0.07969,
+          0.10057
+        ],
+        "conditional_fpr": 0.089833,
+        "conditional_fpr_wilson95": [
+          0.07992,
+          0.10085
+        ]
+      },
+      "all": {
+        "abstained": 201,
+        "coverage": 0.98547,
+        "positives": 6561,
+        "scored_positives": 6371,
+        "tp": 4268,
+        "recall": 0.650511,
+        "recall_wilson95": [
+          0.63889,
+          0.66196
+        ],
+        "conditional_recall": 0.669911,
+        "conditional_recall_wilson95": [
+          0.65826,
+          0.68135
+        ],
+        "negatives": 7272,
+        "scored_negatives": 7261,
+        "fp": 273,
+        "fpr": 0.037541,
+        "fpr_wilson95": [
+          0.03341,
+          0.04216
+        ],
+        "conditional_fpr": 0.037598,
+        "conditional_fpr_wilson95": [
+          0.03346,
+          0.04222
+        ]
+      }
+    },
+    "jpeg": {
+      "julienlucas": {
+        "original": {
+          "abstained": 11,
+          "coverage": 0.954918,
+          "positives": 154,
+          "scored_positives": 143,
+          "tp": 74,
+          "recall": 0.480519,
+          "recall_wilson95": [
+            0.40305,
+            0.55894
+          ],
+          "conditional_recall": 0.517483,
+          "conditional_recall_wilson95": [
+            0.4362,
+            0.59785
+          ],
+          "negatives": 90,
+          "scored_negatives": 90,
+          "fp": 1,
+          "fpr": 0.011111,
+          "fpr_wilson95": [
+            0.00196,
+            0.06029
+          ],
+          "conditional_fpr": 0.011111,
+          "conditional_fpr_wilson95": [
+            0.00196,
+            0.06029
+          ]
+        },
+        "transformed": {
+          "abstained": 3,
+          "coverage": 0.987705,
+          "positives": 154,
+          "scored_positives": 151,
+          "tp": 27,
+          "recall": 0.175325,
+          "recall_wilson95": [
+            0.12338,
+            0.24307
+          ],
+          "conditional_recall": 0.178808,
+          "conditional_recall_wilson95": [
+            0.1259,
+            0.24766
+          ],
+          "negatives": 90,
+          "scored_negatives": 90,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.04094
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.04094
+          ]
+        }
+      },
+      "rawal": {
+        "original": {
+          "abstained": 6,
+          "coverage": 0.987315,
+          "positives": 165,
+          "scored_positives": 159,
+          "tp": 140,
+          "recall": 0.848485,
+          "recall_wilson95": [
+            0.78589,
+            0.89522
+          ],
+          "conditional_recall": 0.880503,
+          "conditional_recall_wilson95": [
+            0.8209,
+            0.92215
+          ],
+          "negatives": 308,
+          "scored_negatives": 308,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01232
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01232
+          ]
+        },
+        "transformed": {
+          "abstained": 11,
+          "coverage": 0.976744,
+          "positives": 165,
+          "scored_positives": 154,
+          "tp": 86,
+          "recall": 0.521212,
+          "recall_wilson95": [
+            0.44538,
+            0.59608
+          ],
+          "conditional_recall": 0.558442,
+          "conditional_recall_wilson95": [
+            0.47954,
+            0.6345
+          ],
+          "negatives": 308,
+          "scored_negatives": 308,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01232
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01232
+          ]
+        }
+      },
+      "synthbuster": {
+        "original": {
+          "abstained": 18,
+          "coverage": 0.96319,
+          "positives": 446,
+          "scored_positives": 428,
+          "tp": 221,
+          "recall": 0.495516,
+          "recall_wilson95": [
+            0.44935,
+            0.54176
+          ],
+          "conditional_recall": 0.516355,
+          "conditional_recall_wilson95": [
+            0.46908,
+            0.56334
+          ],
+          "negatives": 43,
+          "scored_negatives": 43,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.08201
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.08201
+          ]
+        },
+        "transformed": {
+          "abstained": 6,
+          "coverage": 0.98773,
+          "positives": 446,
+          "scored_positives": 440,
+          "tp": 74,
+          "recall": 0.165919,
+          "recall_wilson95": [
+            0.13428,
+            0.20327
+          ],
+          "conditional_recall": 0.168182,
+          "conditional_recall_wilson95": [
+            0.13614,
+            0.20597
+          ],
+          "negatives": 43,
+          "scored_negatives": 43,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.08201
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.08201
+          ]
+        }
+      },
+      "coco": {
+        "original": {
+          "abstained": 1,
+          "coverage": 0.997821,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 459,
+          "scored_negatives": 458,
+          "fp": 1,
+          "fpr": 0.002179,
+          "fpr_wilson95": [
+            0.00038,
+            0.01224
+          ],
+          "conditional_fpr": 0.002183,
+          "conditional_fpr_wilson95": [
+            0.00039,
+            0.01226
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 459,
+          "scored_negatives": 459,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.0083
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0083
+          ]
+        }
+      },
+      "wildfake": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 183,
+          "scored_positives": 183,
+          "tp": 180,
+          "recall": 0.983607,
+          "recall_wilson95": [
+            0.95292,
+            0.99441
+          ],
+          "conditional_recall": 0.983607,
+          "conditional_recall_wilson95": [
+            0.95292,
+            0.99441
+          ],
+          "negatives": 54,
+          "scored_negatives": 54,
+          "fp": 51,
+          "fpr": 0.944444,
+          "fpr_wilson95": [
+            0.84893,
+            0.98093
+          ],
+          "conditional_fpr": 0.944444,
+          "conditional_fpr_wilson95": [
+            0.84893,
+            0.98093
+          ]
+        },
+        "transformed": {
+          "abstained": 5,
+          "coverage": 0.978903,
+          "positives": 183,
+          "scored_positives": 182,
+          "tp": 173,
+          "recall": 0.945355,
+          "recall_wilson95": [
+            0.90235,
+            0.97005
+          ],
+          "conditional_recall": 0.950549,
+          "conditional_recall_wilson95": [
+            0.9087,
+            0.97377
+          ],
+          "negatives": 54,
+          "scored_negatives": 50,
+          "fp": 33,
+          "fpr": 0.611111,
+          "fpr_wilson95": [
+            0.47788,
+            0.72958
+          ],
+          "conditional_fpr": 0.66,
+          "conditional_fpr_wilson95": [
+            0.52154,
+            0.77563
+          ]
+        }
+      },
+      "genimage_sd15": {
+        "original": {
+          "abstained": 14,
+          "coverage": 0.94697,
+          "positives": 147,
+          "scored_positives": 134,
+          "tp": 44,
+          "recall": 0.29932,
+          "recall_wilson95": [
+            0.23117,
+            0.37769
+          ],
+          "conditional_recall": 0.328358,
+          "conditional_recall_wilson95": [
+            0.2546,
+            0.41169
+          ],
+          "negatives": 117,
+          "scored_negatives": 116,
+          "fp": 1,
+          "fpr": 0.008547,
+          "fpr_wilson95": [
+            0.00151,
+            0.04683
+          ],
+          "conditional_fpr": 0.008621,
+          "conditional_fpr_wilson95": [
+            0.00152,
+            0.04722
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 147,
+          "scored_positives": 147,
+          "tp": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0,
+            0.02547
+          ],
+          "conditional_recall": 0.0,
+          "conditional_recall_wilson95": [
+            0,
+            0.02547
+          ],
+          "negatives": 117,
+          "scored_negatives": 117,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.03179
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.03179
+          ]
+        }
+      },
+      "nano_open": {
+        "original": {
+          "abstained": 2,
+          "coverage": 0.99455,
+          "positives": 62,
+          "scored_positives": 61,
+          "tp": 55,
+          "recall": 0.887097,
+          "recall_wilson95": [
+            0.7848,
+            0.94422
+          ],
+          "conditional_recall": 0.901639,
+          "conditional_recall_wilson95": [
+            0.80155,
+            0.95414
+          ],
+          "negatives": 305,
+          "scored_negatives": 304,
+          "fp": 1,
+          "fpr": 0.003279,
+          "fpr_wilson95": [
+            0.00058,
+            0.01834
+          ],
+          "conditional_fpr": 0.003289,
+          "conditional_fpr_wilson95": [
+            0.00058,
+            0.0184
+          ]
+        },
+        "transformed": {
+          "abstained": 2,
+          "coverage": 0.99455,
+          "positives": 62,
+          "scored_positives": 60,
+          "tp": 13,
+          "recall": 0.209677,
+          "recall_wilson95": [
+            0.12684,
+            0.32639
+          ],
+          "conditional_recall": 0.216667,
+          "conditional_recall_wilson95": [
+            0.13123,
+            0.3362
+          ],
+          "negatives": 305,
+          "scored_negatives": 305,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01244
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01244
+          ]
+        }
+      },
+      "flux_coco": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 94,
+          "scored_positives": 94,
+          "tp": 94,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.96074,
+            1
+          ],
+          "conditional_recall": 1.0,
+          "conditional_recall_wilson95": [
+            0.96074,
+            1
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 94,
+          "scored_positives": 94,
+          "tp": 93,
+          "recall": 0.989362,
+          "recall_wilson95": [
+            0.94218,
+            0.99812
+          ],
+          "conditional_recall": 0.989362,
+          "conditional_recall_wilson95": [
+            0.94218,
+            0.99812
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        }
+      },
+      "dresden": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 65,
+          "scored_negatives": 65,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.0558
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0558
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 65,
+          "scored_negatives": 65,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.0558
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0558
+          ]
+        }
+      },
+      "fivek": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 31,
+          "scored_negatives": 31,
+          "fp": 2,
+          "fpr": 0.064516,
+          "fpr_wilson95": [
+            0.01787,
+            0.20719
+          ],
+          "conditional_fpr": 0.064516,
+          "conditional_fpr_wilson95": [
+            0.01787,
+            0.20719
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 31,
+          "scored_negatives": 31,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.11026
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.11026
+          ]
+        }
+      },
+      "phones": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 6,
+          "scored_negatives": 6,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.39034
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.39034
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 6,
+          "scored_negatives": 6,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.39034
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.39034
+          ]
+        }
+      },
+      "all": {
+        "original": {
+          "abstained": 52,
+          "coverage": 0.980945,
+          "positives": 1251,
+          "scored_positives": 1202,
+          "tp": 808,
+          "recall": 0.645883,
+          "recall_wilson95": [
+            0.61897,
+            0.6719
+          ],
+          "conditional_recall": 0.672213,
+          "conditional_recall_wilson95": [
+            0.64516,
+            0.69816
+          ],
+          "negatives": 1478,
+          "scored_negatives": 1475,
+          "fp": 57,
+          "fpr": 0.038566,
+          "fpr_wilson95": [
+            0.02988,
+            0.04964
+          ],
+          "conditional_fpr": 0.038644,
+          "conditional_fpr_wilson95": [
+            0.02995,
+            0.04974
+          ]
+        },
+        "transformed": {
+          "abstained": 27,
+          "coverage": 0.990106,
+          "positives": 1251,
+          "scored_positives": 1228,
+          "tp": 466,
+          "recall": 0.372502,
+          "recall_wilson95": [
+            0.34614,
+            0.39965
+          ],
+          "conditional_recall": 0.379479,
+          "conditional_recall_wilson95": [
+            0.35275,
+            0.40696
+          ],
+          "negatives": 1478,
+          "scored_negatives": 1474,
+          "fp": 33,
+          "fpr": 0.022327,
+          "fpr_wilson95": [
+            0.01594,
+            0.03119
+          ],
+          "conditional_fpr": 0.022388,
+          "conditional_fpr_wilson95": [
+            0.01599,
+            0.03127
+          ]
+        }
+      }
+    },
+    "browser": {
+      "original": {
+        "abstained": 6,
+        "coverage": 0.979522,
+        "positives": 200,
+        "scored_positives": 194,
+        "tp": 131,
+        "recall": 0.655,
+        "recall_wilson95": [
+          0.58675,
+          0.7174
+        ],
+        "conditional_recall": 0.675258,
+        "conditional_recall_wilson95": [
+          0.60651,
+          0.7372
+        ],
+        "negatives": 93,
+        "scored_negatives": 93,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.03967
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.03967
+        ]
+      },
+      "transformed": {
+        "abstained": 7,
+        "coverage": 0.976109,
+        "positives": 200,
+        "scored_positives": 193,
+        "tp": 56,
+        "recall": 0.28,
+        "recall_wilson95": [
+          0.22237,
+          0.34592
+        ],
+        "conditional_recall": 0.290155,
+        "conditional_recall_wilson95": [
+          0.23072,
+          0.35778
+        ],
+        "negatives": 93,
+        "scored_negatives": 93,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.03967
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.03967
+        ]
+      }
+    },
+    "sources": {
+      "synthbuster": {
+        "FLUX.1-dev": {
+          "abstained": 1,
+          "coverage": 0.994872,
+          "positives": 195,
+          "scored_positives": 194,
+          "tp": 146,
+          "recall": 0.748718,
+          "recall_wilson95": [
+            0.68343,
+            0.80439
+          ],
+          "conditional_recall": 0.752577,
+          "conditional_recall_wilson95": [
+            0.68734,
+            0.808
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "FLUX.1-schnell": {
+          "abstained": 8,
+          "coverage": 0.957672,
+          "positives": 189,
+          "scored_positives": 181,
+          "tp": 120,
+          "recall": 0.634921,
+          "recall_wilson95": [
+            0.56423,
+            0.70024
+          ],
+          "conditional_recall": 0.662983,
+          "conditional_recall_wilson95": [
+            0.59137,
+            0.72783
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "SD3-medium": {
+          "abstained": 7,
+          "coverage": 0.963731,
+          "positives": 193,
+          "scored_positives": 186,
+          "tp": 88,
+          "recall": 0.455959,
+          "recall_wilson95": [
+            0.38723,
+            0.5264
+          ],
+          "conditional_recall": 0.473118,
+          "conditional_recall_wilson95": [
+            0.40264,
+            0.54469
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "dalle2": {
+          "abstained": 2,
+          "coverage": 0.989189,
+          "positives": 185,
+          "scored_positives": 183,
+          "tp": 20,
+          "recall": 0.108108,
+          "recall_wilson95": [
+            0.07108,
+            0.16108
+          ],
+          "conditional_recall": 0.10929,
+          "conditional_recall_wilson95": [
+            0.07187,
+            0.16278
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "dalle3": {
+          "abstained": 7,
+          "coverage": 0.965,
+          "positives": 200,
+          "scored_positives": 193,
+          "tp": 179,
+          "recall": 0.895,
+          "recall_wilson95": [
+            0.84482,
+            0.93029
+          ],
+          "conditional_recall": 0.927461,
+          "conditional_recall_wilson95": [
+            0.88194,
+            0.9563
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "firefly": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 200,
+          "scored_positives": 200,
+          "tp": 3,
+          "recall": 0.015,
+          "recall_wilson95": [
+            0.00511,
+            0.04317
+          ],
+          "conditional_recall": 0.015,
+          "conditional_recall_wilson95": [
+            0.00511,
+            0.04317
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "glide": {
+          "abstained": 10,
+          "coverage": 0.942857,
+          "positives": 175,
+          "scored_positives": 165,
+          "tp": 143,
+          "recall": 0.817143,
+          "recall_wilson95": [
+            0.75327,
+            0.86739
+          ],
+          "conditional_recall": 0.866667,
+          "conditional_recall_wilson95": [
+            0.80637,
+            0.91027
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "imagen3": {
+          "abstained": 7,
+          "coverage": 0.964103,
+          "positives": 195,
+          "scored_positives": 188,
+          "tp": 72,
+          "recall": 0.369231,
+          "recall_wilson95": [
+            0.30463,
+            0.43888
+          ],
+          "conditional_recall": 0.382979,
+          "conditional_recall_wilson95": [
+            0.31649,
+            0.45415
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "midjourney-v5": {
+          "abstained": 4,
+          "coverage": 0.979592,
+          "positives": 196,
+          "scored_positives": 192,
+          "tp": 154,
+          "recall": 0.785714,
+          "recall_wilson95": [
+            0.72307,
+            0.83738
+          ],
+          "conditional_recall": 0.802083,
+          "conditional_recall_wilson95": [
+            0.74004,
+            0.85227
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "raise1k": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 187,
+          "scored_negatives": 187,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.02013
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.02013
+          ]
+        },
+        "stable-diffusion-1-3": {
+          "abstained": 13,
+          "coverage": 0.934673,
+          "positives": 199,
+          "scored_positives": 186,
+          "tp": 67,
+          "recall": 0.336683,
+          "recall_wilson95": [
+            0.27467,
+            0.40489
+          ],
+          "conditional_recall": 0.360215,
+          "conditional_recall_wilson95": [
+            0.29469,
+            0.43139
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "stable-diffusion-1-4": {
+          "abstained": 10,
+          "coverage": 0.949749,
+          "positives": 199,
+          "scored_positives": 189,
+          "tp": 71,
+          "recall": 0.356784,
+          "recall_wilson95": [
+            0.29351,
+            0.42548
+          ],
+          "conditional_recall": 0.375661,
+          "conditional_recall_wilson95": [
+            0.30974,
+            0.44654
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "stable-diffusion-2": {
+          "abstained": 5,
+          "coverage": 0.972678,
+          "positives": 183,
+          "scored_positives": 178,
+          "tp": 44,
+          "recall": 0.240437,
+          "recall_wilson95": [
+            0.18426,
+            0.30728
+          ],
+          "conditional_recall": 0.247191,
+          "conditional_recall_wilson95": [
+            0.1896,
+            0.31546
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "stable-diffusion-xl": {
+          "abstained": 8,
+          "coverage": 0.959799,
+          "positives": 199,
+          "scored_positives": 191,
+          "tp": 79,
+          "recall": 0.396985,
+          "recall_wilson95": [
+            0.33157,
+            0.4663
+          ],
+          "conditional_recall": 0.413613,
+          "conditional_recall_wilson95": [
+            0.34614,
+            0.48449
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        }
+      },
+      "wildfake": {
+        "dalle3": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 224,
+          "scored_positives": 224,
+          "tp": 222,
+          "recall": 0.991071,
+          "recall_wilson95": [
+            0.96804,
+            0.99755
+          ],
+          "conditional_recall": 0.991071,
+          "conditional_recall_wilson95": [
+            0.96804,
+            0.99755
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "gigagan": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 228,
+          "scored_positives": 228,
+          "tp": 221,
+          "recall": 0.969298,
+          "recall_wilson95": [
+            0.93799,
+            0.98505
+          ],
+          "conditional_recall": 0.969298,
+          "conditional_recall_wilson95": [
+            0.93799,
+            0.98505
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "laion5b": {
+          "abstained": 4,
+          "coverage": 0.984556,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 259,
+          "scored_negatives": 255,
+          "fp": 248,
+          "fpr": 0.957529,
+          "fpr_wilson95": [
+            0.92556,
+            0.97612
+          ],
+          "conditional_fpr": 0.972549,
+          "conditional_fpr_wilson95": [
+            0.94443,
+            0.98664
+          ]
+        },
+        "midjourney_v5": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 230,
+          "scored_positives": 230,
+          "tp": 230,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.98357,
+            1
+          ],
+          "conditional_recall": 1.0,
+          "conditional_recall_wilson95": [
+            0.98357,
+            1
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "sdxl": {
+          "abstained": 1,
+          "coverage": 0.995968,
+          "positives": 248,
+          "scored_positives": 247,
+          "tp": 245,
+          "recall": 0.987903,
+          "recall_wilson95": [
+            0.96504,
+            0.99588
+          ],
+          "conditional_recall": 0.991903,
+          "conditional_recall_wilson95": [
+            0.97096,
+            0.99778
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        }
+      },
+      "phones": {
+        "G4": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 8,
+          "scored_negatives": 8,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.32442
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.32442
+          ]
+        },
+        "GP": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 9,
+          "scored_negatives": 9,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.29915
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.29915
+          ]
+        },
+        "IP": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 8,
+          "scored_negatives": 8,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.32442
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.32442
+          ]
+        },
+        "N6": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 7,
+          "scored_negatives": 7,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.35434
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.35434
+          ]
+        },
+        "S6": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 3,
+          "scored_negatives": 3,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.56151
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.56151
+          ]
+        }
+      },
+      "dresden": {
+        "dresden_other": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 309,
+          "scored_negatives": 309,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01228
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01228
+          ]
+        },
+        "dslr": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 26,
+          "scored_negatives": 26,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.12873
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.12873
+          ]
+        }
+      }
+    }
+  },
+  "v6.1": {
+    "threshold": 0.8524995668584435,
+    "failed": [
+      "julienlucas",
+      "rawal",
+      "synthbuster",
+      "wildfake",
+      "flux",
+      "flux_coco"
+    ],
+    "meets_target": false,
+    "sets": {
+      "julienlucas": {
+        "abstained": 31,
+        "coverage": 0.974188,
+        "positives": 795,
+        "scored_positives": 765,
+        "tp": 315,
+        "recall": 0.396226,
+        "recall_wilson95": [
+          0.3628,
+          0.43065
+        ],
+        "conditional_recall": 0.411765,
+        "conditional_recall_wilson95": [
+          0.37741,
+          0.447
+        ],
+        "negatives": 406,
+        "scored_negatives": 405,
+        "fp": 2,
+        "fpr": 0.004926,
+        "fpr_wilson95": [
+          0.00135,
+          0.01778
+        ],
+        "conditional_fpr": 0.004938,
+        "conditional_fpr_wilson95": [
+          0.00136,
+          0.01782
+        ]
+      },
+      "rawal": {
+        "abstained": 41,
+        "coverage": 0.98286,
+        "positives": 807,
+        "scored_positives": 770,
+        "tp": 551,
+        "recall": 0.682776,
+        "recall_wilson95": [
+          0.64986,
+          0.71396
+        ],
+        "conditional_recall": 0.715584,
+        "conditional_recall_wilson95": [
+          0.68271,
+          0.74632
+        ],
+        "negatives": 1585,
+        "scored_negatives": 1581,
+        "fp": 9,
+        "fpr": 0.005678,
+        "fpr_wilson95": [
+          0.00299,
+          0.01076
+        ],
+        "conditional_fpr": 0.005693,
+        "conditional_fpr_wilson95": [
+          0.003,
+          0.01078
+        ]
+      },
+      "synthbuster": {
+        "abstained": 81,
+        "coverage": 0.969944,
+        "positives": 2508,
+        "scored_positives": 2427,
+        "tp": 1231,
+        "recall": 0.490829,
+        "recall_wilson95": [
+          0.47129,
+          0.51039
+        ],
+        "conditional_recall": 0.507211,
+        "conditional_recall_wilson95": [
+          0.48732,
+          0.52707
+        ],
+        "negatives": 187,
+        "scored_negatives": 187,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.02013
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.02013
+        ]
+      },
+      "coco": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 2214,
+        "scored_negatives": 2214,
+        "fp": 2,
+        "fpr": 0.000903,
+        "fpr_wilson95": [
+          0.00025,
+          0.00329
+        ],
+        "conditional_fpr": 0.000903,
+        "conditional_fpr_wilson95": [
+          0.00025,
+          0.00329
+        ]
+      },
+      "wildfake": {
+        "abstained": 62,
+        "coverage": 0.947855,
+        "positives": 930,
+        "scored_positives": 881,
+        "tp": 458,
+        "recall": 0.492473,
+        "recall_wilson95": [
+          0.46044,
+          0.52457
+        ],
+        "conditional_recall": 0.519864,
+        "conditional_recall_wilson95": [
+          0.48686,
+          0.5527
+        ],
+        "negatives": 259,
+        "scored_negatives": 246,
+        "fp": 44,
+        "fpr": 0.169884,
+        "fpr_wilson95": [
+          0.12905,
+          0.22036
+        ],
+        "conditional_fpr": 0.178862,
+        "conditional_fpr_wilson95": [
+          0.13602,
+          0.23158
+        ]
+      },
+      "genimage_sd15": {
+        "abstained": 4,
+        "coverage": 0.996899,
+        "positives": 654,
+        "scored_positives": 650,
+        "tp": 641,
+        "recall": 0.980122,
+        "recall_wilson95": [
+          0.96629,
+          0.98835
+        ],
+        "conditional_recall": 0.986154,
+        "conditional_recall_wilson95": [
+          0.9739,
+          0.9927
+        ],
+        "negatives": 636,
+        "scored_negatives": 636,
+        "fp": 1,
+        "fpr": 0.001572,
+        "fpr_wilson95": [
+          0.00028,
+          0.00885
+        ],
+        "conditional_fpr": 0.001572,
+        "conditional_fpr_wilson95": [
+          0.00028,
+          0.00885
+        ]
+      },
+      "nano_open": {
+        "abstained": 5,
+        "coverage": 0.997166,
+        "positives": 299,
+        "scored_positives": 295,
+        "tp": 235,
+        "recall": 0.785953,
+        "recall_wilson95": [
+          0.73599,
+          0.82866
+        ],
+        "conditional_recall": 0.79661,
+        "conditional_recall_wilson95": [
+          0.747,
+          0.83859
+        ],
+        "negatives": 1465,
+        "scored_negatives": 1464,
+        "fp": 4,
+        "fpr": 0.00273,
+        "fpr_wilson95": [
+          0.00106,
+          0.007
+        ],
+        "conditional_fpr": 0.002732,
+        "conditional_fpr_wilson95": [
+          0.00106,
+          0.007
+        ]
+      },
+      "flux": null,
+      "flux_coco": {
+        "abstained": 25,
+        "coverage": 0.955986,
+        "positives": 568,
+        "scored_positives": 543,
+        "tp": 341,
+        "recall": 0.600352,
+        "recall_wilson95": [
+          0.55952,
+          0.63983
+        ],
+        "conditional_recall": 0.627993,
+        "conditional_recall_wilson95": [
+          0.58657,
+          0.66761
+        ],
+        "negatives": 0,
+        "scored_negatives": 0,
+        "fp": 0,
+        "fpr": null,
+        "fpr_wilson95": null,
+        "conditional_fpr": null,
+        "conditional_fpr_wilson95": null
+      },
+      "dresden": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 335,
+        "scored_negatives": 335,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.01134
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.01134
+        ]
+      },
+      "fivek": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 150,
+        "scored_negatives": 150,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.02497
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.02497
+        ]
+      },
+      "phones": {
+        "abstained": 0,
+        "coverage": 1.0,
+        "positives": 0,
+        "scored_positives": 0,
+        "tp": 0,
+        "recall": null,
+        "recall_wilson95": null,
+        "conditional_recall": null,
+        "conditional_recall_wilson95": null,
+        "negatives": 35,
+        "scored_negatives": 35,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.0989
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.0989
+        ]
+      },
+      "legacy": {
+        "abstained": 153,
+        "coverage": 0.982004,
+        "positives": 4110,
+        "scored_positives": 3962,
+        "tp": 2097,
+        "recall": 0.510219,
+        "recall_wilson95": [
+          0.49493,
+          0.52549
+        ],
+        "conditional_recall": 0.529278,
+        "conditional_recall_wilson95": [
+          0.51371,
+          0.54478
+        ],
+        "negatives": 4392,
+        "scored_negatives": 4387,
+        "fp": 13,
+        "fpr": 0.00296,
+        "fpr_wilson95": [
+          0.00173,
+          0.00506
+        ],
+        "conditional_fpr": 0.002963,
+        "conditional_fpr_wilson95": [
+          0.00173,
+          0.00506
+        ]
+      },
+      "additional": {
+        "abstained": 96,
+        "coverage": 0.981992,
+        "positives": 2451,
+        "scored_positives": 2369,
+        "tp": 1675,
+        "recall": 0.683395,
+        "recall_wilson95": [
+          0.6647,
+          0.70151
+        ],
+        "conditional_recall": 0.707049,
+        "conditional_recall_wilson95": [
+          0.6884,
+          0.72503
+        ],
+        "negatives": 2880,
+        "scored_negatives": 2866,
+        "fp": 49,
+        "fpr": 0.017014,
+        "fpr_wilson95": [
+          0.01289,
+          0.02242
+        ],
+        "conditional_fpr": 0.017097,
+        "conditional_fpr_wilson95": [
+          0.01296,
+          0.02253
+        ]
+      },
+      "all": {
+        "abstained": 249,
+        "coverage": 0.982,
+        "positives": 6561,
+        "scored_positives": 6331,
+        "tp": 3772,
+        "recall": 0.574912,
+        "recall_wilson95": [
+          0.56291,
+          0.58683
+        ],
+        "conditional_recall": 0.595798,
+        "conditional_recall_wilson95": [
+          0.58366,
+          0.60783
+        ],
+        "negatives": 7272,
+        "scored_negatives": 7253,
+        "fp": 62,
+        "fpr": 0.008526,
+        "fpr_wilson95": [
+          0.00666,
+          0.01091
+        ],
+        "conditional_fpr": 0.008548,
+        "conditional_fpr_wilson95": [
+          0.00667,
+          0.01094
+        ]
+      }
+    },
+    "jpeg": {
+      "julienlucas": {
+        "original": {
+          "abstained": 10,
+          "coverage": 0.959016,
+          "positives": 154,
+          "scored_positives": 144,
+          "tp": 57,
+          "recall": 0.37013,
+          "recall_wilson95": [
+            0.2979,
+            0.44868
+          ],
+          "conditional_recall": 0.395833,
+          "conditional_recall_wilson95": [
+            0.31966,
+            0.47742
+          ],
+          "negatives": 90,
+          "scored_negatives": 90,
+          "fp": 1,
+          "fpr": 0.011111,
+          "fpr_wilson95": [
+            0.00196,
+            0.06029
+          ],
+          "conditional_fpr": 0.011111,
+          "conditional_fpr_wilson95": [
+            0.00196,
+            0.06029
+          ]
+        },
+        "transformed": {
+          "abstained": 11,
+          "coverage": 0.954918,
+          "positives": 154,
+          "scored_positives": 144,
+          "tp": 22,
+          "recall": 0.142857,
+          "recall_wilson95": [
+            0.09627,
+            0.20683
+          ],
+          "conditional_recall": 0.152778,
+          "conditional_recall_wilson95": [
+            0.10311,
+            0.22049
+          ],
+          "negatives": 90,
+          "scored_negatives": 89,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.04094
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.04138
+          ]
+        }
+      },
+      "rawal": {
+        "original": {
+          "abstained": 15,
+          "coverage": 0.968288,
+          "positives": 165,
+          "scored_positives": 152,
+          "tp": 106,
+          "recall": 0.642424,
+          "recall_wilson95": [
+            0.56682,
+            0.71155
+          ],
+          "conditional_recall": 0.697368,
+          "conditional_recall_wilson95": [
+            0.62021,
+            0.76479
+          ],
+          "negatives": 308,
+          "scored_negatives": 306,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01232
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0124
+          ]
+        },
+        "transformed": {
+          "abstained": 4,
+          "coverage": 0.991543,
+          "positives": 165,
+          "scored_positives": 161,
+          "tp": 75,
+          "recall": 0.454545,
+          "recall_wilson95": [
+            0.38046,
+            0.53069
+          ],
+          "conditional_recall": 0.465839,
+          "conditional_recall_wilson95": [
+            0.39048,
+            0.54279
+          ],
+          "negatives": 308,
+          "scored_negatives": 308,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01232
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01232
+          ]
+        }
+      },
+      "synthbuster": {
+        "original": {
+          "abstained": 15,
+          "coverage": 0.969325,
+          "positives": 446,
+          "scored_positives": 431,
+          "tp": 223,
+          "recall": 0.5,
+          "recall_wilson95": [
+            0.45379,
+            0.54621
+          ],
+          "conditional_recall": 0.517401,
+          "conditional_recall_wilson95": [
+            0.47028,
+            0.56422
+          ],
+          "negatives": 43,
+          "scored_negatives": 43,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.08201
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.08201
+          ]
+        },
+        "transformed": {
+          "abstained": 4,
+          "coverage": 0.99182,
+          "positives": 446,
+          "scored_positives": 442,
+          "tp": 38,
+          "recall": 0.085202,
+          "recall_wilson95": [
+            0.0627,
+            0.11479
+          ],
+          "conditional_recall": 0.085973,
+          "conditional_recall_wilson95": [
+            0.06328,
+            0.1158
+          ],
+          "negatives": 43,
+          "scored_negatives": 43,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.08201
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.08201
+          ]
+        }
+      },
+      "coco": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 459,
+          "scored_negatives": 459,
+          "fp": 1,
+          "fpr": 0.002179,
+          "fpr_wilson95": [
+            0.00038,
+            0.01224
+          ],
+          "conditional_fpr": 0.002179,
+          "conditional_fpr_wilson95": [
+            0.00038,
+            0.01224
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 459,
+          "scored_negatives": 459,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.0083
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0083
+          ]
+        }
+      },
+      "wildfake": {
+        "original": {
+          "abstained": 9,
+          "coverage": 0.962025,
+          "positives": 183,
+          "scored_positives": 178,
+          "tp": 103,
+          "recall": 0.562842,
+          "recall_wilson95": [
+            0.49041,
+            0.63269
+          ],
+          "conditional_recall": 0.578652,
+          "conditional_recall_wilson95": [
+            0.5052,
+            0.64878
+          ],
+          "negatives": 54,
+          "scored_negatives": 50,
+          "fp": 8,
+          "fpr": 0.148148,
+          "fpr_wilson95": [
+            0.07703,
+            0.266
+          ],
+          "conditional_fpr": 0.16,
+          "conditional_fpr_wilson95": [
+            0.08337,
+            0.28514
+          ]
+        },
+        "transformed": {
+          "abstained": 6,
+          "coverage": 0.974684,
+          "positives": 183,
+          "scored_positives": 180,
+          "tp": 85,
+          "recall": 0.464481,
+          "recall_wilson95": [
+            0.39369,
+            0.53673
+          ],
+          "conditional_recall": 0.472222,
+          "conditional_recall_wilson95": [
+            0.40063,
+            0.54497
+          ],
+          "negatives": 54,
+          "scored_negatives": 51,
+          "fp": 10,
+          "fpr": 0.185185,
+          "fpr_wilson95": [
+            0.10383,
+            0.30836
+          ],
+          "conditional_fpr": 0.196078,
+          "conditional_fpr_wilson95": [
+            0.11015,
+            0.32458
+          ]
+        }
+      },
+      "genimage_sd15": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 147,
+          "scored_positives": 147,
+          "tp": 145,
+          "recall": 0.986395,
+          "recall_wilson95": [
+            0.95175,
+            0.99626
+          ],
+          "conditional_recall": 0.986395,
+          "conditional_recall_wilson95": [
+            0.95175,
+            0.99626
+          ],
+          "negatives": 117,
+          "scored_negatives": 117,
+          "fp": 1,
+          "fpr": 0.008547,
+          "fpr_wilson95": [
+            0.00151,
+            0.04683
+          ],
+          "conditional_fpr": 0.008547,
+          "conditional_fpr_wilson95": [
+            0.00151,
+            0.04683
+          ]
+        },
+        "transformed": {
+          "abstained": 6,
+          "coverage": 0.977273,
+          "positives": 147,
+          "scored_positives": 141,
+          "tp": 25,
+          "recall": 0.170068,
+          "recall_wilson95": [
+            0.11793,
+            0.23901
+          ],
+          "conditional_recall": 0.177305,
+          "conditional_recall_wilson95": [
+            0.12308,
+            0.24865
+          ],
+          "negatives": 117,
+          "scored_negatives": 117,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.03179
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.03179
+          ]
+        }
+      },
+      "nano_open": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 62,
+          "scored_positives": 62,
+          "tp": 51,
+          "recall": 0.822581,
+          "recall_wilson95": [
+            0.70958,
+            0.89794
+          ],
+          "conditional_recall": 0.822581,
+          "conditional_recall_wilson95": [
+            0.70958,
+            0.89794
+          ],
+          "negatives": 305,
+          "scored_negatives": 305,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01244
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01244
+          ]
+        },
+        "transformed": {
+          "abstained": 1,
+          "coverage": 0.997275,
+          "positives": 62,
+          "scored_positives": 61,
+          "tp": 18,
+          "recall": 0.290323,
+          "recall_wilson95": [
+            0.19223,
+            0.41288
+          ],
+          "conditional_recall": 0.295082,
+          "conditional_recall_wilson95": [
+            0.19555,
+            0.4189
+          ],
+          "negatives": 305,
+          "scored_negatives": 305,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01244
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01244
+          ]
+        }
+      },
+      "flux_coco": {
+        "original": {
+          "abstained": 4,
+          "coverage": 0.957447,
+          "positives": 94,
+          "scored_positives": 90,
+          "tp": 52,
+          "recall": 0.553191,
+          "recall_wilson95": [
+            0.45257,
+            0.64964
+          ],
+          "conditional_recall": 0.577778,
+          "conditional_recall_wilson95": [
+            0.47461,
+            0.67458
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "transformed": {
+          "abstained": 5,
+          "coverage": 0.946809,
+          "positives": 94,
+          "scored_positives": 89,
+          "tp": 34,
+          "recall": 0.361702,
+          "recall_wilson95": [
+            0.27177,
+            0.4625
+          ],
+          "conditional_recall": 0.382022,
+          "conditional_recall_wilson95": [
+            0.28795,
+            0.48586
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        }
+      },
+      "dresden": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 65,
+          "scored_negatives": 65,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.0558
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0558
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 65,
+          "scored_negatives": 65,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.0558
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.0558
+          ]
+        }
+      },
+      "fivek": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 31,
+          "scored_negatives": 31,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.11026
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.11026
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 31,
+          "scored_negatives": 31,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.11026
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.11026
+          ]
+        }
+      },
+      "phones": {
+        "original": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 6,
+          "scored_negatives": 6,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.39034
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.39034
+          ]
+        },
+        "transformed": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 6,
+          "scored_negatives": 6,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.39034
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.39034
+          ]
+        }
+      },
+      "all": {
+        "original": {
+          "abstained": 53,
+          "coverage": 0.980579,
+          "positives": 1251,
+          "scored_positives": 1204,
+          "tp": 737,
+          "recall": 0.589129,
+          "recall_wilson95": [
+            0.56163,
+            0.61608
+          ],
+          "conditional_recall": 0.612126,
+          "conditional_recall_wilson95": [
+            0.58429,
+            0.63925
+          ],
+          "negatives": 1478,
+          "scored_negatives": 1472,
+          "fp": 11,
+          "fpr": 0.007442,
+          "fpr_wilson95": [
+            0.00416,
+            0.01328
+          ],
+          "conditional_fpr": 0.007473,
+          "conditional_fpr_wilson95": [
+            0.00418,
+            0.01333
+          ]
+        },
+        "transformed": {
+          "abstained": 37,
+          "coverage": 0.986442,
+          "positives": 1251,
+          "scored_positives": 1218,
+          "tp": 297,
+          "recall": 0.23741,
+          "recall_wilson95": [
+            0.21466,
+            0.26177
+          ],
+          "conditional_recall": 0.243842,
+          "conditional_recall_wilson95": [
+            0.22056,
+            0.26874
+          ],
+          "negatives": 1478,
+          "scored_negatives": 1474,
+          "fp": 10,
+          "fpr": 0.006766,
+          "fpr_wilson95": [
+            0.00368,
+            0.01241
+          ],
+          "conditional_fpr": 0.006784,
+          "conditional_fpr_wilson95": [
+            0.00369,
+            0.01244
+          ]
+        }
+      }
+    },
+    "browser": {
+      "original": {
+        "abstained": 3,
+        "coverage": 0.989761,
+        "positives": 200,
+        "scored_positives": 197,
+        "tp": 119,
+        "recall": 0.595,
+        "recall_wilson95": [
+          0.5258,
+          0.66062
+        ],
+        "conditional_recall": 0.604061,
+        "conditional_recall_wilson95": [
+          0.5344,
+          0.66974
+        ],
+        "negatives": 93,
+        "scored_negatives": 93,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.03967
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.03967
+        ]
+      },
+      "transformed": {
+        "abstained": 5,
+        "coverage": 0.982935,
+        "positives": 200,
+        "scored_positives": 196,
+        "tp": 29,
+        "recall": 0.145,
+        "recall_wilson95": [
+          0.10289,
+          0.20049
+        ],
+        "conditional_recall": 0.147959,
+        "conditional_recall_wilson95": [
+          0.10504,
+          0.20442
+        ],
+        "negatives": 93,
+        "scored_negatives": 92,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_wilson95": [
+          0,
+          0.03967
+        ],
+        "conditional_fpr": 0.0,
+        "conditional_fpr_wilson95": [
+          0,
+          0.04008
+        ]
+      }
+    },
+    "sources": {
+      "synthbuster": {
+        "FLUX.1-dev": {
+          "abstained": 12,
+          "coverage": 0.938462,
+          "positives": 195,
+          "scored_positives": 183,
+          "tp": 149,
+          "recall": 0.764103,
+          "recall_wilson95": [
+            0.69977,
+            0.81823
+          ],
+          "conditional_recall": 0.814208,
+          "conditional_recall_wilson95": [
+            0.7516,
+            0.86389
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "FLUX.1-schnell": {
+          "abstained": 11,
+          "coverage": 0.941799,
+          "positives": 189,
+          "scored_positives": 178,
+          "tp": 108,
+          "recall": 0.571429,
+          "recall_wilson95": [
+            0.50014,
+            0.63987
+          ],
+          "conditional_recall": 0.606742,
+          "conditional_recall_wilson95": [
+            0.53345,
+            0.67552
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "SD3-medium": {
+          "abstained": 10,
+          "coverage": 0.948187,
+          "positives": 193,
+          "scored_positives": 183,
+          "tp": 76,
+          "recall": 0.393782,
+          "recall_wilson95": [
+            0.32757,
+            0.46414
+          ],
+          "conditional_recall": 0.415301,
+          "conditional_recall_wilson95": [
+            0.34636,
+            0.48772
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "dalle2": {
+          "abstained": 4,
+          "coverage": 0.978378,
+          "positives": 185,
+          "scored_positives": 181,
+          "tp": 6,
+          "recall": 0.032432,
+          "recall_wilson95": [
+            0.01495,
+            0.06894
+          ],
+          "conditional_recall": 0.033149,
+          "conditional_recall_wilson95": [
+            0.01528,
+            0.07042
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "dalle3": {
+          "abstained": 5,
+          "coverage": 0.975,
+          "positives": 200,
+          "scored_positives": 195,
+          "tp": 168,
+          "recall": 0.84,
+          "recall_wilson95": [
+            0.78286,
+            0.88433
+          ],
+          "conditional_recall": 0.861538,
+          "conditional_recall_wilson95": [
+            0.80604,
+            0.90307
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "firefly": {
+          "abstained": 1,
+          "coverage": 0.995,
+          "positives": 200,
+          "scored_positives": 199,
+          "tp": 5,
+          "recall": 0.025,
+          "recall_wilson95": [
+            0.01072,
+            0.05718
+          ],
+          "conditional_recall": 0.025126,
+          "conditional_recall_wilson95": [
+            0.01078,
+            0.05746
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "glide": {
+          "abstained": 8,
+          "coverage": 0.954286,
+          "positives": 175,
+          "scored_positives": 167,
+          "tp": 93,
+          "recall": 0.531429,
+          "recall_wilson95": [
+            0.45761,
+            0.60389
+          ],
+          "conditional_recall": 0.556886,
+          "conditional_recall_wilson95": [
+            0.48111,
+            0.63011
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "imagen3": {
+          "abstained": 6,
+          "coverage": 0.969231,
+          "positives": 195,
+          "scored_positives": 189,
+          "tp": 72,
+          "recall": 0.369231,
+          "recall_wilson95": [
+            0.30463,
+            0.43888
+          ],
+          "conditional_recall": 0.380952,
+          "conditional_recall_wilson95": [
+            0.31474,
+            0.45191
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "midjourney-v5": {
+          "abstained": 5,
+          "coverage": 0.97449,
+          "positives": 196,
+          "scored_positives": 191,
+          "tp": 129,
+          "recall": 0.658163,
+          "recall_wilson95": [
+            0.58929,
+            0.72096
+          ],
+          "conditional_recall": 0.675393,
+          "conditional_recall_wilson95": [
+            0.6061,
+            0.73777
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "raise1k": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 187,
+          "scored_negatives": 187,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.02013
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.02013
+          ]
+        },
+        "stable-diffusion-1-3": {
+          "abstained": 9,
+          "coverage": 0.954774,
+          "positives": 199,
+          "scored_positives": 190,
+          "tp": 115,
+          "recall": 0.577889,
+          "recall_wilson95": [
+            0.50843,
+            0.6444
+          ],
+          "conditional_recall": 0.605263,
+          "conditional_recall_wilson95": [
+            0.53433,
+            0.67202
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "stable-diffusion-1-4": {
+          "abstained": 3,
+          "coverage": 0.984925,
+          "positives": 199,
+          "scored_positives": 196,
+          "tp": 119,
+          "recall": 0.59799,
+          "recall_wilson95": [
+            0.52863,
+            0.66363
+          ],
+          "conditional_recall": 0.607143,
+          "conditional_recall_wilson95": [
+            0.53734,
+            0.67283
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "stable-diffusion-2": {
+          "abstained": 5,
+          "coverage": 0.972678,
+          "positives": 183,
+          "scored_positives": 178,
+          "tp": 43,
+          "recall": 0.234973,
+          "recall_wilson95": [
+            0.17938,
+            0.30146
+          ],
+          "conditional_recall": 0.241573,
+          "conditional_recall_wilson95": [
+            0.18458,
+            0.30949
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "stable-diffusion-xl": {
+          "abstained": 2,
+          "coverage": 0.98995,
+          "positives": 199,
+          "scored_positives": 197,
+          "tp": 148,
+          "recall": 0.743719,
+          "recall_wilson95": [
+            0.67884,
+            0.79936
+          ],
+          "conditional_recall": 0.751269,
+          "conditional_recall_wilson95": [
+            0.68649,
+            0.80644
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        }
+      },
+      "wildfake": {
+        "dalle3": {
+          "abstained": 7,
+          "coverage": 0.96875,
+          "positives": 224,
+          "scored_positives": 217,
+          "tp": 183,
+          "recall": 0.816964,
+          "recall_wilson95": [
+            0.76112,
+            0.86212
+          ],
+          "conditional_recall": 0.843318,
+          "conditional_recall_wilson95": [
+            0.78903,
+            0.88566
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "gigagan": {
+          "abstained": 18,
+          "coverage": 0.921053,
+          "positives": 228,
+          "scored_positives": 210,
+          "tp": 43,
+          "recall": 0.188596,
+          "recall_wilson95": [
+            0.14314,
+            0.24438
+          ],
+          "conditional_recall": 0.204762,
+          "conditional_recall_wilson95": [
+            0.15572,
+            0.26441
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "laion5b": {
+          "abstained": 13,
+          "coverage": 0.949807,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 259,
+          "scored_negatives": 246,
+          "fp": 44,
+          "fpr": 0.169884,
+          "fpr_wilson95": [
+            0.12905,
+            0.22036
+          ],
+          "conditional_fpr": 0.178862,
+          "conditional_fpr_wilson95": [
+            0.13602,
+            0.23158
+          ]
+        },
+        "midjourney_v5": {
+          "abstained": 9,
+          "coverage": 0.96087,
+          "positives": 230,
+          "scored_positives": 221,
+          "tp": 149,
+          "recall": 0.647826,
+          "recall_wilson95": [
+            0.58413,
+            0.70667
+          ],
+          "conditional_recall": 0.674208,
+          "conditional_recall_wilson95": [
+            0.6099,
+            0.73257
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        },
+        "sdxl": {
+          "abstained": 15,
+          "coverage": 0.939516,
+          "positives": 248,
+          "scored_positives": 233,
+          "tp": 83,
+          "recall": 0.334677,
+          "recall_wilson95": [
+            0.27886,
+            0.39553
+          ],
+          "conditional_recall": 0.356223,
+          "conditional_recall_wilson95": [
+            0.29752,
+            0.41959
+          ],
+          "negatives": 0,
+          "scored_negatives": 0,
+          "fp": 0,
+          "fpr": null,
+          "fpr_wilson95": null,
+          "conditional_fpr": null,
+          "conditional_fpr_wilson95": null
+        }
+      },
+      "phones": {
+        "G4": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 8,
+          "scored_negatives": 8,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.32442
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.32442
+          ]
+        },
+        "GP": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 9,
+          "scored_negatives": 9,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.29915
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.29915
+          ]
+        },
+        "IP": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 8,
+          "scored_negatives": 8,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.32442
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.32442
+          ]
+        },
+        "N6": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 7,
+          "scored_negatives": 7,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.35434
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.35434
+          ]
+        },
+        "S6": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 3,
+          "scored_negatives": 3,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.56151
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.56151
+          ]
+        }
+      },
+      "dresden": {
+        "dresden_other": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 309,
+          "scored_negatives": 309,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.01228
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.01228
+          ]
+        },
+        "dslr": {
+          "abstained": 0,
+          "coverage": 1.0,
+          "positives": 0,
+          "scored_positives": 0,
+          "tp": 0,
+          "recall": null,
+          "recall_wilson95": null,
+          "conditional_recall": null,
+          "conditional_recall_wilson95": null,
+          "negatives": 26,
+          "scored_negatives": 26,
+          "fp": 0,
+          "fpr": 0.0,
+          "fpr_wilson95": [
+            0,
+            0.12873
+          ],
+          "conditional_fpr": 0.0,
+          "conditional_fpr_wilson95": [
+            0,
+            0.12873
+          ]
+        }
+      }
+    }
+  }
+}

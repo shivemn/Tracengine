@@ -25,7 +25,8 @@ V3 = os.getenv("TRACENGINE_V3") == "1"
 V4 = os.getenv("TRACENGINE_V4") == "1"
 V5 = os.getenv("TRACENGINE_V5") == "1"
 V6 = os.getenv("TRACENGINE_V6") == "1"
-SLOTS = asyncio.Semaphore(1 if MODEL or V3 or V4 or V5 or V6 else 2)
+V61 = os.getenv("TRACENGINE_V61") == "1"
+SLOTS = asyncio.Semaphore(1 if MODEL or V3 or V4 or V5 or V6 or V61 else 2)
 
 
 @app.middleware("http")
@@ -69,6 +70,7 @@ async def health():
         "image_v4": V4,
         "image_v5": V5,
         "image_v6": V6,
+        "image_v61": V61,
     }
 
 
@@ -142,7 +144,7 @@ async def scan(request: Request):
             if not isinstance(threshold, str) or threshold not in {str(i) for i in range(5, 81)}:
                 raise HTTPException(422, "Tolerance must be between 5 and 80.")
             detector = form.get("detector", "v2")
-            enabled = {"v2": True, "v3": V3, "v4": V4, "v5": V5, "v6": V6}
+            enabled = {"v2": True, "v3": V3, "v4": V4, "v5": V5, "v6": V6, "v6.1": V61}
             if (
                 not isinstance(detector, str)
                 or not enabled.get(detector)

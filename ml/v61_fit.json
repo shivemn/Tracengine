@@ -1,0 +1,191 @@
+{
+  "sha256": "3a76357006803084c35d83cb6a889b32db3ad044680cc30548fc06376ea6575c",
+  "development_sha256": "ec8525aacf4805654c11670bd0062806ccbaf298953eace3fc4c4ed3bac3b65e",
+  "fit": {
+    "hard_negatives": {
+      "julienlucas": {
+        "controls": 443,
+        "hard": 44
+      },
+      "oi": {
+        "controls": 849,
+        "hard": 84
+      },
+      "rawal": {
+        "controls": 281,
+        "hard": 28
+      },
+      "real": {
+        "controls": 816,
+        "hard": 81
+      }
+    },
+    "selection": {
+      "epoch": 7,
+      "validation": [
+        0.8300022456439078,
+        0.8617121493246416,
+        0.8527863155692753,
+        0.8602915651413106,
+        0.8751533969272824,
+        0.8702354935999912,
+        0.8876867429759299,
+        0.8758919102809477,
+        0.8774610686456457,
+        0.8670509477437368,
+        0.8854934385935902,
+        0.8788009522384599,
+        0.8773067676248638,
+        0.8755965675649897,
+        0.870315370699456,
+        0.8634891244227028,
+        0.8607018217796585,
+        0.8512793177708191
+      ],
+      "triplets": 4236
+    },
+    "shares": [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0
+    ],
+    "validation": 0.8904217903494924,
+    "threshold": 0.8524995668584435,
+    "calibration": {
+      "controls": 750,
+      "budget": 6,
+      "errors_any_view": 4,
+      "tp": 424,
+      "positives": 583,
+      "fp": 2,
+      "abstained": 19
+    }
+  },
+  "splits": {
+    "validation": {
+      "views": {
+        "original": 1072,
+        "shared": 1066
+      },
+      "sources": {
+        "julienlucas-1": 107,
+        "julienlucas-0": 116,
+        "rawal-0": 81,
+        "rawal-1": 71,
+        "real-0": 177,
+        "SD15-1": 23,
+        "ADM-1": 32,
+        "VQDM-1": 25,
+        "Wukong-1": 24,
+        "Midjourney-1": 26,
+        "GLIDE-1": 34,
+        "sd-1": 138,
+        "oi-0": 218
+      }
+    },
+    "train": {
+      "views": {
+        "original": 4262,
+        "shared": 4236,
+        "screen": 128
+      },
+      "sources": {
+        "julienlucas-1": 434,
+        "julienlucas-0": 443,
+        "rawal-0": 281,
+        "rawal-1": 257,
+        "ADM-1": 117,
+        "real-0": 816,
+        "Midjourney-1": 107,
+        "Wukong-1": 123,
+        "GLIDE-1": 110,
+        "SD15-1": 129,
+        "VQDM-1": 124,
+        "sd-1": 472,
+        "oi-0": 849
+      }
+    },
+    "calibration": {
+      "views": {
+        "original": 1333,
+        "shared": 1324
+      },
+      "sources": {
+        "julienlucas-1": 130,
+        "julienlucas-0": 141,
+        "rawal-0": 72,
+        "rawal-1": 92,
+        "real-0": 265,
+        "VQDM-1": 31,
+        "Wukong-1": 45,
+        "GLIDE-1": 38,
+        "ADM-1": 47,
+        "SD15-1": 41,
+        "Midjourney-1": 26,
+        "sd-1": 133,
+        "oi-0": 272
+      }
+    }
+  },
+  "coverage": {
+    "j2": {
+      "input": 330,
+      "eligible": 273,
+      "retained": 273
+    },
+    "j4": {
+      "input": 330,
+      "eligible": 284,
+      "retained": 284
+    },
+    "j6": {
+      "input": 330,
+      "eligible": 276,
+      "retained": 275
+    },
+    "j8": {
+      "input": 330,
+      "eligible": 284,
+      "retained": 276
+    },
+    "j10": {
+      "input": 330,
+      "eligible": 263,
+      "retained": 263
+    },
+    "0": {
+      "input": 470,
+      "eligible": 436,
+      "retained": 434
+    },
+    "1": {
+      "input": 470,
+      "eligible": 420,
+      "retained": 420
+    },
+    "tiny0": {
+      "input": 1400,
+      "eligible": 1165,
+      "retained": 1162
+    },
+    "tiny1": {
+      "input": 1400,
+      "eligible": 1199,
+      "retained": 1198
+    },
+    "sd": {
+      "input": 800,
+      "eligible": 743,
+      "retained": 743
+    },
+    "oi": {
+      "input": 1500,
+      "eligible": 1343,
+      "retained": 1339
+    },
+    "train_screen": {
+      "input": 200,
+      "retained": 128
+    }
+  }
+}

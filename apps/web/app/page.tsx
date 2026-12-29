@@ -152,6 +152,7 @@ export default function Home() {
     [canUseV3, setCanUseV3] = useState(false),
     [canUseV4, setCanUseV4] = useState(false),
     [canUseV5, setCanUseV5] = useState(false),
+    [canUseV61, setCanUseV61] = useState(false),
     [canUseV6, setCanUseV6] = useState(false),
     [detector, setDetector] = useState("v2"),
     [model, setModel] = useState(false);
@@ -168,6 +169,7 @@ export default function Home() {
         setCanUseV4(!!j.image_v4);
         setCanUseV5(!!j.image_v5);
         setCanUseV6(!!j.image_v6);
+        setCanUseV61(!!j.image_v61);
       })
       .catch(() => {});
   }, []);
@@ -506,7 +508,11 @@ export default function Home() {
                       </label>
                     )}
                     {estimate &&
-                      (canUseV3 || canUseV4 || canUseV5 || canUseV6) &&
+                      (canUseV3 ||
+                        canUseV4 ||
+                        canUseV5 ||
+                        canUseV6 ||
+                        canUseV61) &&
                       mode === "image" && (
                         <label className="probe detector">
                           Image detector
@@ -535,11 +541,24 @@ export default function Home() {
                                 v6 · Multiscale photo preview
                               </option>
                             )}
+                            {canUseV61 && (
+                              <option value="v6.1">
+                                v6.1 · Contrastive research preview
+                              </option>
+                            )}
                           </select>
+                          {detector === "v6.1" && (
+                            <small>
+                              Noncommercial research only. V6.1 missed 43% of AI
+                              images and flagged 44 of 259 real WildFake photos.
+                              Check the source before acting.
+                            </small>
+                          )}
                           {detector === "v6" && (
                             <small>
-                              V6 missed about one in three AI images in tests.
-                              Compression can hide more. Check the original.
+                              V6 flagged 248 of 259 real WildFake photos in
+                              testing. A flag can be wrong. Check the source
+                              before acting.
                             </small>
                           )}
                           {detector === "v5" && (
