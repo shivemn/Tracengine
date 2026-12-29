@@ -152,6 +152,7 @@ export default function Home() {
     [canUseV3, setCanUseV3] = useState(false),
     [canUseV4, setCanUseV4] = useState(false),
     [canUseV5, setCanUseV5] = useState(false),
+    [canUseV6, setCanUseV6] = useState(false),
     [detector, setDetector] = useState("v2"),
     [model, setModel] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
@@ -166,6 +167,7 @@ export default function Home() {
         setCanUseV3(!!j.image_v3);
         setCanUseV4(!!j.image_v4);
         setCanUseV5(!!j.image_v5);
+        setCanUseV6(!!j.image_v6);
       })
       .catch(() => {});
   }, []);
@@ -504,7 +506,7 @@ export default function Home() {
                       </label>
                     )}
                     {estimate &&
-                      (canUseV3 || canUseV4 || canUseV5) &&
+                      (canUseV3 || canUseV4 || canUseV5 || canUseV6) &&
                       mode === "image" && (
                         <label className="probe detector">
                           Image detector
@@ -528,7 +530,18 @@ export default function Home() {
                                 v5 · Frequency and vision preview
                               </option>
                             )}
+                            {canUseV6 && (
+                              <option value="v6">
+                                v6 · Multiscale photo preview
+                              </option>
+                            )}
                           </select>
+                          {detector === "v6" && (
+                            <small>
+                              V6 missed about one in three AI images in tests.
+                              Compression can hide more. Check the original.
+                            </small>
+                          )}
                           {detector === "v5" && (
                             <small>
                               V5 missed nearly half of AI images in testing. It

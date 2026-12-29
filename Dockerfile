@@ -17,9 +17,10 @@ RUN python services/api/tracengine/vision.py
 ARG TRACENGINE_V3=0
 ARG TRACENGINE_V4=0
 ARG TRACENGINE_V5=0
-ENV TRACENGINE_V5=${TRACENGINE_V5} TRACENGINE_V3=${TRACENGINE_V3} TRACENGINE_V4=${TRACENGINE_V4}
+ARG TRACENGINE_V6=0
+ENV TRACENGINE_V6=${TRACENGINE_V6} TRACENGINE_V5=${TRACENGINE_V5} TRACENGINE_V3=${TRACENGINE_V3} TRACENGINE_V4=${TRACENGINE_V4}
 COPY services/api/tracengine/dino.py services/api/tracengine/dino.py
-RUN if [ "$TRACENGINE_V3" = 1 ] || [ "$TRACENGINE_V4" = 1 ] || [ "$TRACENGINE_V5" = 1 ]; then python services/api/tracengine/dino.py; fi
+RUN if [ "$TRACENGINE_V3" = 1 ] || [ "$TRACENGINE_V4" = 1 ] || [ "$TRACENGINE_V5" = 1 ] || [ "$TRACENGINE_V6" = 1 ]; then python services/api/tracengine/dino.py; fi
 COPY services/api/tracengine/model.py services/api/tracengine/model.py
 RUN if [ "$TRACENGINE_V5" = 1 ]; then python services/api/tracengine/model.py download; fi
 COPY services/api/ services/api/

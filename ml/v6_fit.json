@@ -1,0 +1,262 @@
+{
+  "sha256": "f160b0ea6f5c9b5e06594f10a747b7289c96c0352f3839d363387d3220fef027",
+  "development_sha256": "414c5f9c1096bce861454b7f76924ce56b6a0eb82dc4f2006e395b04c7f992c0",
+  "fit": {
+    "hard_negatives": {
+      "dresden": {
+        "controls": 109,
+        "hard": 10
+      },
+      "julienlucas": {
+        "controls": 1442,
+        "hard": 144
+      },
+      "rawal": {
+        "controls": 1299,
+        "hard": 129
+      },
+      "real6": {
+        "controls": 882,
+        "hard": 88
+      },
+      "retouch": {
+        "controls": 27,
+        "hard": 2
+      }
+    },
+    "selection": {
+      "full": {
+        "epoch": 6,
+        "validation": [
+          0.908655,
+          0.930575,
+          0.920504,
+          0.924279,
+          0.931034,
+          0.933918,
+          0.933149,
+          0.928671,
+          0.920116,
+          0.928151,
+          0.933671,
+          0.92795,
+          0.922335,
+          0.930191,
+          0.924777,
+          0.925687
+        ]
+      },
+      "detail": {
+        "epoch": 10,
+        "validation": [
+          0.833471,
+          0.861629,
+          0.853294,
+          0.859387,
+          0.864277,
+          0.873373,
+          0.874821,
+          0.872081,
+          0.876139,
+          0.887594,
+          0.87441,
+          0.862909,
+          0.880432,
+          0.857303,
+          0.879132,
+          0.881193
+        ]
+      }
+    },
+    "shares": [
+      0.4000000059604645,
+      0.4000000059604645,
+      0.20000000298023224
+    ],
+    "validation": 0.9436785379865025,
+    "threshold": 0.7273428821344947,
+    "calibration": {
+      "controls": 1109,
+      "budget": 8,
+      "errors_any_view": 6,
+      "tp": 877,
+      "positives": 1061,
+      "fp": 5,
+      "abstained": 25
+    }
+  },
+  "splits": {
+    "validation": {
+      "views": {
+        "original": 1710,
+        "shared": 1692,
+        "resize": 100,
+        "crop": 112,
+        "feed": 109
+      },
+      "sources": {
+        "julienlucas-1": 311,
+        "julienlucas-0": 361,
+        "rawal-0": 319,
+        "rawal-1": 212,
+        "flux6-1": 123,
+        "sdxl6-1": 144,
+        "real6-0": 204,
+        "retouch-0": 5,
+        "dresden-0": 31
+      }
+    },
+    "train": {
+      "views": {
+        "original": 7102,
+        "shared": 7050,
+        "crop": 472,
+        "feed": 495,
+        "resize": 497
+      },
+      "sources": {
+        "julienlucas-1": 1343,
+        "julienlucas-0": 1442,
+        "rawal-0": 1299,
+        "rawal-1": 872,
+        "flux6-1": 548,
+        "sdxl6-1": 580,
+        "real6-0": 882,
+        "retouch-0": 27,
+        "dresden-0": 109
+      }
+    },
+    "calibration": {
+      "views": {
+        "original": 2170,
+        "shared": 2155,
+        "crop": 145,
+        "feed": 146,
+        "resize": 127
+      },
+      "sources": {
+        "julienlucas-1": 444,
+        "julienlucas-0": 425,
+        "rawal-0": 383,
+        "rawal-1": 282,
+        "flux6-1": 176,
+        "sdxl6-1": 159,
+        "real6-0": 262,
+        "retouch-0": 7,
+        "dresden-0": 32
+      }
+    }
+  },
+  "coverage": {
+    "j2": {
+      "input": 580,
+      "eligible": 491,
+      "retained": 491
+    },
+    "j3": {
+      "input": 580,
+      "eligible": 495,
+      "retained": 494
+    },
+    "j4": {
+      "input": 580,
+      "eligible": 490,
+      "retained": 489
+    },
+    "j5": {
+      "input": 580,
+      "eligible": 495,
+      "retained": 493
+    },
+    "j6": {
+      "input": 580,
+      "eligible": 488,
+      "retained": 485
+    },
+    "j7": {
+      "input": 580,
+      "eligible": 475,
+      "retained": 459
+    },
+    "j8": {
+      "input": 580,
+      "eligible": 492,
+      "retained": 479
+    },
+    "j9": {
+      "input": 580,
+      "eligible": 470,
+      "retained": 470
+    },
+    "j10": {
+      "input": 580,
+      "eligible": 466,
+      "retained": 466
+    },
+    "0": {
+      "input": 1500,
+      "eligible": 1381,
+      "retained": 1376
+    },
+    "1": {
+      "input": 1500,
+      "eligible": 1366,
+      "retained": 1366
+    },
+    "3": {
+      "input": 1000,
+      "eligible": 627,
+      "retained": 625
+    },
+    "flux6": {
+      "input": 900,
+      "eligible": 848,
+      "retained": 847
+    },
+    "sdxl6": {
+      "input": 900,
+      "eligible": 883,
+      "retained": 883
+    },
+    "real6": {
+      "input": 1500,
+      "eligible": 1351,
+      "retained": 1348
+    },
+    "retouch": {
+      "input": 40,
+      "eligible": 39,
+      "retained": 39
+    },
+    "cam12": {
+      "input": 30,
+      "eligible": 29,
+      "retained": 28
+    },
+    "cam13": {
+      "input": 29,
+      "eligible": 29,
+      "retained": 29
+    },
+    "cam14": {
+      "input": 31,
+      "eligible": 26,
+      "retained": 25
+    },
+    "cam15": {
+      "input": 34,
+      "eligible": 33,
+      "retained": 32
+    },
+    "cam16": {
+      "input": 31,
+      "eligible": 31,
+      "retained": 30
+    },
+    "cam17": {
+      "input": 31,
+      "eligible": 30,
+      "retained": 28
+    }
+  }
+}

@@ -137,7 +137,7 @@ sys.stdout.buffer.write(b.getvalue())
   expect(raw).not.toContain("7300");
 });
 
-for (const version of ["v3", "v4", "v5"]) {
+for (const version of ["v3", "v4", "v5", "v6"]) {
   test(
     version + " requires an explicit choice on enabled servers",
     async ({ page }) => {

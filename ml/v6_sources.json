@@ -1,0 +1,82 @@
+{
+  "flux6.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/MS-COCO-unique___FLUX.1-dev/resolve/b9e1cd5861bae8661baec48f2016e99dc7321ee9/data/train-00001-of-00023.parquet",
+    "sha256": "2a8701ea7f563e0efbcdfaffa731d322856c8dc399fd2feec94bedd5381e8353"
+  },
+  "sdxl6.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/MS-COCO-unique___stable-diffusion-xl-base-1.0/resolve/5d4487afbd1901a41b66c472b4e225bf364423b5/data/train-00001-of-00023.parquet",
+    "sha256": "3d077a8501b9511bfbadea2f6e3b709cb4d9775f0ec8a1c10732bafde3a0aade"
+  },
+  "real6.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/open-images-v7-subset-splits/resolve/1c1af63101acf109985032aa4dbb0e656a277667/data/train-00003-of-01102.parquet",
+    "sha256": "4a95a581dd8b29f751e5b8123c0245d12117385747e1fb41d76f85dcf12a0b69"
+  },
+  "retouch.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/e/train-00023-of-00088.parquet",
+    "sha256": "c36099dcd741692e3bf31a88210b619ac564e178c9c53d5ac2f0d36c62b26654"
+  },
+  "editcheck.parquet": {
+    "url": "https://huggingface.co/datasets/logasja/mit-adobe-fivek/resolve/824b133df6c845894beb0e25511c1957b8edc80e/d/test-00002-of-00013.parquet",
+    "sha256": "df67faf55877476c7cb2bda32f35c95989a4f1cb4b31990a691db13dd872ae23"
+  },
+  "cam12.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00012/shard.00000.mds",
+    "sha256": "4cb77af54dc6c31c6a3993ca2823749a9450c033f115520c4fbfee1b186e87b3"
+  },
+  "cam13.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00013/shard.00000.mds",
+    "sha256": "e73f8f475c0a50c5062a2da85525a91e652a57e131f40d2a8f8810a18dcf290a"
+  },
+  "cam14.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00014/shard.00000.mds",
+    "sha256": "1dc03a5bf90646077c7260291201bb918bad8e2105aa616929efd434d7fddfcd"
+  },
+  "cam15.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00015/shard.00000.mds",
+    "sha256": "489d5288307173a6b0c591a7eb6d37c9cd543e0d5ea4804c1c24cad5b2f73dce"
+  },
+  "cam16.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00016/shard.00000.mds",
+    "sha256": "7c87f6399db9f25473022bce62c7a841684ae8cc20dd0ce9d722c0c7ce85f543"
+  },
+  "cam17.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00017/shard.00000.mds",
+    "sha256": "bb2d18752f46002415728fca605f2e83d2d9634d7b35dcce8fa43cd1201f79d9"
+  },
+  "nano6.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/nano-banana/resolve/9ea8da32a5be03f4946e6cb10c2d2f8e90f0a0a4/data/train-00002-of-00031.parquet",
+    "sha256": "4d6d8ff3a01a6c63a3eeeec0569f631e5a08fe6138b4d7b8679d2b5d8ebbf969"
+  },
+  "open6.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/open-images-v7-subset-splits/resolve/1c1af63101acf109985032aa4dbb0e656a277667/data/test-00002-of-00077.parquet",
+    "sha256": "00929b80d7de625338ba2a8904f59e74bb8ead65f12f446ce530f85b92e2eaf1"
+  },
+  "rv6.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/white_paper_holdout_4___RealVisXL_V4.0/resolve/456a39d2186ffd064a1f4fbc4c3952f655534f12/data/train-00001-of-00006.parquet",
+    "sha256": "58b9feef7291b411ba7ff2ab146303b1083a527731d0d9145bde2cd552c9e0af"
+  },
+  "mobius.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/AFHQ___mobius/resolve/64f0514948dd6948452b4c71f0dab906a814ff19/data/train-00000-of-00004.parquet",
+    "sha256": "acdb85eb5c645e78e7cd0df4895d254af0d25059893f5e0866d9aab70eda15a3"
+  },
+  "afhq.parquet": {
+    "url": "https://huggingface.co/datasets/bitmind/AFHQ/resolve/d2e2a67d346ead09558e95f72619310683574911/data/train-00000-of-00014.parquet",
+    "sha256": "9352be7912e734a3d87ee7f077096f7c36c308efd16e7c785564b65896d814ee"
+  },
+  "cam18.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00018/shard.00000.mds",
+    "sha256": "9b290b8fbf0794b3077da6d871a8449414d21fa72e1ec5974631f45af8b9b100"
+  },
+  "cam19.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00019/shard.00000.mds",
+    "sha256": "6dd18c6ecfa4376c9aa7b574cb47193d57525c968f70011824a30b22ead7013f"
+  },
+  "cam20.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00020/shard.00000.mds",
+    "sha256": "82a8082b2bdeb79c12ee62ea8ea2da96b97f1c2c2453bbc4fd764ae8295625dc"
+  },
+  "cam21.mds": {
+    "url": "https://huggingface.co/datasets/sumathiselvan/forensic-dresden/resolve/0353638b7ec540c9e6a85efd3c5e182e54f0d7e5/part-00021/shard.00000.mds",
+    "sha256": "3358cbfbce58b8ebd7efd5ed3565a5e73bf458512576dad1dbffeaff3df06865"
+  }
+}

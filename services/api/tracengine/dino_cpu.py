@@ -54,7 +54,7 @@ def cpu():
     return load_cpu(weights("image", "v3"))
 
 
-def forward(pair, w, adapter, *, logit=False):
+def forward(pair, w, adapter, *, logit=False, frozen=False):
     def dense(x, key):
         return x @ w[key + ".weight"].T + w[key + ".bias"]
 
@@ -91,13 +91,15 @@ def forward(pair, w, adapter, *, logit=False):
         x += dense(h, name + "attention.output.dense") * w[name + "layer_scale1.lambda1"]
         fc = gelu(dense(norm(x, name + "norm2"), name + "mlp.fc1"))
         update = dense(fc, name + "mlp.fc2")
-        if i == 11:
+        if i == 11 and not frozen:
             update[0] += fc[0] @ adapter["down.weight"].T @ adapter["up.weight"].T
         x += update * w[name + "layer_scale2.lambda1"]
         if i in (3, 7, 10):
             patches = norm(x, name + "norm2")[1:]
             pooled.extend([patches.mean(0), patches.std(0)])
     vector = np.concatenate([norm(x[0], "layernorm"), *pooled, spectral])
+    if frozen:
+        return vector
     z = np.clip((vector - adapter["center"]) / adapter["scale"], -6, 6)
     value = float(adapter["readout.weight"][0] @ z + adapter["readout.bias"][0])
     if not np.isfinite(value):

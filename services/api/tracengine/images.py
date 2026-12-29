@@ -175,7 +175,7 @@ def compare(ref, img, threshold=26):
 
 def assess_image(img, report, detector="v2"):
     """No network in a scan. Missing native encoder supports the legacy scorer only."""
-    if detector not in ("v2", "v3", "v4", "v5"):
+    if detector not in ("v2", "v3", "v4", "v5", "v6"):
         raise ValueError("Unknown image detector")
     base = image_features(img)
     label = "Tracengine image model"
@@ -187,9 +187,11 @@ def assess_image(img, report, detector="v2"):
             ]
         )
         return
-    if detector in ("v3", "v4", "v5"):
+    if detector in ("v3", "v4", "v5", "v6"):
         try:
-            if detector == "v5":
+            if detector == "v6":
+                from .v6_model import score as score_image
+            elif detector == "v5":
                 from .v5_model import score as score_image
             elif detector == "v4":
                 from .v4_model import score as score_image
@@ -209,7 +211,11 @@ def assess_image(img, report, detector="v2"):
                 report["findings"].append(
                     [
                         label,
-                        "image-v5 abstained. The image falls outside familiar examples or too close to the review threshold. Origin remains unresolved.",
+                        (
+                            "image-v6 abstained. The score was too close to the review threshold. Origin remains unresolved."
+                            if detector == "v6"
+                            else "image-v5 abstained. The image falls outside familiar examples or too close to the review threshold. Origin remains unresolved."
+                        ),
                     ]
                 )
                 report["limits"].append(
@@ -248,8 +254,13 @@ def assess_image(img, report, detector="v2"):
         "threshold": params["threshold"],
         "flag": flag,
     }
-    if detector == "v5":
+    if detector in ("v5", "v6"):
         report["image_probe"]["status"] = "scored"
+    if detector == "v6":
+        report["limits"].append(
+            "Research preview. V6 missed about one in three AI images in testing and about three in four on a double-compressed sample. Check the original and its source."
+        )
+    if detector == "v5":
         report["limits"].append(
             "Research preview. V5 missed nearly half of AI images in testing and flagged 2 of 37 professionally edited photos. Check the original and its source before acting."
         )
