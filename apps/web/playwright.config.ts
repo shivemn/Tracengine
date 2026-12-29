@@ -12,6 +12,7 @@ export default defineConfig({
       "python -m uvicorn tracengine.main:app --app-dir services/api --port 8013",
     cwd: "../..",
     url: "http://127.0.0.1:8013/api/health",
+    env: { TRACENGINE_DB: "artifacts/browser-tests.db" },
     reuseExistingServer: false,
   },
 });

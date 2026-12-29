@@ -2,7 +2,7 @@
 
 ## Request flow
 
-The static Next.js application sends multipart form data to FastAPI. The coordinator rejects unsupported or over-limit fields, limits in-flight jobs to two per server process (one when v3, v4, v5, v6, v6.1 or SigLIP is configured), closes file handles and sends a bounded message via stdin to a new Python worker. Reports return via stdout. No durable queue or database is needed for this local workflow.
+The static Next.js application sends multipart form data to FastAPI. The coordinator rejects unsupported or over-limit fields, limits in-flight jobs to two per server process (one when v3, v4, v5, v6, v6.1 or SigLIP is configured), closes file handles and sends a bounded message via stdin to a new Python worker. Reports return via stdout. Native development launches the worker directly. In Compose, the gateway fetches public GitHub snapshots and dispatches to the private scanner over HTTP. Only the gateway mounts persistent SQLite storage for accounts, opt-in summary history and subscription state. See [deployment and recovery](cloudflare.md).
 
 - `GET /api/health` reports server version, detector configuration (`image_v3`, `image_v4`, `image_v5`, `image_v6`, `image_v61`) and SigLIP configuration (`model_enabled`). It is not a model readiness check.
 - `POST /api/scans` requires the header `X-Tracengine: 1`, a known Content-Length, and form field `kind` equal to `image`, `code` or `document`. Send `file` or a public GitHub slug in `repo` for code. Add the optional `reference` or `trace`. Image tolerance is an integer `threshold` from 5 to 80, default 26.
@@ -115,16 +115,16 @@ By default there are no trust anchors. For a native installation, set `TRACENGIN
 
 ```yaml
 services:
-  tracengine:
+  scanner:
     environment:
       TRACENGINE_PDF_ROOTS: /run/roots.pem
     volumes:
       - ./roots.pem:/run/roots.pem:ro
 ```
 
-## Before a public beta
+## Release checks
 
-1. Move parsers to isolated, non-networked jobs with resource ceilings, bounded temporary storage, and a separate outbound GitHub fetcher. Validate malformed inputs and quota enforcement under load.
-2. Require authentication for retained records. Add per-user limits and private expiring storage only if history is requested. Verify deletion and log redaction before making retention guarantees.
-3. Establish separate gates for real photo matching, classifier generalization, signed manifest trust policy and PDF revision verification. Keep uncertain cases visible.
-4. Measure throughput, cold starts and cost per completed scan. Add durable job scheduling and a PostgreSQL ledger before enabling long-running work or billing.
+1. Exercise worker isolation, CPU and memory usage, timeouts and temporary storage with realistic uploads. Review dependency updates before a public rollout.
+2. Check retention, deletion, authentication and quota enforcement on a restored backup. Audit edge and origin logs for sensitive data.
+3. Evaluate each model separately and document its rights and failure modes. Validate PDF trust roots and signed manifest policies.
+4. Start with a single gateway. Before scaling to multiple replicas, move rate limits, checkout locks and accounts to shared transactional services. Measure scan latency and costs before introducing a job queue.

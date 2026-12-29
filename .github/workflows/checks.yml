@@ -40,9 +40,26 @@ jobs:
         working-directory: apps/web
       - run: npx playwright install --with-deps chromium && npm test
         working-directory: apps/web
-      - run: docker compose config --quiet && docker compose up --build -d --wait
+      - run: docker compose config --quiet && docker compose build tracengine && docker compose up --no-build -d --wait
       - run: docker compose exec -T tracengine tesseract --list-langs | grep -x eng
       - run: docker compose exec -T -e PYTHONPATH=services/api tracengine python -c "from tracengine.detectors import weights; from tracengine.vision import encoder; assert encoder() and weights('image','v2') and weights('python')"
+      - name: Check static pages and private history through the isolated scanner
+        run: |
+          python - <<'PYTHON'
+          import httpx
+          import secrets
+          with httpx.Client(base_url="http://127.0.0.1:8000",headers={"X-Tracengine": "1"},timeout=45) as app:
+              assert "FAQPage" in app.get("/ai-image-detector/").raise_for_status().text
+              assert "pdf-ocr/" in app.get("/sitemap.xml").raise_for_status().text
+              account = dict(handle="test_account", password=secrets.token_urlsafe(24))
+              app.post("/api/auth/register",json=account).raise_for_status()
+              scan = app.post("/api/scans", headers={"X-Account":account["handle"],"X-Save-Summary":"1"},
+                  data={"kind":"document"}, files={"file":("sample.txt",b"privacy check")})
+              assert scan.raise_for_status().json()["saved"]
+              history = app.get("/api/history").raise_for_status()
+              assert history.json()[0]["metrics"]["Words"] == "2" and "privacy check" not in history.text
+              app.post("/api/account/delete",json=account).raise_for_status()
+          PYTHON
       - name: Scan a generated test pattern through all preview detectors in Docker
         run: |
           python - <<'PYTHON'

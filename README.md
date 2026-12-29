@@ -2,7 +2,11 @@
 
 [![Tracengine checks](https://github.com/shivemn/Tracengine/actions/workflows/checks.yml/badge.svg)](https://github.com/shivemn/Tracengine/actions/workflows/checks.yml)
 
-Inspect a file, compare two versions, and see the evidence behind each finding. This local beta covers still images, source projects and documents. It cannot measure the fraction of creative work performed by AI.
+Inspect a file, compare two versions, and see the evidence behind each finding. This beta covers still images, source projects and documents. It cannot measure the fraction of creative work performed by AI.
+
+## Hosting and accounts
+
+[Deploy with Cloudflare Tunnel](docs/cloudflare.md) for the complete application. The same origin serves nine static detector guides, the sitemap, scanner, account API and optional Razorpay checkout. Use **Sign in → Create account** and store the one-time recovery key. Saving a scan summary requires explicit opt-in. History supports export, individual removal and bulk deletion. Free users can save ten summaries. Pro increases the limit to 500. Billing stays off until configured.
 
 ## Start on Windows
 
@@ -10,20 +14,21 @@ With Git and Docker Desktop running in Linux container mode, open PowerShell in 
 
 ```powershell
 git clone https://github.com/shivemn/Tracengine.git .
-docker compose up --build
+docker compose build tracengine
+docker compose up -d --wait
 ```
 
-Open [localhost:8000](http://localhost:8000). Select **Try an example** for a scan with no personal files. The image example draws two store cards in your browser, changes a price digit and sends both through the real comparison pipeline. Switch to the aligned reference to check it. Stop with Ctrl+C. For later updates, run `git pull --ff-only` followed by `docker compose up --build`.
+Open [localhost:8000](http://localhost:8000). Select **Try an example** for a scan with no personal files. The image example draws two store cards in your browser, changes a price digit and sends both through the real comparison pipeline. Switch to the aligned reference to check it. Stop with `docker compose down`. For updates run `git pull --ff-only`, then repeat the build and start commands.
 
-No accounts, API tokens, database, paid services or GPU are needed. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes Image Detector v2, the Python classifier and English Tesseract OCR. It downloads a pinned 22.9 MB ViT-Tiny encoder once during setup. Image inference runs locally. The separate SigLIP experiment is excluded.
+Guest scans need no login, paid API or GPU. Optional username accounts and private scan summaries use SQLite in a persistent Docker volume. Initial setup downloads dependencies. Public repository scans use GitHub. The default build includes Image Detector v2, the Python classifier and English Tesseract OCR. It downloads a pinned 22.9 MB ViT-Tiny encoder once during setup. Image inference runs locally. The separate SigLIP experiment is excluded.
 
 [Image Detector v6.1](docs/image-v6.1.md) is an opt-in, noncommercial research experiment. On the same 13,833 retained originals, v6.1 reduced false flags from 273 to 62 but detected 496 fewer AI images than v6. Both versions failed the release criteria. See the [WildFake results](docs/image-v6.1.md#original-images) before enabling either preview. The default remains v2.
 
-To try [Image Detector v6](docs/image-v6.md), set `$env:TRACENGINE_V6="1"` before running `docker compose up --build`. Choose **Include experimental AI analysis** and select **v6**. It examines whole images and local detail. This preview uses a single 88 MB encoder on CPU. Read the [per-dataset results](docs/image-v6.md#results) before using its review flag.
+To try [Image Detector v6](docs/image-v6.md), set `$env:TRACENGINE_V6="1"` before rebuilding and starting the stack. Choose **Include experimental AI analysis** and select **v6**. It examines whole images and local detail. This preview uses a single 88 MB encoder on CPU. Read the [per-dataset results](docs/image-v6.md#results) before using its review flag.
 
-To try [Image Detector v5](docs/image-v5.md), set `$env:TRACENGINE_V5="1"` before running `docker compose up --build`. Select **Include experimental AI analysis** and choose **v5** in the image detector menu. This research preview can decline to score uncertain images. It adds about 460 MB of encoder downloads and runs locally on CPU. [Review its measured limitations](docs/image-v5.md#results) before use.
+To try [Image Detector v5](docs/image-v5.md), set `$env:TRACENGINE_V5="1"` before rebuilding and starting the stack. Select **Include experimental AI analysis** and choose **v5** in the image detector menu. This research preview can decline to score uncertain images. It adds about 460 MB of encoder downloads and runs locally on CPU. [Review its measured limitations](docs/image-v5.md#results) before use.
 
-To try [Image Detector v4](docs/image-v4.md), set `$env:TRACENGINE_V4="1"` in PowerShell before running `docker compose up --build`. For a comparison with [v3](docs/image-v3.md), also set `$env:TRACENGINE_V3="1"`. Both previews share the same 88.25 MB encoder. Select **Include experimental AI analysis**, then choose the version under **Image detector**. V2 remains selected by default. Read the [comparison and limitations](docs/image-v4.md#results) before interpreting a score.
+To try [Image Detector v4](docs/image-v4.md), set `$env:TRACENGINE_V4="1"` in PowerShell before rebuilding and starting the stack. For a comparison with [v3](docs/image-v3.md), also set `$env:TRACENGINE_V3="1"`. Both previews share the same 88.25 MB encoder. Select **Include experimental AI analysis**, then choose the version under **Image detector**. V2 remains selected by default. Read the [comparison and limitations](docs/image-v4.md#results) before interpreting a score.
 
 ## What works
 
@@ -90,6 +95,6 @@ npm test
 - Per file 15 MiB, per request 32 MiB. Still images up to 24 MP and 16,000 px per side. Source files and trace records up to 1 MiB each. ZIP files up to 4,000 entries and 48 MiB expanded. PDF files up to 50 pages.
 - Anonymous scans run in short-lived subprocesses with a 45 second timeout. The server uses multipart temporary files during processing and keeps no report archive. Clearing a report releases the UI state. Exported files remain on your device.
 - Each public GitHub import requests the last 30 commits and a ZIP pinned to the first commit from the default branch. GitHub rate limits apply. Private projects can be submitted as ZIPs to a local instance. The app never installs or executes project code.
-- This build is for trusted local use. A subprocess is not a security sandbox. Do not expose the service directly to the internet. Public hosting still needs stronger parser isolation, network restrictions, rate and storage quotas, deletion verification and operational review.
+- Use native development mode only on a trusted machine. Compose moves parsing to a private container with no external network, account volume or billing credentials. Keep the origin private and follow the [release checklist](docs/cloudflare.md) before public use.
 
 See [technical notes](docs/engineering.md) for the API, attribution format, optional CPU model, evaluation boundaries and release checklist.
